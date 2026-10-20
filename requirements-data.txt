@@ -1,0 +1,4 @@
+# Observed successful source probe: Python 3.14, yfinance 1.4.0
+yfinance==1.4.0
+pandas>=2.2,<4
+numpy>=2,<3
