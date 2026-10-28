@@ -1,0 +1,8 @@
+{
+  "status": "PASS internal recomputation of8 fields from raw CSV",
+  "rows": 22645,
+  "independent_person": false,
+  "clean_environment": false,
+  "windows_full_pipeline_verified": false,
+  "note": "Archive Windows report is supplied evidence, not a rerun performed by this auditor"
+}
