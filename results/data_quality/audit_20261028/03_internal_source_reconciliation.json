@@ -1,0 +1,72 @@
+[
+  {
+    "symbol": "GLD",
+    "max_abs_difference": {
+      "open": 5.684341886080802e-14,
+      "high": 5.684341886080802e-14,
+      "low": 5.684341886080802e-14,
+      "close": 5.684341886080802e-14,
+      "volume": 0.0,
+      "dividend": 0.0,
+      "ret_oo": 6.661338147750939e-16,
+      "ret_cc": 6.661338147750939e-16
+    },
+    "source": "Archive raw CSV vs archive panel; internal fidelity only"
+  },
+  {
+    "symbol": "IEF",
+    "max_abs_difference": {
+      "open": 0.0,
+      "high": 0.0,
+      "low": 0.0,
+      "close": 0.0,
+      "volume": 0.0,
+      "dividend": 0.0,
+      "ret_oo": 0.0,
+      "ret_cc": 0.0
+    },
+    "source": "Archive raw CSV vs archive panel; internal fidelity only"
+  },
+  {
+    "symbol": "QQQ",
+    "max_abs_difference": {
+      "open": 1.1368683772161603e-13,
+      "high": 1.1368683772161603e-13,
+      "low": 1.1368683772161603e-13,
+      "close": 1.1368683772161603e-13,
+      "volume": 0.0,
+      "dividend": 0.0,
+      "ret_oo": 4.440892098500626e-16,
+      "ret_cc": 4.440892098500626e-16
+    },
+    "source": "Archive raw CSV vs archive panel; internal fidelity only"
+  },
+  {
+    "symbol": "SPY",
+    "max_abs_difference": {
+      "open": 1.1368683772161603e-13,
+      "high": 1.1368683772161603e-13,
+      "low": 1.1368683772161603e-13,
+      "close": 1.1368683772161603e-13,
+      "volume": 0.0,
+      "dividend": 0.0,
+      "ret_oo": 6.661338147750939e-16,
+      "ret_cc": 6.661338147750939e-16
+    },
+    "source": "Archive raw CSV vs archive panel; internal fidelity only"
+  },
+  {
+    "symbol": "TLT",
+    "max_abs_difference": {
+      "open": 0.0,
+      "high": 0.0,
+      "low": 0.0,
+      "close": 0.0,
+      "volume": 0.0,
+      "dividend": 0.0,
+      "ret_oo": 0.0,
+      "ret_cc": 0.0
+    },
+    "source": "Archive raw CSV vs archive panel; internal fidelity only"
+  }
+]

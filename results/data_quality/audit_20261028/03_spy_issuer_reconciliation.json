@@ -1,0 +1,21 @@
+{
+  "source": "Previously saved State Street issuer extract; workbook hash in prior source audit",
+  "events": 72,
+  "amount_exceptions_over_0_001_usd": [
+    {
+      "ex_date": "2021-12-17",
+      "vendor": 1.633,
+      "issuer": 1.636431,
+      "difference": -0.003430999999999962
+    }
+  ],
+  "pay_before_record_or_ex_date_review": [
+    {
+      "ex_date": "2006-06-16",
+      "record_date": "06/20/2006",
+      "payable_date": "06/16/2006",
+      "dividend": 0.55547
+    }
+  ],
+  "status": "PARTIAL; temporal anomalies require original source review, not silent repair; other4 ETFs not independently reconciled"
+}

@@ -1,0 +1,21 @@
+{
+  "tests": [
+    {
+      "cut": "2010-12-31",
+      "rows": 6295,
+      "status": "PASS"
+    },
+    {
+      "cut": "2015-12-31",
+      "rows": 12585,
+      "status": "PASS"
+    },
+    {
+      "cut": "2020-12-31",
+      "rows": 18880,
+      "status": "PASS"
+    }
+  ],
+  "scope": "Tests the current archive15-feature implementation, not acceptance of its feature set or gate definition",
+  "remaining": "Monthly labels, execution, preprocessing and end-to-end revised engine need separate tests"
+}

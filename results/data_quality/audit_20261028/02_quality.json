@@ -1,0 +1,72 @@
+{
+  "checks": [
+    {
+      "symbol": "GLD",
+      "rows": 4529,
+      "first": "2006-01-03 00:00:00",
+      "last": "2023-12-29 00:00:00",
+      "duplicates": 0,
+      "missing_ohlc": 0,
+      "nonpositive_prices": 0,
+      "invalid_ohlc": 0,
+      "negative_volume": 0,
+      "zero_volume": 0,
+      "distribution_events": 0
+    },
+    {
+      "symbol": "IEF",
+      "rows": 4529,
+      "first": "2006-01-03 00:00:00",
+      "last": "2023-12-29 00:00:00",
+      "duplicates": 0,
+      "missing_ohlc": 0,
+      "nonpositive_prices": 0,
+      "invalid_ohlc": 0,
+      "negative_volume": 0,
+      "zero_volume": 0,
+      "distribution_events": 216
+    },
+    {
+      "symbol": "QQQ",
+      "rows": 4529,
+      "first": "2006-01-03 00:00:00",
+      "last": "2023-12-29 00:00:00",
+      "duplicates": 0,
+      "missing_ohlc": 0,
+      "nonpositive_prices": 0,
+      "invalid_ohlc": 0,
+      "negative_volume": 0,
+      "zero_volume": 0,
+      "distribution_events": 75
+    },
+    {
+      "symbol": "SPY",
+      "rows": 4529,
+      "first": "2006-01-03 00:00:00",
+      "last": "2023-12-29 00:00:00",
+      "duplicates": 0,
+      "missing_ohlc": 0,
+      "nonpositive_prices": 0,
+      "invalid_ohlc": 0,
+      "negative_volume": 0,
+      "zero_volume": 0,
+      "distribution_events": 72
+    },
+    {
+      "symbol": "TLT",
+      "rows": 4529,
+      "first": "2006-01-03 00:00:00",
+      "last": "2023-12-29 00:00:00",
+      "duplicates": 0,
+      "missing_ohlc": 0,
+      "nonpositive_prices": 0,
+      "invalid_ohlc": 0,
+      "negative_volume": 0,
+      "zero_volume": 0,
+      "distribution_events": 215
+    }
+  ],
+  "extreme_return_review_threshold": 0.2,
+  "extreme_rows": [],
+  "calendar": "Separate XNYS audit below; not implied by five-ticker date equality"
+}

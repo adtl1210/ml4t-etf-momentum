@@ -1,0 +1,55 @@
+{
+  "rar_sha256": "945a2a73006c91356aa649c9c34f6bb86bfe8267601003a8fcc27bd2bbc02107",
+  "files": [
+    {
+      "path": "data/processed/panel.parquet",
+      "size": 1382071,
+      "sha256": "045a9b38a66d6a3e7c17472624da57ba4c1447964477b58aa37c565d31ff1992",
+      "date_first_seen_by_this_audit": "2026-10-28",
+      "retrieval_time": "Not inferred from file mtime; consult original download manifest"
+    },
+    {
+      "path": "data/raw/development/GLD_2006_2023.csv",
+      "size": 621670,
+      "sha256": "77ca794dd54a1e3e66c8cf8be16910750a9e9eb54d5aa369b0a2120c9beed3c8",
+      "date_first_seen_by_this_audit": "2026-10-28",
+      "retrieval_time": "Not inferred from file mtime; consult original download manifest"
+    },
+    {
+      "path": "data/raw/development/IEF_2006_2023.csv",
+      "size": 616695,
+      "sha256": "3cc437a50fccf7f527f73731f3744c2306bede57b519cbf7230c827333eea8e2",
+      "date_first_seen_by_this_audit": "2026-10-28",
+      "retrieval_time": "Not inferred from file mtime; consult original download manifest"
+    },
+    {
+      "path": "data/raw/development/IRX_2006_2023.csv",
+      "size": 204135,
+      "sha256": "f278784824a0b18d90c305ae2ca536f96b221f020f77ef575236f7a971073aad",
+      "date_first_seen_by_this_audit": "2026-10-28",
+      "retrieval_time": "Not inferred from file mtime; consult original download manifest"
+    },
+    {
+      "path": "data/raw/development/QQQ_2006_2023.csv",
+      "size": 623856,
+      "sha256": "26d9f973e11b2a9358b3483d0a3fde453e847a36980e0ec5f7b2f0f0cc89f77c",
+      "date_first_seen_by_this_audit": "2026-10-28",
+      "retrieval_time": "Not inferred from file mtime; consult original download manifest"
+    },
+    {
+      "path": "data/raw/development/SPY_2006_2023.csv",
+      "size": 627154,
+      "sha256": "5bb4c5686c8080e47fcee6cf63767de0cf53e81a381407044155ea037e5b1566",
+      "date_first_seen_by_this_audit": "2026-10-28",
+      "retrieval_time": "Not inferred from file mtime; consult original download manifest"
+    },
+    {
+      "path": "data/raw/development/TLT_2006_2023.csv",
+      "size": 621279,
+      "sha256": "b78a4663f1179dfd7bbb4012c97f516919d568ee761396974cb7784cbfadc9fc",
+      "date_first_seen_by_this_audit": "2026-10-28",
+      "retrieval_time": "Not inferred from file mtime; consult original download manifest"
+    }
+  ],
+  "holdout_read": false
+}
