@@ -1,0 +1,111 @@
+# DRAFT — NOT THE OFFICIAL PROTOCOL YET.
+# To be merged with M1's revised setup before any triage or model run. M1's audit (28/10) lists four
+# differences that will be adopted from M1's version:
+#   1. label: monthly, execution-aligned (open after decision k -> open after decision k+1), not fixed 21 sessions
+#   2. cash: 0 (no T-bill rate; publication time not verified) — panel already uses cash_rate = 0
+#   3. vol gate threshold: SPY quantile fitted on the training window, frozen for the validation year
+#   4. volatility: arithmetic total returns, not log returns
+# The official protocol commit (this file without the DRAFT header) must precede the first result.
+#
+# Trading setup v1 + evaluation protocol (M2-06).
+
+version: 1-draft
+drafted: 2026-10-28
+
+universe:
+  symbols: [SPY, QQQ, IEF, TLT, GLD]
+  selection: fixed menu chosen ex-post (2026); PIT universe level = FAIL, disclosed
+  eligibility:
+    rule: trailing 63-session median dollar volume (close x volume) at t >= threshold
+    min_median_dollar_volume_musd: 5      # all 5 ETFs eligible every month 2007-2023 at this level
+
+data:
+  source: yfinance 1.4.0, daily, auto_adjust=False, actions=True, repair=False
+  development: [2006-01-03, 2023-12-29]
+  prices: raw split-adjusted OHLC; Adj Close excluded (embeds post-2023 dividends)
+  total_return: cash distributions (Dividends + Capital Gains) added on the ex-date
+  calendar: XNYS (exchange_calendars); missing sessions flagged, never forward-filled
+  cash_rate: 0 (per M1 setup; ^IRX not used)
+
+timing:
+  decision: close of the last NYSE session of each month (t)
+  admissible_information: daily bars with date <= t (a bar is known after 16:00 ET)
+  execution: open of the next session (t+1)
+  rebalance: monthly
+
+label:
+  name: fwd_ret_21
+  definition: total return from open(t+1) to open(t+22), minus cash return over the same days
+  horizon_sessions: 21
+  matches_fill: true     # label starts at the same open price the backtest fills at
+
+features:
+  module: src/etfmom/features.py
+  longest_lookback_sessions: 252
+  warmup_ends: 2006-12-29      # first usable feature row 2007-01
+
+portfolio:
+  rule: rank ETFs by score; hold the top 2 with score > 0; 50% each
+  if_fewer_than_two_positive: unused weight stays in cash
+  max_weight_per_etf: 0.50
+  leverage: none
+  short_selling: none
+
+risk_controls:
+  vol_gate:
+    signal: SPY rvol_21 at t
+    threshold: expanding 80th percentile of SPY rvol_21 using data <= t
+    action: halve gross exposure (rest in cash)
+  kill_switch:          # strategy NAV drawdown from peak, marked at the open of decision day t (known before the t+1 fill)
+    watch: 0.05
+    halve: 0.10
+    stop_new_positions: 0.15
+    exit_to_cash: 0.20
+    cooldown_months: 3  # after an exit, stay in cash 3 rebalances, then reset the peak to the current NAV
+
+costs:
+  commission_usd_per_share: 0.0035
+  half_spread_bp_per_leg: 5          # assumption; sweep below
+  sweep_bp: [0, 5, 10, 20, 30, 50]
+  break_even: gross excess return / turnover
+
+protocol:
+  scheme: expanding-window walk-forward
+  train_start: 2007-01-01
+  validation_folds: annual, 2013 .. 2023 (11 folds, see results/folds.csv)
+  retrain: once per fold (yearly)
+  training_samples: every session with a complete label (overlapping 21-day labels)
+  evaluation_samples: month-end decision dates inside the validation year
+  purge_sessions: 21     # drop training rows whose label window reaches the validation block
+  embargo_sessions: 0    # training never comes after validation, so no embargo is needed
+  nested_tuning: last 2 years of each training window (purged) as inner validation
+  shuffle: forbidden
+
+models:
+  ladder: [zero, historical_mean, rule_top2_mom_252_skip21, ridge, lightgbm]
+  ridge:
+    alpha_grid: logspace(-3, 5, 17)
+    preprocessing: winsorize 1/99 + standard scale, fit inside each training fold
+  lightgbm:
+    objective: l1
+    max_depth_max: 3
+    num_leaves_max: 15
+    learning_rate: 0.02
+    optuna_trials_total: 50
+    seed: 42
+
+triage:
+  gates: [placebo, ic_hac, quintile_shape, turnover, benjamini_hochberg]
+  newey_west_lag: 21
+  fdr_alpha: 0.05
+  cluster_abs_corr: 0.8
+
+holdout:
+  period: [2024-01-01, 2025-12-31]
+  status: SEALED
+  allowed_evaluations: 1
+  who_runs: M1 (not the pipeline author), from git tag freeze-v1
+
+ledger:
+  file: results/run_log.csv
+  rule: one row per run, written immediately after the run (commit, data hash, config hash, result, gate)
