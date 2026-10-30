@@ -23,6 +23,8 @@ The raw provider snapshots remain in local work storage and are excluded from th
 - docs/GITHUB_GETTING_STARTED_VI.md
 - docs/DECISIONS_AND_OPEN_ITEMS_EN.md
 
-Create a project virtual environment, install requirements-data.txt, then run `python scripts/download_development.py` from the root. The source probe ran on the Mac using a pre-existing environment; a clean Windows run is UNTESTED. Model dependencies and training/portfolio code are not yet added. The script writes only development data, caches and quality manifests.
+Create a project virtual environment, install requirements-data.txt, then run `python scripts/download_development.py` from the root. The source probe ran on the Mac using a pre-existing environment; a Windows rerun on 28/10/2026 matched rows, dates and dividend counts (results/data_quality/windows_rerun.json). The script writes only development data, caches and quality manifests.
+
+Reruns never overwrite the fixed records `five_development_access.json` (original Mac download) or `windows_rerun.json` (M2-01). Each run of `download_development.py` and `check_rerun.py` writes its own timestamped file under `results/data_quality/reruns/`; commit that file as your reproduction evidence and compare `stable_sha256` (Adj Close is excluded because Yahoo back-adjusts it with every new dividend).
 
 This is the new ETF workspace. The prior Vietnam prototype remains separate under vietnam-ml-trading. Its costs, taxes and settlement rules must not be copied into a US ETF account without a new contract.

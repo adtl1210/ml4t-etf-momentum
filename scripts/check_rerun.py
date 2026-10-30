@@ -3,8 +3,11 @@
 Run from the repo root after downloading (scripts/download_development.py or notebook 00):
     python scripts/check_rerun.py
 
-Writes results/data_quality/windows_rerun.json. Does not download anything and never touches holdout dates.
+Each run writes its own file: results/data_quality/reruns/check_<UTC time>_<OS>.json.
+results/data_quality/windows_rerun.json is the fixed M2-01 record (28/10/2026) and is never overwritten.
+Does not download anything and never touches holdout dates.
 """
+from datetime import datetime, timezone
 from pathlib import Path
 import hashlib
 import json
@@ -15,7 +18,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw" / "development"
 ORIGINAL = ROOT / "results" / "data_quality" / "five_development_access.json"
-OUT = ROOT / "results" / "data_quality" / "windows_rerun.json"
+RERUNS = ROOT / "results" / "data_quality" / "reruns"
 HOLDOUT_START = pd.Timestamp("2024-01-01")
 
 # Columns that do not depend on the download date. Adj Close is excluded on purpose:
@@ -65,7 +68,7 @@ def main() -> None:
         records.append(rec)
 
     summary = {
-        "classification": "Re-download comparison for M2-01; development period only",
+        "classification": "Re-download comparison against the original Mac access record; development period only",
         "platform": platform.platform(),
         "pandas_version": pd.__version__,
         "holdout_evaluations": 0,
@@ -80,12 +83,16 @@ def main() -> None:
         ),
         "records": records,
     }
-    OUT.write_text(json.dumps(summary, indent=2) + "\n")
+    now = datetime.now(timezone.utc)
+    summary["checked_utc"] = now.isoformat(timespec="seconds")
+    RERUNS.mkdir(parents=True, exist_ok=True)
+    out = RERUNS / f"check_{now:%Y%m%dT%H%M%SZ}_{platform.system().lower()}.json"
+    out.write_text(json.dumps(summary, indent=2) + "\n")
     for r in records:
         print(f"{r['symbol']}: rows {r['rows_match']}, dates {r['dates_match']}, "
               f"sha(LF) match {r['sha256_match_after_lf']}, AdjClose/Close {r['adj_close_over_close_last_day']}, "
               f"stable {r['stable_sha256'][:12]}")
-    print("Wrote", OUT.relative_to(ROOT))
+    print("Wrote", out.relative_to(ROOT), "(fixed records untouched)")
 
 
 if __name__ == "__main__":
