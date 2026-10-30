@@ -44,3 +44,5 @@ python scripts/check_rerun.py
 python scripts/build_dataset.py
 python -m pytest -q tests
 ```
+
+Mỗi lần chạy `download_development.py` và `check_rerun.py` ghi ra một file mới trong `results/data_quality/reruns/` (tên có ngày giờ UTC và hệ điều hành). Hai file gốc `five_development_access.json` (lần tải đầu trên Mac) và `windows_rerun.json` (M2-01) không bao giờ bị ghi đè. Khi chạy lại (M4, M5): commit file mới của mình trong `reruns/` làm bằng chứng, và so `stable_sha256` với bảng trong `windows_rerun.json`.
