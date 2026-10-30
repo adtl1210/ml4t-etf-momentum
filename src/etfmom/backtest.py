@@ -1,139 +1,102 @@
-"""M2-08: monthly backtest engine.
+"""Revised monthly engine with5bps scenario cost and latched prior-close risk.
+Source-field share cash-account diagnostic; dividend payable dates unresolved.
 
-Timeline for each decision date d (last session of a month):
-  1. scores known at the close of d -> target weights (top 2 with score > 0, 50% each);
-  2. vol gate: if spy_rvol_pct(d) > 0.80, halve the target;
-  3. kill-switch: drawdown of the strategy NAV marked at the open of d (known before the fill);
-  4. trade at the open of the next session e = d+1, paying costs on |dw| from the drifted weights;
-  5. hold until the next fill; daily NAV is marked at opens with total returns, cash earns cash_rate(d).
-
-A holding period is only simulated if its end (the next fill) is inside the data, so the last
-development decision whose holding would run into 2024 is dropped.
+Dividend receivables NEVER become buying power in this version. This is explicit
+restricted-cash sensitivity, not a certified US broker or raw/PIT simulation.
 """
-from dataclasses import dataclass, field
-
+import math
 import numpy as np
 import pandas as pd
+from .kill_switch import StrictKillSwitch
+from .costs import transaction_cost
 
-from etfmom.costs import trade_cost
+def release_lag(day):
+    day=pd.Timestamp(day)
+    return 4 if day<pd.Timestamp('2017-09-05') else (3 if day<pd.Timestamp('2024-05-28') else 2)
 
+def allocate(scores,vols,eligible,allocator='equal_weight',scale=1.):
+    selected=sorted([s for s in scores if eligible.get(s,False)],key=lambda s:(-scores[s],s))[:2]
+    if not selected:return {}
+    if allocator=='equal_weight':return {s:.5*scale for s in selected}
+    inv={s:1/max(vols[s],1e-8) for s in selected};den=sum(inv.values());budget=len(selected)*.5
+    return {s:min(.5,budget*inv[s]/den)*scale for s in selected}
 
-@dataclass
-class BacktestConfig:
-    top_n: int = 2
-    max_weight: float = 0.5
-    vol_gate: bool = True
-    vol_gate_pct: float = 0.80
-    kill_switch: bool = True
-    ks_halve: float = 0.10
-    ks_stop_new: float = 0.15
-    ks_exit: float = 0.20
-    ks_cooldown: int = 3
-    half_spread_bp: float | dict = 5.0
-    commission_per_share: float = 0.0035
+class MonthlyCashEngine:
+    def __init__(self,daily,start,end):
+        self.names=sorted(daily.ticker.unique());self.dates=sorted(daily.loc[daily.date.between(start,end),'date'].unique())
+        self.rows={pd.Timestamp(day):{r.ticker:r for r in g.itertuples()} for day,g in daily.groupby('date') if pd.Timestamp(start)<=day<=pd.Timestamp(end)}
+        self.lag_adv={}
+        for s,g in daily.sort_values('date').groupby('ticker'):
+            for row,adv in zip(g.itertuples(),g.adv20_shares.shift(1)):self.lag_adv[(pd.Timestamp(row.date),s)]=adv
 
-
-@dataclass
-class BacktestResult:
-    periods: pd.DataFrame
-    weights: pd.DataFrame
-    nav: pd.Series = field(repr=False)
-
-
-def top_n_weights(scores: pd.Series, n: int = 2, cap: float = 0.5) -> pd.Series:
-    """Equal weight (cap each) on the top-n scores that are strictly positive; the rest is cash."""
-    s = scores.dropna()
-    chosen = s[s > 0].sort_values(ascending=False, kind="stable").head(n)
-    w = pd.Series(0.0, index=scores.index)
-    w[chosen.index] = cap
-    return w
-
-
-def _wide(panel: pd.DataFrame, col: str) -> pd.DataFrame:
-    return panel.pivot(index="date", columns="symbol", values=col).sort_index()
-
-
-def run_backtest(panel: pd.DataFrame, scores: pd.DataFrame, cfg: BacktestConfig | None = None,
-                 spy_rvol_pct: pd.Series | None = None) -> BacktestResult:
-    """scores: index = decision dates, columns = symbols (higher = better). NaN score = not eligible."""
-    cfg = cfg or BacktestConfig()
-    ret_oo = _wide(panel, "ret_oo")
-    opens = _wide(panel, "open")
-    cash = panel.groupby("date")["cash_rate"].first().reindex(ret_oo.index)
-    sessions = ret_oo.index
-    pos = pd.Series(np.arange(len(sessions)), index=sessions)
-    symbols = list(ret_oo.columns)
-
-    decisions = [d for d in scores.index if d in pos.index]
-    nav, peak, cooldown = 1.0, 1.0, 0
-    nav_at_decision = 1.0                       # NAV marked at the open of the decision day
-    held = pd.Series(0.0, index=symbols)          # drifted weights before the next trade
-    nav_path, rows, wrows = {}, [], {}
-
-    for k, d in enumerate(decisions):
-        if k + 1 >= len(decisions):
-            break  # no next fill: the holding period cannot be closed inside the data
-        e_i, end_i = pos[d] + 1, pos[decisions[k + 1]] + 1
-        if end_i >= len(sessions):
-            break  # the next fill would be after the last development session
-        # --- drawdown uses only NAV marks up to the open of d (known before the close of d)
-        if cooldown == 0:
-            peak = max(peak, nav_at_decision)
-        dd = 1 - nav_at_decision / peak
-        target = top_n_weights(scores.loc[d, symbols], cfg.top_n, cfg.max_weight)
-        gate_on = bool(cfg.vol_gate and spy_rvol_pct is not None and spy_rvol_pct.get(d, np.nan) > cfg.vol_gate_pct)
-        if gate_on:
-            target *= 0.5
-        ks_state = "normal"
-        if cfg.kill_switch:
-            if cooldown > 0:
-                ks_state, target = "cooldown", target * 0.0
-                cooldown -= 1
-                if cooldown == 0:
-                    peak = nav_at_decision  # reset: drawdown restarts from the current NAV
-            elif dd >= cfg.ks_exit:
-                # cash for ks_cooldown rebalances in total, counting this one
-                ks_state, target, cooldown = "exit", target * 0.0, cfg.ks_cooldown - 1
-            elif dd >= cfg.ks_stop_new:
-                ks_state = "stop_new"
-                target = np.minimum(target, held) * 0.5
-            elif dd >= cfg.ks_halve:
-                ks_state, target = "halve", target * 0.5
-            elif dd >= 0.05:
-                ks_state = "watch"
-
-        e = sessions[e_i]
-        cost = trade_cost(target.to_dict(), held.to_dict(), opens.loc[e].to_dict(), cfg.half_spread_bp,
-                          cfg.commission_per_share)
-        turnover = float((target - held).abs().sum())
-        nav_start = nav * (1 - cost)
-
-        # --- hold from open e to open of the next fill, marking daily at opens
-        w_cash = 1 - target.sum()
-        daily_cash = cash.loc[d] / 252
-        growth = (1 + ret_oo.iloc[e_i + 1:end_i + 1].fillna(0.0)).cumprod()
-        asset_val = growth.mul(target, axis=1)
-        cash_val = w_cash * (1 + daily_cash) ** np.arange(1, len(growth) + 1)
-        port = asset_val.sum(axis=1) + cash_val
-        marks = nav_start * port
-        nav_path.update(marks.to_dict())
-        # Peak/drawdown for the next decision may only use marks up to the open of that decision day
-        next_d = sessions[end_i - 1]
-        known = marks[marks.index <= next_d]
-        if cooldown == 0 and len(known):
-            peak = max(peak, float(known.max()))
-        nav_at_decision = float(known.iloc[-1]) if len(known) else nav_start
-        gross_ret = float(port.iloc[-1] - 1)
-        nav = float(nav_start * port.iloc[-1])
-        held = (asset_val.iloc[-1] / port.iloc[-1]).reindex(symbols).fillna(0.0)
-
-        rows.append({"decision": d, "fill": e, "end": sessions[end_i], "gross_ret": gross_ret,
-                     "cost": cost, "net_ret": (1 - cost) * (1 + gross_ret) - 1,
-                     "cash_ret": (1 + daily_cash) ** len(growth) - 1, "turnover": turnover,
-                     "exposure": float(target.sum()), "vol_gate": gate_on, "kill_switch": ks_state,
-                     "drawdown_at_decision": dd, "nav": nav})
-        wrows[d] = target
-
-    periods = pd.DataFrame(rows)
-    weights = pd.DataFrame(wrows).T.reindex(columns=symbols)
-    return BacktestResult(periods=periods, weights=weights, nav=pd.Series(nav_path, name="nav").sort_index())
+    def run(self,signals,per_leg_bps=5.,kill_switch=True,max_name_target=.5):
+        cash=100000.;dividend_claim=0.;lots={s:[] for s in self.names};receivables=[];desired={s:0 for s in self.names}
+        nav_prev=100000.;previous_prices={};last_nav=100000.;history=[];trades=[];events=[];holdings=[]
+        def qty(s):return sum(l['qty'] for l in lots[s])
+        def pending():return sum(x['amount'] for x in receivables)
+        def nav(prices):return cash+pending()+dividend_claim+sum(qty(s)*prices[s] for s in self.names)
+        friction=transaction_cost(1.,per_leg_bps)
+        risk=StrictKillSwitch(cash);last_stage=0;last_weights={}
+        for i,day in enumerate(self.dates):
+            day=pd.Timestamp(day);rows=self.rows[day];action=risk.observe_previous_close(nav_prev);risk_stage=action.stage if kill_switch else 0;mult=action.investment_multiplier if kill_switch else 1.;op={s:float(rows[s].open) for s in self.names};cl={s:float(rows[s].close) for s in self.names}
+            for z in receivables:
+                if z['due']==i:cash+=z['amount'];events.append(dict(date=day,kind='sale_cash_released',amount=z['amount']))
+            receivables=[z for z in receivables if z['due']>i]
+            # Entitlement determined before ex-date open orders; includes owned unsettled buys.
+            for s in self.names:
+                amount=qty(s)*float(rows[s].distribution)
+                if amount:
+                    dividend_claim+=amount;events.append(dict(date=day,ticker=s,kind='gross_distribution_receivable_no_release',amount=amount))
+            if day in signals:
+                last_weights=signals[day];weights={s:w*mult for s,w in last_weights.items()}
+                if sum(weights.values())>1+1e-9 or any(w<0 or w>max_name_target+1e-9 for w in weights.values()):raise ValueError('Invalid target weights')
+                for s in self.names:
+                    desired[s]=math.floor(nav_prev*weights.get(s,0)/previous_prices[s]) if s in previous_prices else 0
+            # Escalations act daily, never wait for another monthly rebalance.
+            if risk_stage>last_stage and risk_stage>=2 and day not in signals:
+                for s in self.names:
+                    risk_target=math.floor(nav_prev*last_weights.get(s,0)*mult/previous_prices[s]) if s in previous_prices else 0
+                    desired[s]=min(desired[s],qty(s),risk_target)
+            if risk_stage>=3:desired={s:min(desired[s],qty(s)) for s in self.names}
+            if risk_stage>=4:desired={s:0 for s in self.names}
+            last_stage=risk_stage
+            if i==len(self.dates)-1:desired={s:0 for s in self.names}
+            before=nav(op);cost_today=0.;turnover=0.;used={s:0. for s in self.names}
+            for side in ['SELL','BUY']:
+                for s in self.names:
+                    current=qty(s);delta=current-desired[s] if side=='SELL' else desired[s]-current
+                    if delta<=0:continue
+                    p=op[s];adv=self.lag_adv[(day,s)]
+                    if not np.isfinite(p) or p<=0 or not np.isfinite(adv) or adv<=0:continue
+                    capacity=max(0,math.floor(.01*adv-used[s]))
+                    if side=='SELL':
+                        available=sum(l['qty'] for l in lots[s] if l['due']<=i)
+                        amount=min(delta,available,capacity)
+                    else:
+                        cap=max_name_target*mult
+                        room=max(0,(cap*nav(op)-current*p)/(p*(1+cap*friction)))
+                        amount=min(delta,math.floor(cash/(p*(1+friction))),capacity,math.floor(room))
+                    amount=int(amount)
+                    if amount<=0:continue
+                    notional=amount*p;fee=notional*friction;cost_today+=fee;turnover+=notional;used[s]+=amount
+                    if side=='BUY':
+                        cash-=notional+fee;lots[s].append(dict(qty=amount,due=i+release_lag(day),bought=i))
+                    else:
+                        left=amount
+                        for lot in lots[s]:
+                            if lot['due']>i:continue
+                            take=min(left,lot['qty']);lot['qty']-=take;left-=take
+                            if take:holdings.append((i-lot['bought'],take*p))
+                            if left==0:break
+                        lots[s]=[l for l in lots[s] if l['qty']]
+                        receivables.append(dict(amount=notional-fee,due=i+release_lag(day)))
+                    trades.append(dict(date=day,ticker=s,side=side,shares=amount,price=p,notional=notional,cost=fee,release_index=i+release_lag(day)))
+            after=nav(op)
+            if abs(after-(before-cost_today))>1e-6:raise AssertionError('Cash/NAV cost identity failed')
+            if cash< -1e-7 or any(qty(s)<0 for s in self.names):raise AssertionError('Borrowing/shorting')
+            last_nav=nav(cl);values={s:qty(s)*cl[s] for s in self.names};gross=sum(values.values())/last_nav
+            if gross>1+1e-8:raise AssertionError('Gross leverage above one')
+            history.append(dict(date=day,nav=last_nav,prior_close_nav=nav_prev,risk_stage=risk_stage,risk_drawdown=action.drawdown,risk_peak=risk.peak,risk_multiplier=mult,cash=cash,sale_receivables=pending(),distribution_receivables=dividend_claim,position_value=sum(values.values()),gross_exposure=gross,max_name_weight=max(values.values())/last_nav,cost=cost_today,traded_notional=turnover,**{f'shares_{s}':qty(s) for s in self.names}))
+            nav_prev=last_nav;previous_prices=cl
+        hold=sum(d*v for d,v in holdings)/sum(v for d,v in holdings) if holdings else float('nan')
+        return dict(nav=pd.DataFrame(history),trades=pd.DataFrame(trades),events=pd.DataFrame(events),average_closed_holding_sessions=hold)

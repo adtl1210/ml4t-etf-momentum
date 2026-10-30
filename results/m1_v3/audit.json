@@ -1,0 +1,15 @@
+{
+  "checks": [
+    "PASS33 nested label-end boundaries",
+    "PASS all monthly entry/exit endpoints, no2024 endpoint",
+    "PASS3 real-data feature truncation tests",
+    "PASS all base executed open prices/5bps/NAV identities and no buys in stage>=15%",
+    "Lag1 diagnostic recorded; it shifts prediction features without re-fitting models and is not a pass/fail leakage proof"
+  ],
+  "ridge_absolute_break_even_bracket_bps": [
+    36.015625,
+    36.09375
+  ],
+  "note": "A sign-change bracket, not a differentiable/unique root guarantee; costs can change cash and risk paths",
+  "holdout_accessed": false
+}

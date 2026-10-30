@@ -1,0 +1,49 @@
+Completed models fold 2013
+Completed models fold 2014
+Completed models fold 2015
+Completed models fold 2016
+Completed models fold 2017
+Completed models fold 2018
+Completed models fold 2019
+Completed models fold 2020
+Completed models fold 2021
+Completed models fold 2022
+Completed models fold 2023
+Completed account HistoricalMean_plain
+Completed account HistoricalMean_lag1_plain
+Completed account LightGBM_kill
+Completed account LightGBM_plain
+Completed account LightGBM_lag1_plain
+Completed account Ridge_kill
+Completed account Ridge_plain
+Completed account Ridge_lag1_plain
+Completed account Rule_kill
+Completed account Rule_plain
+Completed account Rule_lag1_plain
+Completed account Zero_plain
+Completed account Zero_lag1_plain
+Completed account SPY_BH_plain
+Completed account SixtyForty_plain
+Completed account EqualWeight_plain
+Completed cost sweep Rule
+Completed cost sweep Ridge
+Completed cost sweep LightGBM
+Completed cost sweep EqualWeight
+                  variant     cagr   sharpe       mdd
+     HistoricalMean_plain 0.004837 0.099921  0.183454
+HistoricalMean_lag1_plain 0.004837 0.099921  0.183454
+            LightGBM_kill 0.050286 0.647648  0.137085
+           LightGBM_plain 0.089347 0.729719  0.250456
+      LightGBM_lag1_plain 0.085545 0.699423  0.245133
+               Ridge_kill 0.036036 0.523895  0.129843
+              Ridge_plain 0.068469 0.624462  0.220499
+         Ridge_lag1_plain 0.068322 0.614897  0.206345
+                Rule_kill 0.058595 0.772026  0.146773
+               Rule_plain 0.076142 0.679523  0.206200
+          Rule_lag1_plain 0.089039 0.789541  0.206960
+               Zero_plain 0.000000 0.000000 -0.000000
+          Zero_lag1_plain 0.000000 0.000000 -0.000000
+             SPY_BH_plain 0.118959 0.797188  0.308150
+         SixtyForty_plain 0.077203 0.830213  0.196914
+        EqualWeight_plain 0.068784 0.844224  0.216399
+Candidate for future freeze: Rule

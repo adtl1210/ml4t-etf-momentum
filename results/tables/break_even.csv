@@ -1,0 +1,7 @@
+model,criterion,lower_bps,upper_bps,status,monotone
+Rule,net_CAGR_zero,,,not reached through50bps,False
+Rule,excess_CAGR_vs_EW_same_cost,0.0,0.0,no positive cost advantage at0bps,False
+Ridge,net_CAGR_zero,30.0,50.0,full-replay grid bracket; no interpolated point,True
+Ridge,excess_CAGR_vs_EW_same_cost,0.0,0.0,no positive cost advantage at0bps,True
+LightGBM,net_CAGR_zero,,,not reached through50bps,True
+LightGBM,excess_CAGR_vs_EW_same_cost,0.0,0.0,no positive cost advantage at0bps,True

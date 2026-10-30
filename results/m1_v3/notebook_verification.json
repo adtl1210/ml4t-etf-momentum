@@ -1,0 +1,17 @@
+[
+  {
+    "notebook": "01_setup",
+    "executed_evidence_cells": 2,
+    "exit_code": 0
+  },
+  {
+    "notebook": "05_models",
+    "executed_evidence_cells": 3,
+    "exit_code": 0
+  },
+  {
+    "notebook": "07_results",
+    "executed_evidence_cells": 3,
+    "exit_code": 0
+  }
+]
