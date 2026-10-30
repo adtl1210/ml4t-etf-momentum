@@ -16,8 +16,8 @@ The hypothesis is falsified if:
 
 ## 1.4 Model Deployment Selection Criteria
 A complex ML model (Ridge/LightGBM) is promoted over the non-ML Rule Baseline (Top-2 Momentum) only if:
-1. Paired 95% HAC CI of IC difference strictly excludes zero ($\text{CI}_{95}(\Delta\text{IC}) > 0$);
-2. Net Sharpe Ratio strictly exceeds the Rule baseline ($\text{Net Sharpe}_{\text{ML}} > \text{Net Sharpe}_{\text{Rule}}$); and
+1. Paired 95% HAC CI of IC difference strictly excludes zero (CI<sub>95%</sub>(ΔIC) > 0);
+2. Net Sharpe Ratio strictly exceeds the Rule baseline (Net Sharpe<sub>ML</sub> > Net Sharpe<sub>Rule</sub>); and
 3. Increased turnover cost does not erode gross alpha gains.
 
 ## 1.5 Pre-Registration & Research Ledger
