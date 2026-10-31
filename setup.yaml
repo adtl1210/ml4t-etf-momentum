@@ -1,111 +1,244 @@
-# DRAFT — NOT THE OFFICIAL PROTOCOL YET.
-# To be merged with M1's revised setup before any triage or model run. M1's audit (28/10) lists four
-# differences that will be adopted from M1's version:
-#   1. label: monthly, execution-aligned (open after decision k -> open after decision k+1), not fixed 21 sessions
-#   2. cash: 0 (no T-bill rate; publication time not verified) — panel already uses cash_rate = 0
-#   3. vol gate threshold: SPY quantile fitted on the training window, frozen for the validation year
-#   4. volatility: arithmetic total returns, not log returns
-# The official protocol commit (this file without the DRAFT header) must precede the first result.
-#
-# Trading setup v1 + evaluation protocol (M2-06).
-
-version: 1-draft
-drafted: 2026-10-28
-
-universe:
-  symbols: [SPY, QQQ, IEF, TLT, GLD]
-  selection: fixed menu chosen ex-post (2026); PIT universe level = FAIL, disclosed
-  eligibility:
-    rule: trailing 63-session median dollar volume (close x volume) at t >= threshold
-    min_median_dollar_volume_musd: 5      # all 5 ETFs eligible every month 2007-2023 at this level
-
-data:
-  source: yfinance 1.4.0, daily, auto_adjust=False, actions=True, repair=False
-  development: [2006-01-03, 2023-12-29]
-  prices: raw split-adjusted OHLC; Adj Close excluded (embeds post-2023 dividends)
-  total_return: cash distributions (Dividends + Capital Gains) added on the ex-date
-  calendar: XNYS (exchange_calendars); missing sessions flagged, never forward-filled
-  cash_rate: 0 (per M1 setup; ^IRX not used)
-
-timing:
-  decision: close of the last NYSE session of each month (t)
-  admissible_information: daily bars with date <= t (a bar is known after 16:00 ET)
-  execution: open of the next session (t+1)
-  rebalance: monthly
-
-label:
-  name: fwd_ret_21
-  definition: total return from open(t+1) to open(t+22), minus cash return over the same days
-  horizon_sessions: 21
-  matches_fill: true     # label starts at the same open price the backtest fills at
-
-features:
-  module: src/etfmom/features.py
-  longest_lookback_sessions: 252
-  warmup_ends: 2006-12-29      # first usable feature row 2007-01
-
-portfolio:
-  rule: rank ETFs by score; hold the top 2 with score > 0; 50% each
-  if_fewer_than_two_positive: unused weight stays in cash
-  max_weight_per_etf: 0.50
-  leverage: none
-  short_selling: none
-
-risk_controls:
-  vol_gate:
-    signal: SPY rvol_21 at t
-    threshold: expanding 80th percentile of SPY rvol_21 using data <= t
-    action: halve gross exposure (rest in cash)
-  kill_switch:          # strategy NAV drawdown from peak, marked at the open of decision day t (known before the t+1 fill)
-    watch: 0.05
-    halve: 0.10
-    stop_new_positions: 0.15
-    exit_to_cash: 0.20
-    cooldown_months: 3  # after an exit, stay in cash 3 rebalances, then reset the peak to the current NAV
-
-costs:
-  commission_usd_per_share: 0.0035
-  half_spread_bp_per_leg: 5          # assumption; sweep below
-  sweep_bp: [0, 5, 10, 20, 30, 50]
-  break_even: gross excess return / turnover
-
-protocol:
-  scheme: expanding-window walk-forward
-  train_start: 2007-01-01
-  validation_folds: annual, 2013 .. 2023 (11 folds, see results/folds.csv)
-  retrain: once per fold (yearly)
-  training_samples: every session with a complete label (overlapping 21-day labels)
-  evaluation_samples: month-end decision dates inside the validation year
-  purge_sessions: 21     # drop training rows whose label window reaches the validation block
-  embargo_sessions: 0    # training never comes after validation, so no embargo is needed
-  nested_tuning: last 2 years of each training window (purged) as inner validation
-  shuffle: forbidden
-
-models:
-  ladder: [zero, historical_mean, rule_top2_mom_252_skip21, ridge, lightgbm]
-  ridge:
-    alpha_grid: logspace(-3, 5, 17)
-    preprocessing: winsorize 1/99 + standard scale, fit inside each training fold
-  lightgbm:
-    objective: l1
-    max_depth_max: 3
-    num_leaves_max: 15
-    learning_rate: 0.02
-    optuna_trials_total: 50
-    seed: 42
-
-triage:
-  gates: [placebo, ic_hac, quintile_shape, turnover, benjamini_hochberg]
-  newey_west_lag: 21
-  fdr_alpha: 0.05
-  cluster_abs_corr: 0.8
-
-holdout:
-  period: [2024-01-01, 2025-12-31]
-  status: SEALED
-  allowed_evaluations: 1
-  who_runs: M1 (not the pipeline author), from git tag freeze-v1
-
-ledger:
-  file: results/run_log.csv
-  rule: one row per run, written immediately after the run (commit, data hash, config hash, result, gate)
+{
+  "setup_version": "ETF-v3-M2-merged-20261030",
+  "status": "Official revised DEVELOPMENT protocol; NOT holdout freeze",
+  "registered_after_development_results": true,
+  "scope": "Fixed selected survivor menu; no survivorship-free all-ETF claim",
+  "universe": [
+    "SPY",
+    "QQQ",
+    "IEF",
+    "TLT",
+    "GLD"
+  ],
+  "data": {
+    "development_start": "2006-01-01",
+    "development_end": "2023-12-31",
+    "first_complete_decision": "2007-02-28",
+    "feature_warmup_sessions": 252,
+    "calendar": "XNYS; actual endpoints use verified common development sessions",
+    "corporate_actions": "Payable-date and raw/split vintage audits unresolved",
+    "source_commit": "f80bbfeb84ca0f53382699fe28e31f1085f20e22"
+  },
+  "holdout": {
+    "start": "2024-01-01",
+    "end": "2025-12-31",
+    "evaluations": 0,
+    "sealed": true,
+    "open_condition": "Full data/code/checklist review, immutable commit and data hashes, team freeze approval; calendar deadline alone is insufficient"
+  },
+  "decision": {
+    "frequency": "Monthly",
+    "time": "Last session close; features known through that close",
+    "execution": "Next session open, subject to affordability, settlement, capacity and tradability"
+  },
+  "label": {
+    "accepted_date": "2026-10-27",
+    "status": "User confirmed monthly label and monthly trading; other team-sheet changes unresolved; NOT a new freeze",
+    "decision_time": "Last trading-session close of month M",
+    "entry": "First observed trading-session open of month M+1",
+    "exit": "First observed trading-session open of month M+2",
+    "gross_target": "(exit_open + distributions with entry < ex_date <= exit) / entry_open - 1",
+    "cash_benchmark": "Current development assumption is zero cash interest; nonzero excess-return target requires a separately specified observable cash series",
+    "missing_endpoint": "Exclude incomplete monthly labels; never fetch 2024 prices to complete development labels",
+    "execution_caveat": "Ideal scheduled-open label; actual cash/settlement/capacity fills can differ and must be reported",
+    "history": "Development outcomes already observed; no claim of preregistration before all results"
+  },
+  "portfolio": {
+    "top_n": 2,
+    "max_target_per_name": 0.5,
+    "equal_weight": "0.5 per selected name, remainder cash",
+    "long_only": true,
+    "borrowing": false,
+    "shares": "Whole shares; source-unit audit pending",
+    "cash_return": 0,
+    "rule_score": "Causal total-return chain[t-21]/chain[t-252]-1",
+    "rule_positive_score_only": true,
+    "ml_mapping": "For each model select at most2 strictly positive scores among liquidity-eligible ETFs; deterministic symbol tie-break; no separate momentum eligibility for ML",
+    "cap_scope": "Rebalance target and order sizing; report drift between rebalances",
+    "eligibility": "Trailing63-session median Close*Volume >=5millionUSD at decision close, as M2 draft; not chosen from model outcomes"
+  },
+  "volatility_gate": {
+    "accepted_date": "2026-10-27",
+    "statistic": "SPY trailing21-session annualized volatility from causal daily total returns; sample std ddof=1 times sqrt(252)",
+    "training_sampling": "One observation per month-end training decision; expanding past across annual folds, excluding calibration and outer evaluation",
+    "threshold_quantile": 0.8,
+    "quantile_interpolation": "linear",
+    "threshold_update": "Fit once on outer model fitting-training block, then freeze for that outer year",
+    "trigger": "decision_vol21 strictly greater than threshold",
+    "high_state_multiplier": 0.5,
+    "timing": "Month-end close information, next-session-open orders; no same-bar fill",
+    "status": "Implemented in M2-merged v3 development replay; source and results linked by commit/hash"
+  },
+  "kill_switch": {
+    "accepted_date": "2026-10-27",
+    "mode": "Strict latched; no automatic recovery or restart within a continuous account path",
+    "nav_basis": "Previous-session closing total NAV including receivables, net of booked costs; high water mark starts at initial NAV",
+    "thresholds": {
+      "0.05": "Alert only",
+      "0.10": "Multiply investment targets by0.5",
+      "0.15": "Keep0.5 multiplier; prohibit all buys; allow reductions/sells",
+      "0.20": "Cancel buy orders; request full liquidation; maintain cash thereafter"
+    },
+    "combination": "Multiply volatility and drawdown multipliers; buying prohibition and liquidation override portfolio targets",
+    "timing": "Evaluate every trading day from prior close; act at next open subject to tradability, settlement and capacity",
+    "reset": "Never reset at fold/year boundaries; separate fresh instance only for an independent scenario/account path",
+    "execution": "Persistent liquidation requests until filled; do not assert instant liquidation or guaranteed maximum20% drawdown",
+    "status": "Implemented in M2-merged v3 development replay; source and results linked by commit/hash"
+  },
+  "costs": {
+    "accepted_date": "2026-10-27",
+    "base_per_leg_bps": 5,
+    "model": "Proportional all-in scenario on absolute executed notional; buy and sell each incur cost",
+    "status": "Implemented in M2-merged v3 development replay; source and results linked by commit/hash",
+    "broker_schedule_verified": false,
+    "per_share_model": "Separate optional scenario, not added on top of the 5bps base",
+    "stress_note": "Total-cost sweep may scale all 5bps; spread-only stress requires an explicit component split first"
+  },
+  "validation": {
+    "version": "monthly-revised-20261027",
+    "status": "Fold construction implemented and audited; not a holdout freeze",
+    "outer_years": [
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "refit": "Annual expanding past",
+    "inner_validation_months": 24,
+    "calibration_months": 12,
+    "minimum_inner_training_months": 24,
+    "first_fold_actual_inner_training_months": 32,
+    "purge": "Strict label_end < next partition first decision at all3 boundaries",
+    "embargo": "No additional post-validation embargo for strictly chronological expanding splits; label_end purging remains mandatory",
+    "final_model_fit": "Refit selected hyperparameters on final_fit only; calibration excluded",
+    "threshold_and_transforms": "Fit winsorization/scaler on respective fit block, vol gate on final_fit monthly SPY only; never calibration or outer outcomes",
+    "selection": "Inner pooled MAE,24monthly decisions; final fit and calibration disjoint",
+    "fold_table": "results/folds.csv",
+    "membership": "results/fold_membership.csv",
+    "old_protocol": "Legacy development outputs retain12-month tuning; do not relabel"
+  },
+  "models": {
+    "ladder": [
+      "Zero",
+      "HistoricalMean",
+      "Rule",
+      "Ridge",
+      "LightGBM"
+    ],
+    "features_module": "src/etfmom/features.py",
+    "feature_count": 15,
+    "triage": "Initial inner train diagnostics only; retain all15, no outcome-based feature deletion",
+    "ridge_alphas": [
+      0.001,
+      0.0031622776601683794,
+      0.01,
+      0.03162277660168379,
+      0.1,
+      0.31622776601683794,
+      1.0,
+      3.1622776601683795,
+      10.0,
+      31.622776601683793,
+      100.0,
+      316.22776601683796,
+      1000.0,
+      3162.2776601683795,
+      10000.0,
+      31622.776601683792,
+      100000.0
+    ],
+    "preprocessing": "Training-fit per-feature linear quantiles1%/99%; StandardScaler only for Ridge",
+    "lightgbm": {
+      "objective": "regression_l1",
+      "max_depth": [
+        2,
+        3
+      ],
+      "num_leaves": "3..2**max_depth",
+      "min_child_samples": [
+        10,
+        20,
+        40
+      ],
+      "lambda_l2": [
+        0.1,
+        1,
+        10
+      ],
+      "learning_rate": 0.02,
+      "n_estimators_cap": 400,
+      "early_stopping_rounds": 30,
+      "optuna_trials_per_fold": 4,
+      "optuna_trials_total_cap": 44,
+      "sampler": "Seeded TPE; all trials recorded; no outer objective"
+    },
+    "seed": 42,
+    "hyperparameter_selection": "Inner pooled MAE only; Ridge ties choose earlier alpha; Optuna lower trial index; refit on final_fit excluding calibration",
+    "conformal": "Pooled90% absolute-residual split calibration; finite-sample higher quantile; dependent panel diagnostic only"
+  },
+  "account": {
+    "initial_usd": 100000,
+    "cash_interest": 0,
+    "settlement": "US regime-specific T+3/T+2/T+1; T+1 integration pending before holdout",
+    "dividends": "Book entitlement separately from spendable cash; verified pay-date integration pending",
+    "capacity": "Legacy 1% lagged20-session mean share volume; source-unit audit pending"
+  },
+  "implementation": {
+    "folds": "Integrated into revised Rule runner; audited11folds",
+    "cost_helper": "Integrated5bps into revised engine; legacy engine unchanged",
+    "vol_gate_helper": "Integratedvol21/q80 training-frozen into revised Rule runner",
+    "kill_switch_helper": "Integrated daily prior-close latched states and persistent liquidation into revised engine; continuous across annual folds",
+    "legacy_pipeline": "Earlier M1/M2 code snapshots retained in their existing Git history; do not mix targets/results",
+    "production_enabled": false,
+    "revised_entry_point": "scripts/run_m1.py; full five-model development ladder",
+    "dividend_status": "Restricted receivable diagnostic; no fabricated payable dates",
+    "model_status": "Ridge and LightGBM executed on11annual folds; results/m1_v3"
+  },
+  "remaining_gates": [
+    "Corporate actions/pay-date and raw units",
+    "M3 ledger review/effective trial assumptions",
+    "Independent clean-clone reruns",
+    "Full checklist and freeze meeting",
+    "Holdout one-time evaluation after freeze"
+  ],
+  "provenance": {
+    "decision_date": "2026-10-27",
+    "legacy_snapshot": "configs/legacy_development_20261021.json",
+    "fold_table": "results/folds.csv",
+    "membership": "results/fold_membership.csv",
+    "no_backdating": true
+  },
+  "reporting": {
+    "hac_lags_monthly": 3,
+    "bootstrap_daily_block_sessions": 20,
+    "bootstrap_replicates": 500,
+    "cost_sweep_bps": [
+      0,
+      2,
+      5,
+      10,
+      15,
+      20,
+      30,
+      50
+    ],
+    "dsr": "Sensitivity only; independent effective trial count not identifiable. Report assumptions and nominal trials separately",
+    "stress": "Descriptive slices2020/2022;2008 is training, not outer OOS",
+    "annualization_sessions": 252,
+    "terminal_account": "Mark holdings and receivables; last day liquidation attempts; terminal wealth need not be fully spendable cash"
+  },
+  "history": {
+    "recorded_date": "2026-10-30",
+    "prior_results": "Legacy21Oct and revisedRule28Oct already observed; no claim of original pre-registration",
+    "prospective_scope": "Protocol/code commit precedes this v3 model replay; M3 review not falsely claimed",
+    "selection": "Retain Rule unless Ridge or LightGBM has paired IC lower95%HAC CI above0 AND netSharpe exceedsRule by0.05 AND total return positive; choose lower turnover then Ridge on tie; do not invert signs or retune after outer outcomes",
+    "metadata_correction": "Recorded30October after replay:15-feature availability startsFeb2007, firstinnertrain32months rather than old10-feature33. Date/count metadata only; no partition code, model or prediction change. Executed setup preserved in configs/executed_protocol_e75f432.json."
+  }
+}
