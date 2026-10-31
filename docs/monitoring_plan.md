@@ -1,9 +1,5 @@
 # POST-BACKTEST MONITORING & DEPLOYMENT PLAN
 
-**Project:** ETF Momentum Strategy  
-**Repo Path:** `docs/monitoring_plan.md`  
-**Owner / Maintainers:** M3 (Governance & Monitoring Specification) with M1/M4  
-
 ---
 
 ## 1. Executive Summary & Governance Scope
