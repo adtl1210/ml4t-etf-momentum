@@ -1,0 +1,51 @@
+{
+  "retrieved_utc": "2026-10-31T07:51:04+00:00",
+  "cutoff_ex_date_exclusive": "2024-01-01",
+  "raw_files_deleted_after_extraction": true,
+  "sources": [
+    {
+      "symbol": "SPY",
+      "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/spdr-etf-historical-distributions.xlsx",
+      "raw_sha256": "f78e5b6a2aa94cd1b684ea875b0936fce892f895016bc0c3374353f78d21a771",
+      "raw_bytes": 581234,
+      "rows_kept_ex_before_2024": 125,
+      "rows_dropped_ex_2024_or_later": 11,
+      "first_ex_date": "1993-03-19",
+      "last_ex_date": "2023-12-15"
+    },
+    {
+      "symbol": "TLT",
+      "url": "https://www.blackrock.com/varnish-api/blk-one01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=us-ishares&locale=en_US&portfolioId=239454&component=fundDownload&userType=individual",
+      "raw_sha256": "57852d392ec035ae5b308b03e5468f67ac07f322636edef2f0402f5dd4a97212",
+      "raw_bytes": 2548075,
+      "rows_kept_ex_before_2024": 257,
+      "rows_dropped_ex_2024_or_later": 34,
+      "first_ex_date": "2002-09-03",
+      "last_ex_date": "2023-12-14"
+    },
+    {
+      "symbol": "IEF",
+      "url": "https://www.blackrock.com/varnish-api/blk-one01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=us-ishares&locale=en_US&portfolioId=239456&component=fundDownload&userType=individual",
+      "raw_sha256": "8d4f7fcf606d9e990a1c0256b9ad688213825a5836712fba9e3bbeea933229c1",
+      "raw_bytes": 2487228,
+      "rows_kept_ex_before_2024": 257,
+      "rows_dropped_ex_2024_or_later": 34,
+      "first_ex_date": "2002-09-03",
+      "last_ex_date": "2023-12-14"
+    },
+    {
+      "symbol": "QQQ",
+      "url": "https://api.nasdaq.com/api/quote/QQQ/dividends?assetclass=etf",
+      "raw_sha256": "a099a141ba1a071a560c6922618c3b23ac8e879408e13d3e0ca6e398c5c1ad41",
+      "raw_bytes": 9738,
+      "rows_kept_ex_before_2024": 47,
+      "rows_dropped_ex_2024_or_later": 11,
+      "first_ex_date": "2012-06-15",
+      "last_ex_date": "2023-12-27"
+    },
+    {
+      "symbol": "GLD",
+      "note": "GLD pays no distributions (grantor trust holding gold)"
+    }
+  ]
+}
