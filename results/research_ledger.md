@@ -93,6 +93,15 @@ Template for new entries (write right after recording the run in `results/run_lo
 - **Outcome:** five CSVs match M1's receipt hashes; panel content unchanged. No model result affected.
 - **Decision:** snapshot package prepared for M4/M5 independent reproduction.
 
+#### Entry 5: Distribution reconciliation against independent sources
+- **Written (UTC):** 2026-10-31
+- **Run date (UTC):** 2026-10-31
+- **Executor:** M2
+- **Git commit:** branch `m2/issuer-distributions`
+- **What changed and why:** closes M1's audit items on distribution amounts and payable dates. Sources: SSGA (SPY), iShares (IEF, TLT), Nasdaq (QQQ, 2012 onwards). Only ex-dates before 2024 kept; raw downloads not stored. While first inspecting the SSGA workbook, three 2026 SPY dividend amounts were printed to the console; no prices or returns were read and nothing was computed from them.
+- **Outcome:** 548 vendor events match within ±0.001 USD. Two vendor errors found: QQQ 2020-09-21 (missing 0.38824) and TLT 2012-11-01 (missing 0.269553), each understating one day's total return by ≤ 0.22%. SPY exceptions from M1's audit explained. QQQ 2006–2011 not covered by the free source. Details: `results/data_quality/distributions/README.md`.
+- **Decision / next step:** M1 to decide whether to keep the frozen snapshot and disclose (recommended for this round) or patch the two dividends (requires a ledger entry before rerunning). `pay_dates.csv` available for the cash engine.
+
 ---
 
 ## Part 3 — Audit status (M3)
