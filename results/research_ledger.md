@@ -102,6 +102,17 @@ Template for new entries (write right after recording the run in `results/run_lo
 - **Outcome:** 548 vendor events match within ±0.001 USD. Two vendor errors found: QQQ 2020-09-21 (missing 0.38824) and TLT 2012-11-01 (missing 0.269553), each understating one day's total return by ≤ 0.22%. SPY exceptions from M1's audit explained. QQQ 2006–2011 not covered by the free source. Details: `results/data_quality/distributions/README.md`.
 - **Decision / next step:** M1 to decide whether to keep the frozen snapshot and disclose (recommended for this round) or patch the two dividends (requires a ledger entry before rerunning). `pay_dates.csv` available for the cash engine.
 
+#### Entry 6: Descriptive five-gate triage (notebook 04) and label/feature documentation (notebook 03)
+- **Written (UTC):** 2026-10-31
+- **Run date (UTC):** 2026-10-31 08:05
+- **Executor:** M2
+- **Git commit:** `c5d3f8a` (notebooks committed before the run)
+- **run_log rows:** R0031
+- **What changed and why:** completes the guideline's five triage gates on the same window as M1's IC/BH triage (first inner training window, 2007-02..2009-09, 32 months): placebo (previous-month feature), IC with Newey-West CI (lag 3), ICIR, decay at 2–3 months, rank-bucket shape, rank stability and top-minus-bottom spread vs 2× round-trip cost, Benjamini–Hochberg. Descriptive only; the fixed 15-feature set is retained as committed. Validation and holdout data not used.
+- **Outcome:** reproduces M1's triage exactly (max |ΔIC| ≈ 1e-16). No feature survives BH; only `rvol_ratio_21_63` has a raw IC CI excluding 0. `mom_252_skip21` (the Rule score) has IC ≈ 0.003 in this 2007–2009 window. `mom_126` and `cs_rank_mom_126` give identical ICs (same ranking). The two market-state features have no cross-sectional IC (M1's table shows 0.000; it should read "undefined").
+- **Note on provenance:** R0031 shows `git_dirty = True` because an unused, untracked script (`scripts/download_cash_rate.py`, the old IRX downloader, not imported by any notebook) was present. The code that ran is commit `c5d3f8a`. The script was moved out of the repository afterwards; the run was not repeated.
+- **Decision:** none needed; inputs for PDF Section 4.
+
 ---
 
 ## Part 3 — Audit status (M3)
