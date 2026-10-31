@@ -1,0 +1,393 @@
+{
+  "recorded_utc": "2026-10-31T08:44:58.192946+00:00",
+  "operator": "M2-machine-test",
+  "independence": "Must be confirmed by human; same-agent repeats are not independent",
+  "command": [
+    "C:\\Users\\THINKPAD\\anaconda3\\python.exe",
+    "C:\\Users\\THINKPAD\\AppData\\Local\\Temp\\claude\\C--Users-THINKPAD-Documents-ml4t-etf-momentum\\a3156f7e-4e56-4aa3-a9ed-f0a60e88926a\\scratchpad\\clean_clone\\scripts\\run_m1.py",
+    "--output",
+    "C:\\Users\\THINKPAD\\AppData\\Local\\Temp\\claude\\C--Users-THINKPAD-Documents-ml4t-etf-momentum\\a3156f7e-4e56-4aa3-a9ed-f0a60e88926a\\scratchpad\\clean_clone\\results\\repro_freshdownload_test\\run"
+  ],
+  "process_exit_code": 0,
+  "comparison_exit_code": 1,
+  "files": [
+    {
+      "file": "EqualWeight_plain_events.csv",
+      "reference_sha256": "a49052ae4dd792b6d592055874a3707f29e0084c6e2cd5857313eb8859483cff",
+      "actual_sha256": "cb2cb403d976d64061691c687da0cf8496cef88fbb6a13d895992d85c17c4220",
+      "exact_match": false
+    },
+    {
+      "file": "EqualWeight_plain_nav.csv",
+      "reference_sha256": "a1100194f1a519253088f97f23303008baa6c7e9b88d390e6c244f63e2e0cf0b",
+      "actual_sha256": "c53ce12ccfa2ba2aba050a6fdba35acb6e5858f47154d1f51b3005e7424c5085",
+      "exact_match": false
+    },
+    {
+      "file": "EqualWeight_plain_trades.csv",
+      "reference_sha256": "6c5501544bfd03013e162c5b8a0013b70e91640d20c8f294af6f718385d212c6",
+      "actual_sha256": "a9975ea6fdce8a9cc24e2edad7c6c63de16bdf93f2fe314b94a3732fc4992c72",
+      "exact_match": false
+    },
+    {
+      "file": "HistoricalMean_lag1_plain_events.csv",
+      "reference_sha256": "2930dd117808b24010545418cda537ec2229d6d7e6d41e226aa7d498256e153d",
+      "actual_sha256": "9a01bc56812f5ad64753ebfdf35ad77309429f1baef71b86e7c4dc073d4ae2d4",
+      "exact_match": false
+    },
+    {
+      "file": "HistoricalMean_lag1_plain_nav.csv",
+      "reference_sha256": "dca999922260667524da7994516e94b2563f9381b69008ebfc11f47ccc754895",
+      "actual_sha256": "33048bb9205dacf522440d6734a608b5db802b534ff5b9407127cb174cab3bed",
+      "exact_match": false
+    },
+    {
+      "file": "HistoricalMean_lag1_plain_trades.csv",
+      "reference_sha256": "f622ab26502ccec06c2599f465ec84e949ee0602022565ac4de120bc350464bf",
+      "actual_sha256": "c16b0240f427dc5d49d4de758297d812488bf378ca59bbf8efdcbb2ff33d69ee",
+      "exact_match": false
+    },
+    {
+      "file": "HistoricalMean_plain_events.csv",
+      "reference_sha256": "2930dd117808b24010545418cda537ec2229d6d7e6d41e226aa7d498256e153d",
+      "actual_sha256": "9a01bc56812f5ad64753ebfdf35ad77309429f1baef71b86e7c4dc073d4ae2d4",
+      "exact_match": false
+    },
+    {
+      "file": "HistoricalMean_plain_nav.csv",
+      "reference_sha256": "dca999922260667524da7994516e94b2563f9381b69008ebfc11f47ccc754895",
+      "actual_sha256": "33048bb9205dacf522440d6734a608b5db802b534ff5b9407127cb174cab3bed",
+      "exact_match": false
+    },
+    {
+      "file": "HistoricalMean_plain_trades.csv",
+      "reference_sha256": "f622ab26502ccec06c2599f465ec84e949ee0602022565ac4de120bc350464bf",
+      "actual_sha256": "c16b0240f427dc5d49d4de758297d812488bf378ca59bbf8efdcbb2ff33d69ee",
+      "exact_match": false
+    },
+    {
+      "file": "LightGBM_kill_events.csv",
+      "reference_sha256": "0920ef7edca4a3018e9add7a4f12cf86e7487c81bafb2942ccd4eff4f373f4d5",
+      "actual_sha256": "a49f84711c299232f250773fa8736a6d3dfb05ab258327fb32de6c7ba623eb48",
+      "exact_match": false
+    },
+    {
+      "file": "LightGBM_kill_nav.csv",
+      "reference_sha256": "4c568e60421c79ac14a908fd1869951363a0db0bee1265404589aea1d86a25f8",
+      "actual_sha256": "1772c0d51754f99802aa6511d05c861dd3cdfd4cc82d1f17f10f858f06330a50",
+      "exact_match": false
+    },
+    {
+      "file": "LightGBM_kill_trades.csv",
+      "reference_sha256": "b2e0feb2878cd0fa346e1c79b5ca30ab5f939d0f17cff8224d409d17b7f9a9d5",
+      "actual_sha256": "3f449d2998ea80a30d2d60455f74e1f4503349388c82dcfcc4f651fd139bf534",
+      "exact_match": false
+    },
+    {
+      "file": "LightGBM_lag1_plain_events.csv",
+      "reference_sha256": "f687dc4232f987a87eead60cce1431ae62c16d44a57f5727ba448f6b1463608f",
+      "actual_sha256": "f67f754be720cd0cb1775bc59af583bf5e9e8cdd839fa344d7b34f16b2d1cf28",
+      "exact_match": false
+    },
+    {
+      "file": "LightGBM_lag1_plain_nav.csv",
+      "reference_sha256": "9839d7749a7e72f40004cc3912ef4f357ab987058b5ce5f864a0752560e60eb5",
+      "actual_sha256": "d0cb8e53ccc7a66854b891f2c93810ee2b8745c3dfb977d76b27ed32211deef4",
+      "exact_match": false
+    },
+    {
+      "file": "LightGBM_lag1_plain_trades.csv",
+      "reference_sha256": "3b0212ba8eb71cc6233ebb4021ffdbc8c4ae8f594b8b51b3c33e1b158e38d4fa",
+      "actual_sha256": "fc10cd7f3a79c587f1151857a9cce1b9f83307983352ee6c457824de7d628729",
+      "exact_match": false
+    },
+    {
+      "file": "LightGBM_plain_events.csv",
+      "reference_sha256": "6ed9a712bf827f77819dc014e800e307659e6dad0ddc7e08049b1c4a99537fe3",
+      "actual_sha256": "d91779b563b92e719b5275849b8f4bde253c00b5e4bf92e08d92bb7244d9c3cf",
+      "exact_match": false
+    },
+    {
+      "file": "LightGBM_plain_nav.csv",
+      "reference_sha256": "7513d26c6de5124ca706fb050e45d5a5ad6d6144c7fff884365edea9a39e0a56",
+      "actual_sha256": "58ece11b021d668420b30fbd5ed179b82c0002e07ddcfdde1267d3633a336082",
+      "exact_match": false
+    },
+    {
+      "file": "LightGBM_plain_trades.csv",
+      "reference_sha256": "50b61f59b05df7144baa0a547d32dca0619799db62080ddd937c38379f798cd7",
+      "actual_sha256": "033de05a1c93fd8a869f10a709949d8bb7e80ff6a857c2bf16e6fd6950c2df98",
+      "exact_match": false
+    },
+    {
+      "file": "Ridge_kill_events.csv",
+      "reference_sha256": "f7654adb4b6c0a0ba57af4a4318938783aa883483d1bc4712ea00a914736a114",
+      "actual_sha256": "8d4531ed2d357b4cef450fefef345b4cc868a95d4e933b546d75cf889bba660e",
+      "exact_match": false
+    },
+    {
+      "file": "Ridge_kill_nav.csv",
+      "reference_sha256": "1e42987968cdb35b9c1ea48803a2de4d71bd6ad03efe916de7b002abfc6e4ed8",
+      "actual_sha256": "03611605cbaa1c6cc7b4c6a17e47592bee9eeb1b457b95644fbe6d44b1984bbd",
+      "exact_match": false
+    },
+    {
+      "file": "Ridge_kill_trades.csv",
+      "reference_sha256": "6b7b40646a41af2c06f1885716500bba5d065bd402c5587c27be80e8ca7c0191",
+      "actual_sha256": "0d850a592f5c9562297da88da933be6a41c3646d6679099588f7f788bbbb5eb0",
+      "exact_match": false
+    },
+    {
+      "file": "Ridge_lag1_plain_events.csv",
+      "reference_sha256": "858254d7a0e45bfbb1abee8f784473e5f131c1ddedee22180333ff2ee192c5a7",
+      "actual_sha256": "ffb70581477c27b01575fc08a98e71d5522a60d38bf8b97d8daaac0b41c9a7d1",
+      "exact_match": false
+    },
+    {
+      "file": "Ridge_lag1_plain_nav.csv",
+      "reference_sha256": "684b08f48efa5b290957d6a632d2088ae37872a0018313a7137d375d9430b8b3",
+      "actual_sha256": "f966b2bdaf6892b92223e62566986a98001e39536d0ec6018f070ed8b75071c5",
+      "exact_match": false
+    },
+    {
+      "file": "Ridge_lag1_plain_trades.csv",
+      "reference_sha256": "68394d0632b7b0a0aa4ea6014181e158aad47feadc9aeb9d8405c908a87d65bf",
+      "actual_sha256": "69c6b12bbf06c522fe2e3c5984c9e17ef1a6d46ed6df83417d615cc43dcec7ba",
+      "exact_match": false
+    },
+    {
+      "file": "Ridge_plain_events.csv",
+      "reference_sha256": "b1a9866268952db764cf304bcb6a26a93658ecaeb5a6084f25250f4e4cab30b1",
+      "actual_sha256": "cb702cbe730fd4cac790f96ed664811014d8eb1426a1b9e8c39f63a56af3c693",
+      "exact_match": false
+    },
+    {
+      "file": "Ridge_plain_nav.csv",
+      "reference_sha256": "27ced79623bb87894dd0eb8184f2ecdf05a0760a8e1779b6b7d012ebb17b2769",
+      "actual_sha256": "16fb023a8ee45765accfa98eb4b89700b9a3cb0f0e05863185b871131ccbf451",
+      "exact_match": false
+    },
+    {
+      "file": "Ridge_plain_trades.csv",
+      "reference_sha256": "6a0bd231986a81ee18af3ff2bdf14cba279f56746a422224a432ce38f7239f6c",
+      "actual_sha256": "394c34729acb5d109273585c030764af23968ca2564b005fe674663dc631130e",
+      "exact_match": false
+    },
+    {
+      "file": "Rule_kill_events.csv",
+      "reference_sha256": "eea4ec7d28a85c7da4e1e0fa89ed3d1ebaf9c7871d6ae0bcbc2f2b46bb0efc1e",
+      "actual_sha256": "eb72d724cdbadab22931fc85fb4de8ae98919a430db1d4e75d833df8d3d42b2a",
+      "exact_match": false
+    },
+    {
+      "file": "Rule_kill_nav.csv",
+      "reference_sha256": "ed1b4fe9d06dec998bcfdd3f8738880a682312f9ae6979c1f274d2bd5bdf72c1",
+      "actual_sha256": "94d84b889928b8c7b764ac8ed4685076ef3da06fd46e6a22d0961683d01b55de",
+      "exact_match": false
+    },
+    {
+      "file": "Rule_kill_trades.csv",
+      "reference_sha256": "74ca432509d37903faa03d5726fdcdd5e5e4c8082d9598288093b75b18c1a979",
+      "actual_sha256": "4a99848766b53b23a114c9df3c7ca34c2fdbb2e4fc0ae6624aec8779f5d44e6d",
+      "exact_match": false
+    },
+    {
+      "file": "Rule_lag1_plain_events.csv",
+      "reference_sha256": "ccc5e5d0387ed39f258e4e1ca43a64d7dfd2dcbb5e72f9e5c7e17766b19badfe",
+      "actual_sha256": "051d8426adb894f0bd829261d142f8f2b794ed3b980a5138fbe190cdd9191a43",
+      "exact_match": false
+    },
+    {
+      "file": "Rule_lag1_plain_nav.csv",
+      "reference_sha256": "2102d55c350c3b16f95027234df5e57bf362d34697f9647d518e41a7347f7906",
+      "actual_sha256": "44d11abb7ee5eec5cf5b26b4a1a59fda2a5ca9fc6a81a683172fa4c94a14ce65",
+      "exact_match": false
+    },
+    {
+      "file": "Rule_lag1_plain_trades.csv",
+      "reference_sha256": "d4b5391ccbc371148cfb2cab68f7b1f7d91d7d21761df201fa8ca272bd18be84",
+      "actual_sha256": "23e74415c683c7225c838867da27332dbfa26b7e085748ea42f48d4ce0bba4aa",
+      "exact_match": false
+    },
+    {
+      "file": "Rule_plain_events.csv",
+      "reference_sha256": "dbc59b579916fef727ca91e26530095ee1f183a12c7e65602742f511a8592ec2",
+      "actual_sha256": "56a284624e8794756463bb3e50701a0185f46af1410d815fef286fce4836dba6",
+      "exact_match": false
+    },
+    {
+      "file": "Rule_plain_nav.csv",
+      "reference_sha256": "0e728beb4404a0df3fddc7e87d4b0bc3f3c4e24b127806cc687e05f129476bef",
+      "actual_sha256": "d3d9cc0e190a78a741f229ee5022e65176decf8350b225e8ceaf5abfd6adcca5",
+      "exact_match": false
+    },
+    {
+      "file": "Rule_plain_trades.csv",
+      "reference_sha256": "8eb40721580c50515058cfa3af13e7f077cf787833b54cfe953d9e2ecfebefe3",
+      "actual_sha256": "b533a045d5d9cb975060c16fdd83b253363c1ef7115bc7726e4750eb5f449023",
+      "exact_match": false
+    },
+    {
+      "file": "SixtyForty_plain_events.csv",
+      "reference_sha256": "4cb1406f808a40a0ed9232d9078aa68900874fc5494882a1db4d4de9ee01d9b4",
+      "actual_sha256": "1aa88685df9ecaa6683380cc357bb170228ddc3367c68c7b6d19fd4dff2bfc8b",
+      "exact_match": false
+    },
+    {
+      "file": "SixtyForty_plain_nav.csv",
+      "reference_sha256": "d8d14e662738d926c67d1d2385fe421cbba22e68d426fc36b82e23dc816c4a72",
+      "actual_sha256": "303ec61f2dff9a74f4f74c8d3ef3f3715b0b487bbcdaf282950f95f80e3a019e",
+      "exact_match": false
+    },
+    {
+      "file": "SixtyForty_plain_trades.csv",
+      "reference_sha256": "00c0f35b195c8a94cda59e8e7539417eb3b38cb10d0eee04e4aa92a1743004c8",
+      "actual_sha256": "c1a4c9f97768adcd0c176985aeca91c8f335a4c241d0fbcfb0a8c9f4778b7b6a",
+      "exact_match": false
+    },
+    {
+      "file": "SPY_BH_plain_events.csv",
+      "reference_sha256": "6668fab1290987defa8d66577e581b91239c036caf90b168f752e0f6a6ae1a75",
+      "actual_sha256": "6668fab1290987defa8d66577e581b91239c036caf90b168f752e0f6a6ae1a75",
+      "exact_match": true
+    },
+    {
+      "file": "SPY_BH_plain_nav.csv",
+      "reference_sha256": "6220144e3f0e327eb2c567c4017a2bba22fdf6ebc0cc3a565a606aa740b30734",
+      "actual_sha256": "381ee50f268ef54db7686047367b2d47eb32831d3f0738df65ff2eebb6e21f6f",
+      "exact_match": false
+    },
+    {
+      "file": "SPY_BH_plain_trades.csv",
+      "reference_sha256": "1a6a1de8a2c2d97adbb790a4df8842df9647a01991e4b0965baec969589a107a",
+      "actual_sha256": "1a6a1de8a2c2d97adbb790a4df8842df9647a01991e4b0965baec969589a107a",
+      "exact_match": true
+    },
+    {
+      "file": "tables\\break_even.csv",
+      "reference_sha256": "86d43664eac73b100096ba04a505086d4e74528547073310d9ecbcf3e89e6bd4",
+      "actual_sha256": "86d43664eac73b100096ba04a505086d4e74528547073310d9ecbcf3e89e6bd4",
+      "exact_match": true
+    },
+    {
+      "file": "tables\\conformal.csv",
+      "reference_sha256": "b72b1a25b2957f4f14eda8085297d4a54acf3290fd0fcc751e1794a823097451",
+      "actual_sha256": "d0b0283e61aae2d481fd4e5e4066eb72392d3f4ae70f737b622a6b3db94da5c9",
+      "exact_match": false
+    },
+    {
+      "file": "tables\\cost_sweep.csv",
+      "reference_sha256": "98ffb36aed66a56a5ec22554fb4c396cc284ed852c78948b20237c714e5b14c7",
+      "actual_sha256": "736021713b2eb64d03a1a8ece01d9492b6c19e4e8d5e3f310073d1382d2092eb",
+      "exact_match": false
+    },
+    {
+      "file": "tables\\folds.csv",
+      "reference_sha256": "2e6cb0239d3614f7ddea6c837fd63b24c8a00fe08db1122a4c2e47a72d5bcd63",
+      "actual_sha256": "2e6cb0239d3614f7ddea6c837fd63b24c8a00fe08db1122a4c2e47a72d5bcd63",
+      "exact_match": true
+    },
+    {
+      "file": "tables\\headline.csv",
+      "reference_sha256": "5085f1268dd81df6d585c0d60e58265d2747c438541b275c5e180add83038461",
+      "actual_sha256": "655a1231c4bde8d679ecaf104afcf5e156635f041be7ddc9a30b6bf2457c66a3",
+      "exact_match": false
+    },
+    {
+      "file": "tables\\inference.csv",
+      "reference_sha256": "c77c7a3312360e0b8d5ff4aa1dea8672990aea9df52350a28d06af57eff1b07b",
+      "actual_sha256": "a85122a04c034f2b4f97ae074916f22be6c8f5b4b30d51dd314aaaea0e8b16ce",
+      "exact_match": false
+    },
+    {
+      "file": "tables\\inner_search.csv",
+      "reference_sha256": "003e41c2f7d502b9a1c130dd07be1cf24a9a9f5e23f0810a91b3be213ab5d81f",
+      "actual_sha256": "91947eb66804df3d94bca5ae8a7bc7810aef48e474386b5ea1381481d15c7a91",
+      "exact_match": false
+    },
+    {
+      "file": "tables\\monthly_dataset.csv",
+      "reference_sha256": "8d98f2ceae6e74b0fdf586472e49bc5a7b8a645ddb6e735cf2d9b00c497271bc",
+      "actual_sha256": "c398aa74f4604b3588eb2c22f3c9a5ca560c5f0996473500797ba24b85a9a1ec",
+      "exact_match": false
+    },
+    {
+      "file": "tables\\monthly_ic.csv",
+      "reference_sha256": "0aa77539f168ade02097261d1a908f23f8ac31847c17308a38a15757ab66337b",
+      "actual_sha256": "45c8bbb2de01715b95cdb8eb70860f1a42c1cddb37e493f5f6d8678eb0aa1d45",
+      "exact_match": false
+    },
+    {
+      "file": "tables\\paired_ic.csv",
+      "reference_sha256": "b2e4f54ae3e7bbe57782f800d8e4e09131438d4079f3f32deb4eb548d8000279",
+      "actual_sha256": "ee5f1c0ee596c411fe743a5762c78770342d11de94032b9c3a2bf67177ca0e21",
+      "exact_match": false
+    },
+    {
+      "file": "tables\\predictions.csv",
+      "reference_sha256": "4a4e9ce6841b2c6acb10a4c37a5e2e11decaea67204a5d68008f7749ed6e0bfa",
+      "actual_sha256": "2c4d62d597152b2340def341eedded428d057cbdfb93ad3602d3299d2857cfd4",
+      "exact_match": false
+    },
+    {
+      "file": "tables\\signal_summary.csv",
+      "reference_sha256": "820ffe55687824664124144f7de0b0b7f39aaff0d083fc00fd8d62cc54fd2184",
+      "actual_sha256": "642d29fe5ace26d8e88f1ed6a6ae92ffa1ea35c778bf4a70ec5175e930cd0e99",
+      "exact_match": false
+    },
+    {
+      "file": "tables\\targets.csv",
+      "reference_sha256": "4af22ed101392683261f5b7a93ddac3c1cd1ca3e3891584d20aba1ed1d364586",
+      "actual_sha256": "99bf5f9492138c0a251981ab35dd7e334b611dae773111159973af3f8a2af2b3",
+      "exact_match": false
+    },
+    {
+      "file": "tables\\tree_shap.csv",
+      "reference_sha256": "031a3d9ff62cfffd7832ad88cdd22d4a7865a4a33dd413bea5450a809075c3e3",
+      "actual_sha256": "7247bf4ad42ec928f2e7e5ba818dd088e91580d96653673d70d303d078ecddce",
+      "exact_match": false
+    },
+    {
+      "file": "tables\\triage.csv",
+      "reference_sha256": "30d1ce15f450ae513210cb2edd8a1193daeea663d5ff6af7beae2c1450678abe",
+      "actual_sha256": "b96d14a8ec525627255d5856a377d908c926488ec88289563f7717adf27088f5",
+      "exact_match": false
+    },
+    {
+      "file": "Zero_lag1_plain_events.csv",
+      "reference_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "actual_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "exact_match": true
+    },
+    {
+      "file": "Zero_lag1_plain_nav.csv",
+      "reference_sha256": "e3982d0b193b9d499bd494ac87197fba5c976a41dae8fe55c8b6b500ec008a42",
+      "actual_sha256": "e3982d0b193b9d499bd494ac87197fba5c976a41dae8fe55c8b6b500ec008a42",
+      "exact_match": true
+    },
+    {
+      "file": "Zero_lag1_plain_trades.csv",
+      "reference_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "actual_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "exact_match": true
+    },
+    {
+      "file": "Zero_plain_events.csv",
+      "reference_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "actual_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "exact_match": true
+    },
+    {
+      "file": "Zero_plain_nav.csv",
+      "reference_sha256": "e3982d0b193b9d499bd494ac87197fba5c976a41dae8fe55c8b6b500ec008a42",
+      "actual_sha256": "e3982d0b193b9d499bd494ac87197fba5c976a41dae8fe55c8b6b500ec008a42",
+      "exact_match": true
+    },
+    {
+      "file": "Zero_plain_trades.csv",
+      "reference_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "actual_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "exact_match": true
+    }
+  ]
+}
