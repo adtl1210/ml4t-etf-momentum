@@ -5,7 +5,7 @@
 
 The project follows the **mechanism-first** entry point recommended for the midterm (ML4T Ch. 1, Fig. 1.3): an economic rationale fixes the search space (five ETFs, a fixed set of 15 features with stated driver hypotheses, a rule baseline derived from the mechanism) and states in advance what should break.
 
-**Mechanism.** Cross-asset ETF momentum persists because investors underreact to news and institutional allocation flows rebalance gradually, so recent winners keep attracting capital for weeks; the other side of the trade is slow-moving or rule-constrained capital (periodic rebalancers, investors anchored to old prices) that trades for reasons unrelated to near-term returns. The effect should break in high-volatility reversals (momentum crashes), which is why exposure is halved when SPY's 21-session volatility exceeds the 80th percentile of its training-window distribution.
+**Mechanism:** Cross-asset ETF momentum persists because investors underreact to news and institutional allocation flows rebalance gradually, so recent winners keep attracting capital for weeks; the other side of the trade is slow-moving or rule-constrained capital (periodic rebalancers, investors anchored to old prices) that trades for reasons unrelated to near-term returns. The effect should break in high-volatility reversals (momentum crashes), which is why exposure is halved when SPY's 21-session volatility exceeds the 80th percentile of its training-window distribution.
 
 ## 1.2 Sources of edge (ML4T Table 6.1)
 
@@ -24,9 +24,9 @@ The hypothesis is rejected if any of the following holds:
 
 The **Rule baseline** (top two ETFs by positive 12-1 momentum, 50% each, remainder in cash) is the default. Ridge or LightGBM is eligible to replace it only if **all** of the following hold on the validation folds:
 
-1. the lower bound of the paired 95% HAC confidence interval of the monthly IC difference versus the Rule is **positive**;
-2. its net Sharpe ratio is **at least 0.05 higher** than the Rule's;
-3. its total net return is **positive**.
+1. The lower bound of the paired 95% HAC confidence interval of the monthly IC difference versus the Rule is **positive**;
+2. Its net Sharpe ratio is **at least 0.05 higher** than the Rule's;
+3. Its total net return is **positive**.
 
 If both ML models qualify, the one with lower turnover is chosen; Ridge breaks a remaining tie. These are operational selection conditions, not family-wise significance guarantees. All models and variants are reported regardless of which is selected. The holdout is never used for selection or tuning.
 
