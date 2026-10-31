@@ -1,14 +1,17 @@
 """M2-01: compare a local re-download of the development data with the committed access record.
 
-Run from the repo root after downloading (scripts/download_development.py or notebook 00):
-    python scripts/check_rerun.py
+Run from the repo root after scripts/download_development.py:
+    python scripts/check_rerun.py                      # newest folder in data/raw/downloads/
+    python scripts/check_rerun.py --csv-dir data/raw/development   # check the frozen snapshot instead
 
 Each run writes its own file: results/data_quality/reruns/check_<UTC time>_<OS>.json.
-results/data_quality/windows_rerun.json is the fixed M2-01 record (28/10/2026) and is never overwritten.
+results/data_quality/windows_rerun.json is the fixed M2-01 record (28/10/2026) and is never overwritten;
+its stable_sha256 values are the reference a fresh download should match.
 Does not download anything and never touches holdout dates.
 """
 from datetime import datetime, timezone
 from pathlib import Path
+import argparse
 import hashlib
 import json
 import platform
@@ -16,8 +19,10 @@ import platform
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "data" / "raw" / "development"
+SNAPSHOT = ROOT / "data" / "raw" / "development"
+DOWNLOADS = ROOT / "data" / "raw" / "downloads"
 ORIGINAL = ROOT / "results" / "data_quality" / "five_development_access.json"
+M2_01 = ROOT / "results" / "data_quality" / "windows_rerun.json"
 RERUNS = ROOT / "results" / "data_quality" / "reruns"
 HOLDOUT_START = pd.Timestamp("2024-01-01")
 
@@ -36,11 +41,22 @@ def stable_sha256(df: pd.DataFrame) -> str:
     return sha256(text.encode("utf-8"))
 
 
+def default_csv_dir() -> Path:
+    runs = sorted(p for p in DOWNLOADS.glob("*") if p.is_dir()) if DOWNLOADS.exists() else []
+    return runs[-1] if runs else SNAPSHOT
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--csv-dir", type=Path, default=None, help="folder with the five CSVs to check")
+    csv_dir = parser.parse_args().csv_dir or default_csv_dir()
+    csv_dir = csv_dir if csv_dir.is_absolute() else ROOT / csv_dir
+
     original = {r["symbol"]: r for r in json.loads(ORIGINAL.read_text())["records"]}
+    reference_stable = {r["symbol"]: r["stable_sha256"] for r in json.loads(M2_01.read_text())["records"]}
     records = []
     for symbol, ref in original.items():
-        path = RAW / f"{symbol}_2006_2023.csv"
+        path = csv_dir / f"{symbol}_2006_2023.csv"
         raw_bytes = path.read_bytes()
         df = pd.read_csv(path, index_col=0)
         dates = pd.to_datetime(df.index, utc=True).tz_convert("America/New_York").tz_localize(None)
@@ -65,14 +81,17 @@ def main() -> None:
             "adj_close_over_close_last_day": round(float(df["Adj Close"].iloc[-1] / df["Close"].iloc[-1]), 6),
             "stable_sha256": stable_sha256(df),
         }
+        rec["stable_sha256_matches_m2_01"] = rec["stable_sha256"] == reference_stable[symbol]
         records.append(rec)
 
     summary = {
         "classification": "Re-download comparison against the original Mac access record; development period only",
+        "csv_dir": csv_dir.relative_to(ROOT).as_posix(),
         "platform": platform.platform(),
         "pandas_version": pd.__version__,
         "holdout_evaluations": 0,
         "all_rows_and_dates_match": all(r["rows_match"] and r["dates_match"] for r in records),
+        "all_stable_sha256_match_m2_01": all(r["stable_sha256_matches_m2_01"] for r in records),
         "explanation": (
             "File hashes differ for two independent reasons. (1) pandas writes CRLF line endings on Windows; "
             "normalising to LF fixes this. (2) Adj Close is back-adjusted by Yahoo for every dividend paid up to "
@@ -91,8 +110,8 @@ def main() -> None:
     for r in records:
         print(f"{r['symbol']}: rows {r['rows_match']}, dates {r['dates_match']}, "
               f"sha(LF) match {r['sha256_match_after_lf']}, AdjClose/Close {r['adj_close_over_close_last_day']}, "
-              f"stable {r['stable_sha256'][:12]}")
-    print("Wrote", out.relative_to(ROOT), "(fixed records untouched)")
+              f"stable {r['stable_sha256'][:12]} (matches M2-01: {r['stable_sha256_matches_m2_01']})")
+    print(f"Checked {summary['csv_dir']}; wrote {out.relative_to(ROOT)} (fixed records untouched)")
 
 
 if __name__ == "__main__":

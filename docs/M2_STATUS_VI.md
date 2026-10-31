@@ -31,18 +31,30 @@ Chưa có kết quả mô hình hay triage nào. Holdout 2024–2025 chưa đư�
 
 ## Việc tiếp theo của M2
 
-1. Khi có setup của M1: sửa `setup.yaml`, `labels.py`, `cv.py`, `make_folds.py`, `backtest.py`, `features.py`; commit protocol chính thức.
-2. Việc dữ liệu từ audit: đối chiếu cổ tức IEF/TLT (iShares), QQQ (Invesco); xác nhận không có split 2006–2023; `download_manifest.json`; giải thích 2 ngoại lệ SPY.
-3. Sau preregistration của M3: triage (notebook 03, 04), rồi Rule → Ridge → LightGBM (notebook 05). Mọi lần chạy ghi ngay vào `results/run_log.csv`.
+(Cập nhật 31/10: M1 đã ghép setup mới và chạy vòng development v3 trên nhánh `m1/outcomes-20261030`.)
 
-## Chạy lại từ đầu (từ thư mục gốc repo)
+1. Khôi phục snapshot trên máy M2 từ RAR của M1; `verify_snapshot.py` phải đạt.
+2. Đóng điểm dữ liệu còn treo: pay date + số tiền cổ tức của SPY (SSGA), QQQ (Invesco), IEF/TLT (iShares); giải thích 2 ngoại lệ SPY; xác nhận không có split 2006–2023; công bố giới hạn vintage.
+3. Đưa snapshot cho M4/M5 qua kênh riêng của nhóm; hỗ trợ khi lỗi liên quan dữ liệu.
+4. PDF Section 3, 4 (hạn 18h 05/11).
+
+## Dữ liệu đầu vào: snapshot đóng băng và bản tải mới (cập nhật 31/10)
+
+**Chạy mô hình và chạy lại (M1, M4, M5) chỉ dùng snapshot đóng băng**: 5 CSV trong `data/raw/development/`, chia sẻ trong nhóm, KHÔNG qua GitHub. Trước khi chạy:
 
 ```bash
-pip install -r requirements-data.txt
-python scripts/download_development.py
-python scripts/check_rerun.py
-python scripts/build_dataset.py
-python -m pytest -q tests
+python scripts/verify_snapshot.py
 ```
 
-Mỗi lần chạy `download_development.py` và `check_rerun.py` ghi ra một file mới trong `results/data_quality/reruns/` (tên có ngày giờ UTC và hệ điều hành). Hai file gốc `five_development_access.json` (lần tải đầu trên Mac) và `windows_rerun.json` (M2-01) không bao giờ bị ghi đè. Khi chạy lại (M4, M5): commit file mới của mình trong `reruns/` làm bằng chứng, và so `stable_sha256` với bảng trong `windows_rerun.json`.
+Phải in `Snapshot verified.` (hash tham chiếu: `results/data_quality/audit_20261028/01_input_manifest.json`, trùng `receipt.json` của M1). Nếu báo `DIFFERS` hoặc `MISSING`: chép lại 5 CSV từ bản chung của nhóm, KHÔNG tải mới.
+
+**Tải mới chỉ để kiểm tra nguồn**, không thay snapshot (Yahoo đổi `Adj Close` mỗi khi có cổ tức mới, nên không bản tải sau nào trùng byte với snapshot):
+
+```bash
+python scripts/download_development.py
+python scripts/check_rerun.py
+```
+
+Bản tải vào `data/raw/downloads/<giờ UTC>/`, không bao giờ ghi vào `data/raw/development/`. `check_rerun.py` báo `stable_sha256` (mọi cột trừ Adj Close) có khớp M2-01 không. Mỗi lần chạy ghi một file mới trong `results/data_quality/reruns/`; hai file gốc `five_development_access.json` và `windows_rerun.json` không bao giờ bị ghi đè.
+
+**Ghi nhận:** ngày 30/10, bản script cũ (PR #3) đã ghi bản tải mới đè lên 5 CSV snapshot trên máy M2. Dữ liệu dùng cho mô hình không đổi (panel và `stable_sha256` giữ nguyên), nhưng máy M2 phải chép lại snapshot từ bản RAR M1 giữ. Lỗi này đã được sửa ở đây.

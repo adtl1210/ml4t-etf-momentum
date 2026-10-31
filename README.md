@@ -23,8 +23,12 @@ The raw provider snapshots remain in local work storage and are excluded from th
 - docs/GITHUB_GETTING_STARTED_VI.md
 - docs/DECISIONS_AND_OPEN_ITEMS_EN.md
 
-Create a project virtual environment, install requirements-data.txt, then run `python scripts/download_development.py` from the root. The source probe ran on the Mac using a pre-existing environment; a Windows rerun on 28/10/2026 matched rows, dates and dividend counts (results/data_quality/windows_rerun.json). The script writes only development data, caches and quality manifests.
+### Input data: frozen snapshot vs. fresh download
 
-Reruns never overwrite the fixed records `five_development_access.json` (original Mac download) or `windows_rerun.json` (M2-01). Each run of `download_development.py` and `check_rerun.py` writes its own timestamped file under `results/data_quality/reruns/`; commit that file as your reproduction evidence and compare `stable_sha256` (Adj Close is excluded because Yahoo back-adjusts it with every new dividend).
+- **Model runs and reproduction (M1, M4, M5) use the frozen snapshot**: the five CSVs in `data/raw/development/`, shared inside the team (never through Git). Check it before running anything: `python scripts/verify_snapshot.py` must print `Snapshot verified.` (reference hashes: `results/data_quality/audit_20261028/01_input_manifest.json`, identical to M1's `receipt.json`).
+- **A fresh download is only a source check, never a replacement for the snapshot.** Yahoo back-adjusts `Adj Close` with every new dividend, so no later download matches the snapshot byte for byte. `python scripts/download_development.py` saves to `data/raw/downloads/<UTC time>/` and never writes into `data/raw/development/`; then `python scripts/check_rerun.py` compares it with the fixed records and reports whether `stable_sha256` (all columns except Adj Close) matches M2-01.
+- `--init-snapshot` writes into `data/raw/development/` only on a machine that has none of the five CSVs; it refuses otherwise.
+
+The fixed records `five_development_access.json` (original Mac download) and `windows_rerun.json` (M2-01, 28/10/2026) are never overwritten. Each run writes its own timestamped file under `results/data_quality/reruns/`; commit that file as evidence.
 
 This is the new ETF workspace. The prior Vietnam prototype remains separate under vietnam-ml-trading. Its costs, taxes and settlement rules must not be copied into a US ETF account without a new contract.
