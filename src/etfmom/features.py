@@ -34,10 +34,9 @@ def compute_features(panel: pd.DataFrame) -> pd.DataFrame:
     observed = ret.notna()
     observed.iloc[0] = True  # first session has no prior close; the index starts at 1 there
     tri = (1 + ret.fillna(0.0)).cumprod().where(observed)
-    log_ret = np.log1p(ret)
 
-    rvol_21 = log_ret.rolling(21, min_periods=21).std() * ANN
-    rvol_63 = log_ret.rolling(63, min_periods=63).std() * ANN
+    rvol_21 = ret.rolling(21, min_periods=21).std() * ANN
+    rvol_63 = ret.rolling(63, min_periods=63).std() * ANN
     mom_126 = _trailing_return(tri, 126)
 
     spy, tlt = ret["SPY"], ret["TLT"]

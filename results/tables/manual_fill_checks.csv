@@ -1,0 +1,10 @@
+model,date,orders,source_open_price_match,fee5bps_match
+Rule,2013-02-01,2,True,True
+Rule,2013-02-05,1,True,True
+Rule,2013-03-01,1,True,True
+Ridge,2013-02-01,2,True,True
+Ridge,2013-02-04,1,True,True
+Ridge,2013-03-01,1,True,True
+LightGBM,2013-02-01,2,True,True
+LightGBM,2013-02-04,1,True,True
+LightGBM,2013-03-01,1,True,True

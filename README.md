@@ -32,3 +32,21 @@ The raw provider snapshots remain in local work storage and are excluded from th
 The fixed records `five_development_access.json` (original Mac download) and `windows_rerun.json` (M2-01, 28/10/2026) are never overwritten. Each run writes its own timestamped file under `results/data_quality/reruns/`; commit that file as evidence.
 
 This is the new ETF workspace. The prior Vietnam prototype remains separate under vietnam-ml-trading. Its costs, taxes and settlement rules must not be copied into a US ETF account without a new contract.
+
+## M1 revised development entry point (30 October 2026)
+
+The official revised development contract is `setup.yaml` (v3, merged on M2 commit f80bbfe). It is not a holdout freeze. Earlier21-session tests are retained as non-collected reference files under tests/legacy. Monthly label/cash0/arithmetical-volatility/training-frozen-gate tests replace them.
+
+```bash
+python -m pip install -r requirements.txt
+python scripts/build_dataset.py
+python -m pytest -q tests
+python scripts/make_folds.py
+python scripts/run_m1.py
+```
+
+The five development CSVs are required under data/raw/development and are not distributed through Git. Reuse the frozen input snapshot and match hashes; a later Yahoo download may differ. IRX and archive targets are not read. All model results go to results/m1_v3, with logs appended to results/run_log.csv. The runner refuses dirty code/protocol and refuses overwriting an existing results directory. For a deliberate repeat use --output with a new directory and record why. A repeat is not an independent-person verification.
+
+macOS LightGBM may require an OpenMP runtime supplied by the user's package manager. This machine used an existing local runtime; its absolute path is not a portable project requirement. Clean macOS/Windows installation remains a separate verification gate.
+
+Remaining limitations: fixed survivor menu; raw/split vintage; verified payable dates absent, so dividend claims are restricted from buying power in the cash engine. Conditional model selection is not an assertion of statistical significance. M3 ledger review and M4/M5 independent reruns are required before freeze/holdout. No script here downloads holdout.

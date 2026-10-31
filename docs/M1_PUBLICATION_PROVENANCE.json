@@ -1,0 +1,8 @@
+{
+  "published_from_local_commit": "b92450729ac2ec0ee6b0774a7bb591f207948b96",
+  "executed_protocol_local_commit": "e75f432d5a310a0ec553bee665812c97eb5db16e",
+  "base_M2_commit": "f80bbfeb84ca0f53382699fe28e31f1085f20e22",
+  "publication_note": "Connector publication snapshot after runs, not original protocol commit or retrospective preregistration. Original local Git commits remain unchanged. Holdout not accessed.",
+  "source_input": "Previously audited five-CSV snapshot; raw data not distributed",
+  "checks": "27tests and63same-agent clean-clone CSV exact matches; independent M4/M5 pending"
+}
