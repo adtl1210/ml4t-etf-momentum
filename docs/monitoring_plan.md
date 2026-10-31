@@ -13,10 +13,10 @@ Prior to committing real capital, the strategy undergoes a 30-day **Shadow Deplo
 ### 2.1 Parity Tracking Metrics
 
 * **Signal Parity Ratio:** Ratio of shadow-generated target weights to backtest target weights generated from historical EOD inputs. Target: 100 exact match.
-* **Execution Realization Ratio:** $\text{Realization Ratio} = \frac{\text{Net Return}_{\text{Shadow}}}{\text{Net Return}_{\text{Backtest}}}$
-  * **Pass Ceiling:** $\ge 0.90$ (90 realization of backtested alpha after live slippage).
-  * **Warning Trigger:** $0.75 \le \text{Realization Ratio} < 0.90$.
-  * **Failure Trigger:** $< 0.75$ (investigate execution venue, order timing, and fill assumptions).
+* **Execution Realization Ratio:** Calculated as Net Return (Shadow) divided by Net Return (Backtest).
+  * **Pass Ceiling:** >= 0.90 (90 realization of backtested alpha after live slippage).
+  * **Warning Trigger:** 0.75 <= Realization Ratio < 0.90.
+  * **Failure Trigger:** < 0.75 (investigate execution venue, order timing, and fill assumptions).
 
 ---
 
