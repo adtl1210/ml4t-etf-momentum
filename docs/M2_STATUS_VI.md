@@ -58,3 +58,13 @@ python scripts/check_rerun.py
 Bản tải vào `data/raw/downloads/<giờ UTC>/`, không bao giờ ghi vào `data/raw/development/`. `check_rerun.py` báo `stable_sha256` (mọi cột trừ Adj Close) có khớp M2-01 không. Mỗi lần chạy ghi một file mới trong `results/data_quality/reruns/`; hai file gốc `five_development_access.json` và `windows_rerun.json` không bao giờ bị ghi đè.
 
 **Ghi nhận:** ngày 30/10, bản script cũ (PR #3) đã ghi bản tải mới đè lên 5 CSV snapshot trên máy M2. Dữ liệu dùng cho mô hình không đổi (panel và `stable_sha256` giữ nguyên), nhưng máy M2 phải chép lại snapshot từ bản RAR M1 giữ. Lỗi này đã được sửa ở đây.
+
+## Cập nhật 31/10/2026 (chiều)
+
+| Việc | File | Kết quả chính |
+|---|---|---|
+| Đối chiếu cổ tức với issuer | `results/data_quality/distributions/` (PR #6) | 548 sự kiện khớp; Yahoo thiếu 2 khoản (QQQ 21/09/2020, TLT 01/11/2012); có bảng pay date |
+| Notebook 03 – label, bảng feature | `notebooks/03_labels_features.ipynb` | Tái tạo đúng bảng tháng của M1; ~2.9 ETF độc lập/tháng; 4 cặp feature |ρ| > 0.8 |
+| Notebook 04 – triage 5 cổng | `notebooks/04_triage.ipynb`, `results/tables/triage_5gates_M2.csv` (R0031) | Khớp triage của M1; không feature nào qua BH; IC của `mom_252_skip21` ≈ 0 trong 2007–2009 |
+| Notebook 06 – chi phí, benchmark, rủi ro (code) | `notebooks/06_backtest_risk.ipynb`, `results/figures/fig_*.png` | Kill-switch chốt cứng: cắt nửa vị thế từ 2015 (76% số ngày); "vách đá" chi phí 10→15 bps là do kill-switch; M4 viết phần chữ |
+| Test của M1 trên Windows | — | 27/27 pass với lightgbm 4.7.0, optuna 5.0.0 |
