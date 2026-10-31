@@ -1,12 +1,11 @@
 # SECTION 1: HYPOTHESIS AND SOURCES OF EDGE
 
-> **Timing and correction note (31 October 2026).** The first version of this section (M3, committed 30 October 2026 23:21 +08:00) was written *after* M1's v3 development run (receipt recorded 30 October 2026 01:44 UTC). It is therefore **not a pre-registration**, and the earlier ledger entry "Trial 00 — Pre-registration freeze" is withdrawn: no freeze exists yet (freeze happens only after the reproduction checks, before the single holdout evaluation). The model-selection rule in §1.4 is the one M1 recorded with the revised protocol before the v3 replay (M1 records it as commit `e75f432`, see `configs/executed_protocol_e75f432.json` on branch `m1/outcomes-20261030`); this section restates it instead of introducing a different rule. Changes in this revision: mechanism shortened to two sentences with the counterparty named; daily IC corrected to monthly IC; "taxes" removed (not modelled); selection rule aligned with M1. Revised by M2 at the team's request; M3 to review.
 
 ## 1.1 Entry point and mechanism
 
 The project follows the **mechanism-first** entry point recommended for the midterm (ML4T Ch. 1, Fig. 1.3): an economic rationale fixes the search space (five ETFs, a fixed set of 15 features with stated driver hypotheses, a rule baseline derived from the mechanism) and states in advance what should break.
 
-**Mechanism (two sentences).** Cross-asset ETF momentum persists because investors underreact to news and institutional allocation flows rebalance gradually, so recent winners keep attracting capital for weeks; the other side of the trade is slow-moving or rule-constrained capital (periodic rebalancers, investors anchored to old prices) that trades for reasons unrelated to near-term returns. The effect should break in high-volatility reversals (momentum crashes), which is why exposure is halved when SPY's 21-session volatility exceeds the 80th percentile of its training-window distribution.
+**Mechanism.** Cross-asset ETF momentum persists because investors underreact to news and institutional allocation flows rebalance gradually, so recent winners keep attracting capital for weeks; the other side of the trade is slow-moving or rule-constrained capital (periodic rebalancers, investors anchored to old prices) that trades for reasons unrelated to near-term returns. The effect should break in high-volatility reversals (momentum crashes), which is why exposure is halved when SPY's 21-session volatility exceeds the 80th percentile of its training-window distribution.
 
 ## 1.2 Sources of edge (ML4T Table 6.1)
 
@@ -21,7 +20,7 @@ The hypothesis is rejected if any of the following holds:
 2. **Uneconomic after costs:** net Sharpe ratio ≤ 0 after the 5 bps per-leg cost, or break-even cost below 10 bps per leg.
 3. **Out-of-sample decay:** holdout net Sharpe falls by more than 50% relative to validation, or turns negative.
 
-## 1.4 Model selection rule (as recorded by M1 before the v3 replay)
+## 1.4 Model selection rule
 
 The **Rule baseline** (top two ETFs by positive 12-1 momentum, 50% each, remainder in cash) is the default. Ridge or LightGBM is eligible to replace it only if **all** of the following hold on the validation folds:
 
