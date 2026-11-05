@@ -13,7 +13,7 @@
   "data": {
     "development_start": "2006-01-01",
     "development_end": "2023-12-31",
-    "first_complete_decision": "2007-02-28",
+    "first_complete_decision": "2007-01-31",
     "feature_warmup_sessions": 252,
     "calendar": "XNYS; actual endpoints use verified common development sessions",
     "corporate_actions": "Payable-date and raw/split vintage audits unresolved",
@@ -67,7 +67,7 @@
     "trigger": "decision_vol21 strictly greater than threshold",
     "high_state_multiplier": 0.5,
     "timing": "Month-end close information, next-session-open orders; no same-bar fill",
-    "status": "Implemented in M2-merged v3 development replay; source and results linked by commit/hash"
+    "status": "Accepted revised design; helper tested; legacy engine/models/results remain vol63/q75 until integration and replay"
   },
   "kill_switch": {
     "accepted_date": "2026-10-27",
@@ -83,13 +83,13 @@
     "timing": "Evaluate every trading day from prior close; act at next open subject to tradability, settlement and capacity",
     "reset": "Never reset at fold/year boundaries; separate fresh instance only for an independent scenario/account path",
     "execution": "Persistent liquidation requests until filled; do not assert instant liquidation or guaranteed maximum20% drawdown",
-    "status": "Implemented in M2-merged v3 development replay; source and results linked by commit/hash"
+    "status": "User accepted; helper tested; integrated engine, persistent orders and account replay not yet implemented"
   },
   "costs": {
     "accepted_date": "2026-10-27",
     "base_per_leg_bps": 5,
     "model": "Proportional all-in scenario on absolute executed notional; buy and sell each incur cost",
-    "status": "Implemented in M2-merged v3 development replay; source and results linked by commit/hash",
+    "status": "User accepted for revised protocol; existing engine/results remain legacy 4bps until integration and replay",
     "broker_schedule_verified": false,
     "per_share_model": "Separate optional scenario, not added on top of the 5bps base",
     "stress_note": "Total-cost sweep may scale all 5bps; spread-only stress requires an explicit component split first"
@@ -114,7 +114,7 @@
     "inner_validation_months": 24,
     "calibration_months": 12,
     "minimum_inner_training_months": 24,
-    "first_fold_actual_inner_training_months": 32,
+    "first_fold_actual_inner_training_months": 33,
     "purge": "Strict label_end < next partition first decision at all3 boundaries",
     "embargo": "No additional post-validation embargo for strictly chronological expanding splits; label_end purging remains mandatory",
     "final_model_fit": "Refit selected hyperparameters on final_fit only; calibration excluded",
@@ -195,11 +195,10 @@
     "cost_helper": "Integrated5bps into revised engine; legacy engine unchanged",
     "vol_gate_helper": "Integratedvol21/q80 training-frozen into revised Rule runner",
     "kill_switch_helper": "Integrated daily prior-close latched states and persistent liquidation into revised engine; continuous across annual folds",
-    "legacy_pipeline": "Earlier M1/M2 code snapshots retained in their existing Git history; do not mix targets/results",
+    "legacy_pipeline": "Existing scripts/run_development.py still runs legacy hardcoded settings; DO NOT present it as this setup",
     "production_enabled": false,
-    "revised_entry_point": "scripts/run_m1.py; full five-model development ladder",
-    "dividend_status": "Restricted receivable diagnostic; no fabricated payable dates",
-    "model_status": "Ridge and LightGBM executed on11annual folds; results/m1_v3"
+    "revised_entry_point": "scripts/run_revised_development.py; Rule only, not full ML ladder",
+    "dividend_status": "Restricted receivable diagnostic; no fabricated payable dates"
   },
   "remaining_gates": [
     "Corporate actions/pay-date and raw units",
@@ -238,7 +237,6 @@
     "recorded_date": "2026-10-30",
     "prior_results": "Legacy21Oct and revisedRule28Oct already observed; no claim of original pre-registration",
     "prospective_scope": "Protocol/code commit precedes this v3 model replay; M3 review not falsely claimed",
-    "selection": "Retain Rule unless Ridge or LightGBM has paired IC lower95%HAC CI above0 AND netSharpe exceedsRule by0.05 AND total return positive; choose lower turnover then Ridge on tie; do not invert signs or retune after outer outcomes",
-    "metadata_correction": "Recorded30October after replay:15-feature availability startsFeb2007, firstinnertrain32months rather than old10-feature33. Date/count metadata only; no partition code, model or prediction change. Executed setup preserved in configs/executed_protocol_e75f432.json."
+    "selection": "Retain Rule unless Ridge or LightGBM has paired IC lower95%HAC CI above0 AND netSharpe exceedsRule by0.05 AND total return positive; choose lower turnover then Ridge on tie; do not invert signs or retune after outer outcomes"
   }
 }
