@@ -68,3 +68,15 @@ Bản tải vào `data/raw/downloads/<giờ UTC>/`, không bao giờ ghi vào `d
 | Notebook 04 – triage 5 cổng | `notebooks/04_triage.ipynb`, `results/tables/triage_5gates_M2.csv` (R0031) | Khớp triage của M1; không feature nào qua BH; IC của `mom_252_skip21` ≈ 0 trong 2007–2009 |
 | Notebook 06 – chi phí, benchmark, rủi ro (code) | `notebooks/06_backtest_risk.ipynb`, `results/figures/fig_*.png` | Kill-switch chốt cứng: cắt nửa vị thế từ 2015 (76% số ngày); "vách đá" chi phí 10→15 bps là do kill-switch; M4 viết phần chữ |
 | Test của M1 trên Windows | — | 27/27 pass với lightgbm 4.7.0, optuna 5.0.0 |
+
+## Cập nhật 05/11/2026
+
+| Việc | File | Trạng thái |
+|---|---|---|
+| PDF Section 3 và 4 | `docs/pdf/section3_data.docx`, `docs/pdf/section4_features.docx` (nguồn: `docs/section3_data.md`, `docs/section4_features.md`) | Xong, chờ M3 ráp |
+| Triage: nhãn, kiểm tra top-3, DAG | `notebooks/04_triage.ipynb`, `results/tables/mechanism_checks_top3.csv`, `results/figures/dag_top3.png` (R0032) | Xong; M3 xem lại DAG |
+| Regime slice theo Sharpe và drawdown | `notebooks/06_backtest_risk.ipynb`, `results/figures/fig_regime_slice.png` | Xong |
+| TODO dữ liệu | `notebooks/02_data.ipynb`, `results/data_quality/download_manifest.json` | Đã kiểm tra ngày niêm yết và SPY 13/10/2008; ngày đổi mã QQQQ chính xác chưa có nguồn gốc |
+| README | `README.md` | Đã bỏ kết luận "do nền tảng" về LightGBM |
+
+Còn mở ngoài phần M2: M1 quyết định 2 khoản cổ tức Yahoo thiếu và việc dùng `pay_dates.csv`; M4/M5 chạy lại độc lập.

@@ -123,6 +123,17 @@ Template for new entries (write right after recording the run in `results/run_lo
 - **Correction (2026-11-05):** an earlier version of this entry attributed the difference to the platform. That is not established: the Windows test pinned only LightGBM and Optuna (NumPy 2.4.6, pandas 3.0.3, scikit-learn 1.9.0 differ from `requirements.txt`).
 - **Decision:** document in README "Expected differences"; M1 to note the LightGBM environment sensitivity in Section 5.
 
+#### Entry 8: M2 data closure, extended triage and Sections 3–4
+- **Written (UTC):** 2026-11-05
+- **Run date (UTC):** 2026-11-05 11:47
+- **Executor:** M2 (prepared with the AI assistant)
+- **Git commit:** `e8c2452` (notebooks committed before the run)
+- **run_log rows:** R0032 (same data, window and gates as R0031; descriptive, no selection or deletion)
+- **What changed and why:** advisory PROCEED/REVISE/STOP labels, top-3 mechanism checks and a DAG (`results/figures/dag_top3.png`; drawn by M2 because the figure was still missing, M3 to review); regime slice by Sharpe and drawdown in notebook 06; inception dates and the SPY 2008-10-13 print checked on issuer pages and NAV; `results/data_quality/download_manifest.json`; PDF Sections 3 and 4.
+- **Outcome:** labels 13 REVISE, 2 STOP, 0 PROCEED. Controlling for beta cuts the IC of `mom_126` from 0.106 to 0.042 and of `rvol_ratio_21_63` from 0.191 to 0.040. SPY's 2008-10-13 issuer NAV return is +11.56% against +14.5% in vendor closes. The labels were written after seeing the gates, so they confirm nothing.
+- **Holdout exposure disclosed:** on 2026-10-27 an early M2 notebook cell requested prices through 2025-12-31 and printed only its first rows (January 2007). No file from that request was used. Issuer downloads on 2026-10-31 and 2026-11-05 also contained post-2023 rows, filtered in memory except for the printed dividends in Entry 5. No model, metric or backtest used any of this.
+- **Decision:** none; inputs for the PDF.
+
 ---
 
 ## Part 3 — Audit status (M3)
