@@ -119,8 +119,9 @@ Template for new entries (write right after recording the run in `results/run_lo
 - **Executor:** M2's machine (prepared with the AI assistant). Not an independent-person check; M4/M5 reruns are still required.
 - **Git commit:** fresh clone of `main` (commit in `results/repro_M2_windows_20261031/clone_commit.txt`)
 - **What and why:** simulates the instructor's test (clone, data script, pipeline from the root) before writing the README. Two runs of `scripts/reproduce_m1.py`: one on a fresh Yahoo download (`--init-snapshot`), one on the frozen snapshot. Same code, protocol and data as R0001–R0030; nothing was selected or changed, so no trial is added. The temporary clones' run logs were not merged into `results/run_log.csv`.
-- **Outcome:** fresh download and snapshot give identical headline tables. Rule, Ridge, benchmarks and the monthly dataset match M1's Mac run. LightGBM rows differ by platform (Sharpe up to +0.08 on Windows) despite deterministic settings; the selection outcome (Rule) is unchanged on both platforms. Evidence: `results/repro_M2_windows_20261031/`.
-- **Decision:** document in README "Expected differences"; M1 to note the platform dependence of LightGBM in Section 5.
+- **Outcome:** fresh download and snapshot give identical headline tables. Rule, Ridge, benchmarks and the monthly dataset match M1's Mac run. LightGBM rows differ from the Mac reference (Sharpe up to +0.08 on Windows) despite deterministic settings; the selection outcome (Rule) is unchanged in both runs. Evidence: `results/repro_M2_windows_20261031/`.
+- **Correction (2026-11-05):** an earlier version of this entry attributed the difference to the platform. That is not established: the Windows test pinned only LightGBM and Optuna (NumPy 2.4.6, pandas 3.0.3, scikit-learn 1.9.0 differ from `requirements.txt`).
+- **Decision:** document in README "Expected differences"; M1 to note the LightGBM environment sensitivity in Section 5.
 
 ---
 

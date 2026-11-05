@@ -2,11 +2,11 @@
 
 ML4T midterm project (five team members). Each month, hold at most two of five ETFs (SPY, QQQ, IEF, TLT, GLD) chosen by a momentum rule, Ridge or LightGBM; halve exposure when SPY volatility is high. Question: do the ML models select better than the momentum rule, after costs and an honest walk-forward evaluation?
 
-**Status (31 October 2026):** development run (validation 2013–2023) complete; the selection rule keeps the **Rule** baseline. Not yet frozen; the 2024–2025 holdout has **not** been downloaded or evaluated (`holdout_evaluations: 0`).
+**Status (5 November 2026):** development run (validation 2013–2023) complete; the selection rule keeps the **Rule** baseline. Reproducibility of the LightGBM rows is still open (`docs/audits/` on branch `m4/development-delivery-20261105`), so there is no freeze yet. No model, metric or backtest has been evaluated on the 2024–2025 holdout (`holdout_evaluations: 0`); incidental exposure to post-2023 distribution data is logged in `results/research_ledger.md`.
 
 ## Reproduce the headline table (clean machine, from the repo root)
 
-Python 3.14 was used (Mac arm64 by M1, Windows 10 x64 by M2).
+Python 3.14 was used (Mac arm64 by M1, Windows 10 x64 for the M2 test). M1's reference run used the exact versions in `requirements.txt`.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -23,14 +23,14 @@ python scripts/reproduce_m1.py --output results/repro_<your_name> --operator <yo
 
 ### Expected differences and why
 
-Tested on 31/10/2026 on Windows from a fresh clone (`results/repro_M2_windows_20261031/`), once with a fresh Yahoo download and once with the team's frozen snapshot:
+Tested on 31/10/2026 on the M2 machine from a fresh clone (`results/repro_M2_windows_20261031/`), once with a fresh Yahoo download and once with the team's frozen snapshot. This is not an independent-person check, and the strict 63-file comparison exits 1 because of byte-level differences and the LightGBM rows:
 
 | Output | Result |
 |---|---|
 | Fresh download vs. frozen snapshot | **Identical** headline tables (max difference 0.0). A new download differs from the snapshot only in `Adj Close`, which the project does not use. |
 | Rule, Ridge, benchmarks (SPY, 60/40, equal weight), monthly dataset | Match M1's Mac run (differences ≤ 1e-5, floating point). |
-| **LightGBM rows** | **Differ by platform** (Mac arm64 vs. Windows x64) even with `deterministic=True`, `n_jobs=1` and fixed seeds: predictions differ by up to 0.04, net Sharpe by up to 0.08 (e.g. `LightGBM_kill` 0.648 on Mac, 0.724 on Windows). |
-| **Model selection** | **Unchanged**: on both platforms the paired IC lower bound of LightGBM vs. Rule is negative (Mac −0.128, Windows −0.131), so the Rule is kept. |
+| **LightGBM rows** | **Differ between environments** even with `deterministic=True`, `n_jobs=1` and fixed seeds: `LightGBM_kill` net Sharpe is 0.648 (M1 Mac reference), 0.724 (M2 Windows test) and 0.268 (Linux rerun for M4). **The cause is not established:** these runs differ in operating system, architecture and some library versions (the Windows test pinned only LightGBM and Optuna; it used NumPy 2.4.6, pandas 3.0.3, scikit-learn 1.9.0). |
+| **Model selection** | **Unchanged** in the Mac and Windows runs: the paired IC lower bound of LightGBM vs. Rule is negative (Mac −0.128, Windows −0.131), so the Rule is kept. |
 
 Other possible sources of differences: Yahoo revising history after 31/10/2026 (checked with `scripts/check_rerun.py`, which compares a new download with the recorded `stable_sha256`), and library versions other than those in `requirements.txt`. macOS LightGBM may need an OpenMP runtime from the package manager.
 
