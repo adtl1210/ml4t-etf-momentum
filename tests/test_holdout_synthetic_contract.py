@@ -49,6 +49,14 @@ def test_strict_purge_and_end_boundary_on_fake_dates():
     assert last.date.max() == pd.Timestamp('2020-10-30')
 
 
+def test_fake_year_first_open_uses_previous_year_decision():
+    labels = compute_labels(fake_monthly_panel())
+    row = labels[(labels.date == pd.Timestamp('2019-12-31')) & labels.symbol.eq('FAKE_A')].iloc[0]
+    # The synthetic weekday calendar includes Jan 1; this is not an exchange calendar.
+    assert row.entry_date == pd.Timestamp('2020-01-01')
+    assert row.label_end == pd.Timestamp('2020-02-03')
+
+
 def test_frozen_vol_gate_and_cash_assumption():
     q = fit_threshold([.10, .20, .30, .40, .50])
     assert q == pytest.approx(.42)
@@ -86,3 +94,67 @@ def test_risk_state_latches_and_engine_blocks_buys_across_fake_year():
     assert nav.loc[nav.date.eq('2020-01-07'), 'risk_stage'].iloc[0] == 3
     assert not ((trades.date >= reached) & trades.side.eq('BUY')).any()
     assert nav.loc[nav.date.eq('2020-01-07'), 'shares_FAKE_A'].iloc[0] > 0
+
+
+def test_new_synthetic_account_starts_in_cash_without_carried_state():
+    dates = pd.bdate_range('2019-01-02', periods=8)
+    data = pd.DataFrame({'date': dates, 'ticker': 'FAKE_A', 'open': 100.,
+                         'close': 100., 'distribution': 0., 'adv20_shares': 1_000_000.})
+    out = MonthlyCashEngine(data, dates[0], dates[-1]).run({}, per_leg_bps=5., kill_switch=True)
+    first = out['nav'].iloc[0]
+    assert first['cash'] == 100000 and first['nav'] == 100000
+    assert first['shares_FAKE_A'] == 0 and first['distribution_receivables'] == 0
+    assert first['sale_receivables'] == 0 and first['risk_stage'] == 0
+
+
+def test_existing_engine_needs_prior_close_seed_and_forces_last_open_exit():
+    dates = pd.bdate_range('2019-12-30', '2020-01-15')
+    seed, first_open, last = pd.Timestamp('2019-12-31'), pd.Timestamp('2020-01-01'), dates[-1]
+    data = pd.DataFrame({'date': dates, 'ticker': 'FAKE_A', 'open': 100.,
+                         'close': 100., 'distribution': 0., 'adv20_shares': 1_000_000.})
+    signals = {first_open: {'FAKE_A': .5}}
+    unseeded = MonthlyCashEngine(data, first_open, last).run(signals, per_leg_bps=5., kill_switch=True)
+    # With no prior close in the engine, the first desired quantity is zero.
+    assert len(unseeded['trades']) == 0
+    seeded = MonthlyCashEngine(data, seed, last).run(signals, per_leg_bps=5., kill_switch=True)
+    trades, nav = seeded['trades'], seeded['nav']
+    assert ((trades.date == first_open) & trades.side.eq('BUY')).any()
+    assert nav.loc[nav.date.eq(last - pd.offsets.BDay(1)), 'shares_FAKE_A'].iloc[0] > 0
+    # Existing engine requests liquidation at the final session's open.
+    assert ((trades.date == last) & trades.side.eq('SELL')).any()
+    assert nav.loc[nav.date.eq(last), 'shares_FAKE_A'].iloc[0] == 0
+
+
+def test_synthetic_seeded_first_open_and_no_forced_final_sale():
+    dates = pd.bdate_range('2019-12-30', '2020-12-31')
+    entry, end = pd.Timestamp('2020-01-01'), dates[-1]
+    data = pd.DataFrame({'date': dates, 'ticker': 'FAKE_A', 'open': 100.,
+                         'close': 100., 'distribution': 0., 'adv20_shares': 1_000_000.})
+    data.loc[data.date.eq(end), 'close'] = 110.
+    out = MonthlyCashEngine(data, entry, end).run(
+        {entry: {'FAKE_A': .5}}, per_leg_bps=5., kill_switch=True,
+        seed_previous_close=True, liquidate_at_end=False,
+        expected_prior_session=pd.Timestamp('2019-12-31'))
+    trades, nav = out['trades'], out['nav']
+    assert nav.iloc[0]['prior_close_nav'] == 100000
+    assert ((trades.date == entry) & trades.side.eq('BUY')).any()
+    assert not ((trades.date == end) & trades.side.eq('SELL')).any()
+    assert nav.iloc[-1]['shares_FAKE_A'] > 0
+    assert nav.iloc[-1]['position_value'] == nav.iloc[-1]['shares_FAKE_A'] * 110.
+    assert nav.iloc[-1]['nav'] == pytest.approx(nav.iloc[-1]['cash'] + nav.iloc[-1]['position_value'])
+
+
+def test_seed_requires_a_complete_positive_prior_close():
+    dates = pd.bdate_range('2019-12-30', '2020-01-03')
+    data = pd.DataFrame({'date': dates, 'ticker': 'FAKE_A', 'open': 100.,
+                         'close': 100., 'distribution': 0., 'adv20_shares': 1_000_000.})
+    with pytest.raises(ValueError, match='prior-session'):
+        MonthlyCashEngine(data, dates[0], dates[-1]).run({}, seed_previous_close=True)
+    data.loc[data.date.eq(pd.Timestamp('2019-12-31')), 'close'] = np.nan
+    with pytest.raises(ValueError, match='prior-session'):
+        MonthlyCashEngine(data, pd.Timestamp('2020-01-01'), dates[-1]).run(
+            {}, seed_previous_close=True, expected_prior_session='2019-12-31')
+    data.loc[data.date.eq(pd.Timestamp('2019-12-31')), 'close'] = 100.
+    with pytest.raises(ValueError, match='prior-session'):
+        MonthlyCashEngine(data, pd.Timestamp('2020-01-01'), dates[-1]).run(
+            {}, seed_previous_close=True, expected_prior_session='2019-12-30')
