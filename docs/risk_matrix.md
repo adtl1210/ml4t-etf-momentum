@@ -1,54 +1,28 @@
-# RISK MANAGEMENT MATRIX & KILL-SWITCH LADDER
+# Risk matrix and drawdown controls
 
+Status: development implementation and proposed monitoring; no live trading is authorized by this document. `setup.yaml` and the implemented engine govern the development replay. Sources: `setup.yaml`, `src/etfmom/backtest.py`, `src/etfmom/kill_switch.py`.
 
-## 1. SEVEN-FACTOR RISK TAXONOMY & CONTROL MATRIX
+| Risk | Proxy | Implemented control | Check and owner |
+|---|---|---|---|
+| Market | SPY 21-session annualized arithmetic total-return volatility | Training-window 80th percentile, fitted once per outer year; halve targets when exceeded | M1 checks each decision and records the fitted threshold |
+| Factor | Momentum ranks and cross-sectional IC | Top two eligible positive scores; cash when fewer qualify; no promise of diversification | M3 reviews monthly IC and concentration; M1 reviews model outputs |
+| Leverage | Gross exposure, cash and share quantities | Long-only whole shares; no borrowing; orders limited by available cash | M1 checks daily account invariants and explains violations |
+| Concentration | Target and actual maximum name weight | 50% maximum target per ETF; price drift can move actual weights above 50% | M4 reports daily actual exposure; M1 investigates exceptions |
+| Liquidity | Trailing 63-session median close times volume; lagged share ADV for fills | Eligibility at least $5m median dollar volume; fills capped at 1% of lagged ADV shares, subject to cash and settlement | M2 audits input units; M1 checks fills; no verified fixed spread claim |
+| Model | Paired IC, uncertainty and performance versus Rule | Pre-recorded development selection conditions retain Rule unless ML clears all conditions | M3 tracks decisions; M1 investigates differences without tuning on holdout |
+| Operational | Input hashes, execution parity, run logs and reproducibility | Frozen snapshot verification; development logs; restricted dividend receivables; no release before pay-date verification | M2 checks source data, M1/M4/M5 audit runs; M3 records exceptions |
 
-| Risk Class | Risk Proxy / Indicator | Control Mechanism | Monitoring Cadence & Threshold | Operational Action on Breach |
-| :--- | :--- | :--- | :--- | :--- |
-| **1. Market Risk** | Portfolio Rolling Volatility (21-day annualized) & SPY Realized Volatility | **Volatility Gate**: Systematic position scaling (reduce exposure by 50% when SPY 21-day vol > 80th historical percentile). | Daily calculation, enforced at monthly rebalance. | Automatically scale asset weights to 50% target exposure; allocate remaining 50% to Cash. |
-| **2. Factor Risk** | Cross-sectional Momentum Reversal & Tail Crash Probability | **Asset Class Diversity**: Constrained universe spanning Equities (SPY, QQQ), Fixed Income (IEF, TLT), and Commodities (GLD). Top-2 selection rule. | Monthly rebalance check. | Disallow >50% concentration in a single ETF sub-class if momentum spread turns negative (<0). |
-| **3. Leverage Risk** | Gross Exposure & Margin Utilization | **Zero-Leverage Constraint**: Strategy operates strictly long-only with 100% maximum gross leverage ($1.0\times$). No margin borrowing. | Real-time / Daily pre-trade check. | Hard block on any order entry that exceeds total portfolio Net Asset Value ($NAV$). |
-| **4. Concentration Risk** | Maximum Single-Asset Weight & Effective N | **Equal-Weight Cap**: Equal weighting across selected Top-2 momentum ETFs (max 50% per asset). Cash buffer (100% cash if 0 assets pass momentum filter). | Monthly rebalance. | Rebalance position weights back to exactly 50/50 target allocations. |
-| **5. Liquidity Risk** | Bid-Ask Spread & Average Daily Volume (ADV) Participation | **Ultra-Liquid Universe Only**: Restricted to top-tier ETFs (SPY, QQQ, IEF, TLT, GLD) with ADV > $500M and spread < 2 bps. | Pre-trade monthly verification. | Halve order execution rate if single-day trade volume exceeds 1% of ETF ADV. |
-| **6. Model / Alpha Decay Risk** | Spearman Rank IC (Rolling 12-month) & Out-of-Sample Sharpe Ratio Decay |Falsification Criteria Compliance: Continuous monitoring against baseline performance. The criteria is triggered if the lower bound of the 95% confidence interval for the change in Information Coefficient is less than or equal to 0, or if the Sharpe ratio decay exceeds 50%.| Quarterly / Post-validation split audit. | Freeze model weights, fall back to non-ML Top-2 Rule Baseline, trigger strategy review. |
-| **7. Operational & Execution Risk** | Execution Frictions (Slippage + Commission) & Fill Lag | **Friction Ceiling**: Max allowable total friction set to 10 bps/leg (baseline assumed at 5 bps/leg). | Trade-by-trade post-fill audit. | Switch execution from Market-on-Open (MOO) to TWAP/VWAP algorithmic execution if slippage > 8 bps/leg. |
+## Implemented drawdown ladder
 
----
+Drawdown is calculated each day from prior-close NAV and the continuous account high-water mark, including receivables. The state latches and does not reset automatically at year/fold boundaries. M1 implements and checks the engine; M3 records escalation and team decisions.
 
-## 2. DRAWDOWN ESCALATION & AUTOMATIC KILL-SWITCH LADDER
+| Prior-close drawdown | Implemented action |
+|---|---|
+| ≥5% | Alert; no forced sale solely from this threshold. |
+| ≥10% | Halve the allowed investment targets; reduce as permitted by the engine. |
+| ≥15% | Prohibit all buys, allow sales and reductions; keep the 10% multiplier. This is not an automatic full liquidation. |
+| ≥20% | Cancel buys and persistently request full liquidation; remain in cash thereafter. |
 
-The strategy enforces a four-tier automatic escalation protocol based on Peak-to-Trough Portfolio Drawdown ($DD_t = \frac{NAV_t - \max_{s \le t} NAV_s}{\max_{s \le t} NAV_s}$):
+Volatility and drawdown multipliers combine multiplicatively. Actions are requested at the next open subject to tradability, whole shares, settlement, cash and 1%-ADV capacity. The 20% trigger does not guarantee maximum realized drawdown of 20%. Cash interest is zero; no IRX or T-bill input is used. There is no automatic 30-day reset. Any future restart or changed live policy requires a separately documented team decision and is not part of this replay.
 
-```
-       Drawdown Level              Action Required                     Responsible Party
-  +-----------------------+----------------------------------+------------------------------------+
-  | Level 1: DD >= 5.0%   | Warning & Daily Metric Audit     | M3 (Log) + M1 (Monitor)            |
-  | Level 2: DD >= 10.0%  | 50% Position Size Reduction      | M1 (Execution System)              |
-  | Level 3: DD >= 15.0%  | 100% Cash Liquidation & Freeze   | M1 (System) + Whole Team Review    |
-  | Level 4: DD >= 20.0%  | HARD KILL-SWITCH (Strategy Exit) | Full Team & Professor Consultation |
-  +-----------------------+----------------------------------+------------------------------------+
-```
-
-### Tier Specifications:
-
-#### Level 1: Early Warning Trigger ($DD \ge 5.0\%$)
-* **Condition:** Portfolio peak-to-trough drawdown reaches or exceeds 5.0%.
-* **Automatic Action:** No position liquidation. Increase monitoring frequency from monthly to daily. Trigger an automated audit of rolling 21-day SPY volatility and execution slippage logs.
-* **Governance:** M3 logs alert in `results/research_ledger.md`; M1 verifies model data feeds for latent calculation bugs.
-
-#### Level 2: De-risking Escalation ($DD \ge 10.0\%$)
-* **Condition:** Portfolio peak-to-trough drawdown reaches or exceeds 10.0%.
-* **Automatic Action:** Mandatory 50% position size reduction across all active ETF holdings. Reallocate freed capital immediately to Cash / Risk-Free Treasury Bills.
-* **Governance:** M1 executes order reduction at next available market open. M2 re-verifies point-in-time price feeds and corporate action adjustments.
-
-#### Level 3: Tactical Trading Pause ($DD \ge 15.0\%$)
-* **Condition:** Portfolio peak-to-trough drawdown reaches or exceeds 15.0%.
-* **Automatic Action:** 100% position liquidation to Cash. Block all new signal execution for a minimum of 30 trading days.
-* **Governance:** Strategy enters "Quarantine State". Whole team convenes within 24 hours to conduct structural failure triage (evaluating regime shift vs. execution friction explosion).
-
-#### Level 4: Hard Kill-Switch & Strategy Retirement ($DD \ge 20.0\%$)
-* **Condition:** Portfolio peak-to-trough drawdown reaches or exceeds 20.0% (violating structural safety bounds).
-* **Automatic Action:** Permanent deactivation of live/shadow trading pipeline. Reallocate 100% capital to Cash.
-* **Governance:** Complete strategy retirement. M3 prepares post-mortem audit report for Section 8 ("What Could Break This") of the midterm empirical report.
-
----
+The former version contained claims of immediate 15% liquidation, a 30-day reset, T-bill cash and $500m ADV / 2bp eligibility. Those statements did not match the revised setup and were corrected on 6 November 2026; Git retains the earlier version.

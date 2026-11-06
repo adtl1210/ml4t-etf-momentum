@@ -113,27 +113,6 @@ Template for new entries (write right after recording the run in `results/run_lo
 - **Note on provenance:** R0031 shows `git_dirty = True` because an unused, untracked script (`scripts/download_cash_rate.py`, the old IRX downloader, not imported by any notebook) was present. The code that ran is commit `c5d3f8a`. The script was moved out of the repository afterwards; the run was not repeated.
 - **Decision:** none needed; inputs for PDF Section 4.
 
-#### Entry 7: Clean-clone reproduction test on Windows (not a trial)
-- **Written (UTC):** 2026-10-31
-- **Run date (UTC):** 2026-10-31 08:44
-- **Executor:** M2's machine (prepared with the AI assistant). Not an independent-person check; M4/M5 reruns are still required.
-- **Git commit:** fresh clone of `main` (commit in `results/repro_M2_windows_20261031/clone_commit.txt`)
-- **What and why:** simulates the instructor's test (clone, data script, pipeline from the root) before writing the README. Two runs of `scripts/reproduce_m1.py`: one on a fresh Yahoo download (`--init-snapshot`), one on the frozen snapshot. Same code, protocol and data as R0001–R0030; nothing was selected or changed, so no trial is added. The temporary clones' run logs were not merged into `results/run_log.csv`.
-- **Outcome:** fresh download and snapshot give identical headline tables. Rule, Ridge, benchmarks and the monthly dataset match M1's Mac run. LightGBM rows differ from the Mac reference (Sharpe up to +0.08 on Windows) despite deterministic settings; the selection outcome (Rule) is unchanged in both runs. Evidence: `results/repro_M2_windows_20261031/`.
-- **Correction (2026-11-05):** an earlier version of this entry attributed the difference to the platform. That is not established: the Windows test pinned only LightGBM and Optuna (NumPy 2.4.6, pandas 3.0.3, scikit-learn 1.9.0 differ from `requirements.txt`).
-- **Decision:** document in README "Expected differences"; M1 to note the LightGBM environment sensitivity in Section 5.
-
-#### Entry 8: M2 data closure, extended triage and Sections 3–4
-- **Written (UTC):** 2026-11-05
-- **Run date (UTC):** 2026-11-05 11:47
-- **Executor:** M2 (prepared with the AI assistant)
-- **Git commit:** `e8c2452` (notebooks committed before the run)
-- **run_log rows:** R0032 (same data, window and gates as R0031; descriptive, no selection or deletion)
-- **What changed and why:** advisory PROCEED/REVISE/STOP labels, top-3 mechanism checks and a DAG (`results/figures/dag_top3.png`; drawn by M2 because the figure was still missing, M3 to review); regime slice by Sharpe and drawdown in notebook 06; inception dates and the SPY 2008-10-13 print checked on issuer pages and NAV; `results/data_quality/download_manifest.json`; PDF Sections 3 and 4.
-- **Outcome:** labels 13 REVISE, 2 STOP, 0 PROCEED. Controlling for beta cuts the IC of `mom_126` from 0.106 to 0.042 and of `rvol_ratio_21_63` from 0.191 to 0.040. SPY's 2008-10-13 issuer NAV return is +11.56% against +14.5% in vendor closes. The labels were written after seeing the gates, so they confirm nothing.
-- **Holdout exposure disclosed:** on 2026-10-27 an early M2 notebook cell requested prices through 2025-12-31 and printed only its first rows (January 2007). No file from that request was used. Issuer downloads on 2026-10-31 and 2026-11-05 also contained post-2023 rows, filtered in memory except for the printed dividends in Entry 5. No model, metric or backtest used any of this.
-- **Decision:** none; inputs for the PDF.
-
 ---
 
 ## Part 3 — Audit status (M3)
@@ -146,3 +125,35 @@ Template for new entries (write right after recording the run in `results/run_lo
 | Independent reproduction (M4, M5) | Pending |
 | Freeze recorded | Not yet |
 | Holdout evaluations | 0 |
+
+---
+
+## M3 audit and subsequent development work — recorded 2026-11-06
+
+This section is appended on 6 November; execution times below are the original recorded times when available. No earlier entry is backdated. Existing R0001–R0031 entries are present on main at base commit `1b9c1acd`; the earlier note that R0001–R0030 were not on main was true at the time of that entry and is now superseded.
+
+### Timeline and trial inventory
+
+The local original protocol/code commit `e75f432d5a310a0ec553bee665812c97eb5db16e` has committer time 2026-10-30 01:44:26 UTC; R0001 starts at 01:44:31 UTC. The executed setup hash is `7a1fb0d8733f3a8218190d89d87774868eb532fc22e01ba1bcb8dc019e58ea15`. Local Git history supports that this commit preceded the v3 replay. GitHub publication snapshot `b956b407` was created later and does not independently certify preregistration. Earlier October development results were already observed; the hypothesis/selection is not preregistered before the whole research history. No complete audit of every historical row or unknown trial is claimed.
+
+V3 records 187 Ridge inner fits (17 candidates × 11 folds), 44 LightGBM Optuna trials (4 × 11 folds), and 22 final ML fits. These are model-fit counts, not 253 independent hypotheses. Portfolio/risk/cost variants and later diagnostics are dependent additional runs. Effective independent trials remain unknown; DSR values are sensitivity analyses, not a certified multiple-testing correction.
+
+### M4 run02 and subsequent M1 diagnostics
+
+M4's supplied run02 receipt records execution 2026-11-04 02:04 UTC by an assistant in a Linux container from an archive with synthetic commit `0ca0e0e`, not a human-attested clean clone. M4 reports five input hashes match; setup hash reflects a later metadata revision. Strict output comparison: 12/63 exact; LightGBM differs materially. Holdout not reported accessed. See `docs/audits/M4_run02_diagnosis_20261105.md`.
+
+At 2026-11-05 07:57:55 UTC, the operator recorded the intent to run eight post-result, dependent account replays for volatility-gate and allocation sensitivity with fixed M1 development predictions. These are additional portfolio analyses, not preregistered model selection. Results and the contemporaneous log are in the M4 development package. At 2026-11-05 08:38:02 UTC, the operator recorded a two-run fold-2014 diagnostic on one Mac comparing LightGBM 4.6 and 4.7, each repeating 17 Ridge inner fits, four LightGBM inner fits and two final fits. The 2014 trial values and first prediction matched across those two runs. This does not isolate Linux, Python or other dependency differences and is not independent reproduction. The scripts were run from a local workspace and do not have a verified pre-run source commit; the actual event time and limitations are preserved instead of inventing one.
+
+The historical run02 comparison using the later diagnostic found 12/63 byte matches and 43/63 value matches, with 20 value failures. This retrospective diagnostic does not change run02's NOT PASS status and does not adopt thresholds as an official gate. Comparisons of a reference with itself or the same-agent Mac rerun are not independent checks.
+
+### Clarifications and remaining gates
+
+- The previously described `SPY_BH_plain` is a 100% SPY monthly target implemented in the cash engine; it should not be described as an exact buy-and-hold ledger.
+- M2's reported 548 distribution matches and two missing vendor events require source review; the frozen snapshot has not been silently patched. QQQ 2006–2011 coverage, payable-date integration, raw/split vintage and deployable dividend cash remain unresolved.
+- Rule is the candidate under the recorded development selection conditions; it is not a freeze. The account NAV includes restricted, unreleased gross distribution receivables.
+- M4/M5 independent clean-clones, formal numerical policy approval, M3 review with the team and data/risk checklist remain pending. No record here certifies a holdout evaluation. Current documented holdout evaluations: zero.
+- Risk and monitoring documents were corrected on 6 November to follow the implemented 15% no-buy / 20% liquidation ladder, zero-interest cash and no automatic reset. Those document corrections do not change strategy code or results.
+
+### M2 Windows reproduction artifacts added on 6 November
+
+Main now includes `results/repro_M2_windows_20261031/`: the accompanying README reports Windows development reruns with a fresh Yahoo download and the team's snapshot. LightGBM/Optuna were pinned but other package versions differed from M1; strict CSV comparison did not pass and LightGBM results differed. The recorded M2 run does not establish a separate independent M4/M5 pass. The exact operator, logs, source revision and raw-input evidence should be checked before any signoff; the artifacts were added to the repository after their recorded execution. No holdout evaluation is implied.
