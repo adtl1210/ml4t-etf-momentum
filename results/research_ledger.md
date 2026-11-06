@@ -113,6 +113,27 @@ Template for new entries (write right after recording the run in `results/run_lo
 - **Note on provenance:** R0031 shows `git_dirty = True` because an unused, untracked script (`scripts/download_cash_rate.py`, the old IRX downloader, not imported by any notebook) was present. The code that ran is commit `c5d3f8a`. The script was moved out of the repository afterwards; the run was not repeated.
 - **Decision:** none needed; inputs for PDF Section 4.
 
+#### Entry 7: Clean-clone reproduction test on Windows (not a trial)
+- **Written (UTC):** 2026-10-31
+- **Run date (UTC):** 2026-10-31 08:44
+- **Executor:** M2's machine (prepared with the AI assistant). Not an independent-person check; M4/M5 reruns are still required.
+- **Git commit:** fresh clone of `main` (commit in `results/repro_M2_windows_20261031/clone_commit.txt`)
+- **What and why:** simulates the instructor's test (clone, data script, pipeline from the root) before writing the README. Two runs of `scripts/reproduce_m1.py`: one on a fresh Yahoo download (`--init-snapshot`), one on the frozen snapshot. Same code, protocol and data as R0001–R0030; nothing was selected or changed, so no trial is added. The temporary clones' run logs were not merged into `results/run_log.csv`.
+- **Outcome:** fresh download and snapshot give identical headline tables. Rule, Ridge, benchmarks and the monthly dataset match M1's Mac run. LightGBM rows differ from the Mac reference (Sharpe up to +0.08 on Windows) despite deterministic settings; the selection outcome (Rule) is unchanged in both runs. Evidence: `results/repro_M2_windows_20261031/`.
+- **Correction (2026-11-05):** an earlier version of this entry attributed the difference to the platform. That is not established: the Windows test pinned only LightGBM and Optuna (NumPy 2.4.6, pandas 3.0.3, scikit-learn 1.9.0 differ from `requirements.txt`).
+- **Decision:** document in README "Expected differences"; M1 to note the LightGBM environment sensitivity in Section 5.
+
+#### Entry 8: M2 data closure, extended triage and Sections 3–4
+- **Written (UTC):** 2026-11-05
+- **Run date (UTC):** 2026-11-05 11:47
+- **Executor:** M2 (prepared with the AI assistant)
+- **Git commit:** `e8c2452` (notebooks committed before the run)
+- **run_log rows:** R0032 (same data, window and gates as R0031; descriptive, no selection or deletion)
+- **What changed and why:** advisory PROCEED/REVISE/STOP labels, top-3 mechanism checks and a DAG (`results/figures/dag_top3.png`; drawn by M2 because the figure was still missing, M3 to review); regime slice by Sharpe and drawdown in notebook 06; inception dates and the SPY 2008-10-13 print checked on issuer pages and NAV; `results/data_quality/download_manifest.json`; PDF Sections 3 and 4.
+- **Outcome:** labels 13 REVISE, 2 STOP, 0 PROCEED. Controlling for beta cuts the IC of `mom_126` from 0.106 to 0.042 and of `rvol_ratio_21_63` from 0.191 to 0.040. SPY's 2008-10-13 issuer NAV return is +11.56% against +14.5% in vendor closes. The labels were written after seeing the gates, so they confirm nothing.
+- **Holdout exposure disclosed:** on 2026-10-27 an early M2 notebook cell requested prices through 2025-12-31 and printed only its first rows (January 2007). No file from that request was used. Issuer downloads on 2026-10-31 and 2026-11-05 also contained post-2023 rows, filtered in memory except for the printed dividends in Entry 5. No model, metric or backtest used any of this.
+- **Decision:** none; inputs for the PDF.
+
 ---
 
 ## Part 3 — Audit status (M3)
