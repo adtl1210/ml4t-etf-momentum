@@ -1,76 +1,31 @@
-# POST-BACKTEST MONITORING & DEPLOYMENT PLAN
+# Monitoring and post-backtest plan
 
----
+Status: proposed shadow-monitoring design, not an implemented or approved live trading system. Freeze, independent reproduction, data and corporate-action reviews remain open. No live deployment is implied.
 
-## 1. Executive Summary & Governance Scope
-This document specifies the post-backtest operational protocol, tracking metrics, drift detection thresholds, and failure attribution rules for the ETF Momentum strategy. The specification ensures that if deployed in shadow or live trading, performance degradation is detected systematically and handled without emotional or unscripted intervention.
+## Parity and inputs
 
----
+M2 verifies frozen snapshot hashes, session dates, volume units, distribution timing and data vintage; M1 compares month-end features, model versions, risk state and target weights with a separately reproduced reference. Log all mismatches with actual discovery time; pause evaluation of affected results while investigating. A shadow period is proposed before any live decision, but its length and pass criteria remain unapproved.
 
-## 2. Parity Protocol (Backtest vs. Shadow Realization)
-Prior to committing real capital, the strategy undergoes a 30-day **Shadow Deployment Phase** to evaluate execution parity.
+For execution parity, compare matching decision and fill timestamps, prices, costs and shares. Report realized versus simulated net returns with both numerator and denominator; a ratio is undefined or unstable when the simulated return is zero or near zero. Report dollar and basis-point differences in those cases instead of using an arbitrary ratio threshold.
 
-### 2.1 Parity Tracking Metrics
+## Rolling diagnostics
 
-* **Signal Parity Ratio:** Ratio of shadow-generated target weights to backtest target weights generated from historical EOD inputs. Target: 100 exact match.
-* **Execution Realization Ratio:** Calculated as Net Return (Shadow) divided by Net Return (Backtest).
-  * **Pass Ceiling:** >= 0.90 (90 realization of backtested alpha after live slippage).
-  * **Warning Trigger:** 0.75 <= Realization Ratio < 0.90.
-  * **Failure Trigger:** < 0.75 (investigate execution venue, order timing, and fill assumptions).
+| Monitor | Suggested cadence and definition | Response |
+|---|---|---|
+| Risk and drawdown | Daily NAV, exposure and prior-close risk stage; no reset at fold boundaries | Follow `docs/risk_matrix.md`; log events and operational issues |
+| Returns, Sharpe, hit rate, turnover and costs | Daily-return windows of 30, 60 and 90 sessions; label short-window Sharpe as noisy | Investigate deterioration, cost inflation or data errors; thresholds require separate approval |
+| Cross-sectional IC | Monthly decision dates using labels only after their exit is observed; report rolling 3, 6 and 12 monthly observations | Report uncertainty and small sample; a 30-day daily IC series is not available from monthly labels |
+| Feature drift | Monthly PSI for a fixed, pre-documented set of five features versus a training-only reference; store bins, sample sizes and missing data | PSI 0.10–0.25 is a review flag; >0.25 escalates investigation. These are heuristic flags, not proof of decay or automatic retraining |
+| Model and implementation parity | At each monthly rebalance, compare scores, eligibility, ordering, weights, gate threshold and risk state | Investigate a mismatch before using affected outputs; retain logs and input hashes |
 
----
+## Response and governance
 
-## 3. Rolling Performance Metrics & Triggers
-Strategy health is evaluated continuously over 30-day, 60-day, and 90-day rolling windows.
+Classify suspected problems as data/implementation error, signal decay, or cost inflation. M1 investigates code and execution, M2 investigates data and corporate actions, M4 checks accounting/cost impacts, and M3 records decisions and actual times. Proposed retraining, fallback, pause, restart or retirement thresholds must be agreed and versioned separately; none changes the already implemented latched drawdown ladder or authorizes resetting it.
 
-| Indicator | Target (Normal) | Warning Threshold | Escalation Trigger | Action Required |
-| :--- | :--- | :--- | :--- | :--- |
-| **Rolling 60d Net Sharpe** | $\ge 0.80$ | $0.20 \le \text{Sharpe} < 0.80$ | $< 0.20$ | Level 2 Position Reduction ($50\%$) |
-| **Rolling 30d Spearman IC** | $\ge 0.03$ | $0.00 \le \text{IC} < 0.03$ | $< 0.00$ | Halt ML updates; fall back to Rule Baseline |
-| **Max Drawdown** | $< 5\%$ | $5\% \le \text{DD} < 10\%$ | $\ge 10\%$ | Activate Risk Matrix Kill-Switch Ladder |
-| **Turnover Multiplier** | $1.0\times - 1.5\times$ | $1.5\times - 2.0\times$ | $> 2.0\times$ | Cap maximum rebalance turnover |
-| **Avg Slippage / Leg** | $< 5\text{ bps}$ | $5 - 8\text{ bps}$ | $> 8\text{ bps}$ | Switch execution from MOO to TWAP/VWAP |
+The current 5bps all-in assumption is a scenario, not a verified broker schedule or established break-even level. NAV includes gross dividend receivables that are not released into buying power; no realistic payable-date cash simulation is yet established. Holdout 2024–2025 stays sealed until the recorded freeze criteria are met.
 
----
+## What could break this plan
 
-## 4. Feature & Data Drift Monitoring (PSI Protocol)
-To ensure machine learning inputs remain statistically consistent with historical training distribution, the **Population Stability Index (PSI)** is computed monthly across Top-5 predictive features:
+Small monthly samples, regime changes, data revisions and short-window Sharpe instability can trigger misleading alerts. Distribution payment timing, price vintage and cross-platform LightGBM reproducibility remain unresolved. Monitoring is a plan rather than evidence of live performance.
 
-$$\text{PSI} = \sum_{i=1}^{k} \left( P_i - Q_i \right) \times \ln\left(\frac{P_i}{Q_i}\right)$$
-
-where $P_i$ represents the actual feature distribution during recent live monitoring, and $Q_i$ represents the baseline training/validation distribution.
-
-### 4.1 Drift Action Ladder
-* **Green ($\text{PSI} < 0.10$):** Stable distribution. No intervention required.
-* **Yellow ($0.10 \le \text{PSI} \le 0.25$):** Moderate drift detected. Flag feature for review; issue automated warning log.
-* **Red ($\text{PSI} > 0.25$):** Severe distributional shift (structural change). Trigger automated model retraining protocol on updated trailing window or revert position sizing to $50\%$.
-
----
-
-## 5. Strategy Lifecycle Rules
-The strategy operates under three explicit operational states:
-
-```
-[ Active Deployment ] ---> (Warning / High Friction) ---> [ Paused / Shadow ]
-        |                                                        |
-        |------------> (Hard Breach / Alpha Decay) -------------> [ Retired / Dead ]
-```
-
-1. **Active State:** Normal execution. All performance and drift metrics within target thresholds.
-2. **Paused / Tactical Hold State:** Triggered when Max Drawdown breaches $15\%$ or Rolling 30d IC turns negative for 2 consecutive months. Portfolio shifts $100\%$ to Cash/T-Bills for a mandatory 30-day investigation window.
-3. **Retired / Decommissioned State:** Triggered if Max Drawdown breaches $20\%$ (Hard Kill-Switch) OR Out-of-Sample Net Sharpe decays by $> 50\%$ persistently post-holdout. Strategy is permanently retired.
-
----
-
-## 6. Failure Attribution Taxonomy
-When strategy underperformance occurs, it is categorized into one of three distinct failure modes:
-
-1. **Implementation / Bug Failure:** Discrepancy between code logic and theoretical design (e.g., timezone misalignments, wrong index composition). Fix code; does not invalidate strategy hypothesis.
-2. **Alpha Decay / Structural Shift:** Statistical relationship between momentum indicators and forward returns degrades ($\text{IC} \le 0$). Requires model re-evaluation or strategy retirement.
-3. **Friction / Cost Inflation:** Gross alpha remains positive, but execution costs, bid-ask spreads, or market impact exceed the 10 bps break-even threshold. Requires execution venue refinement or lower-frequency rebalancing.
-
----
-
-## 7. What Could Break This Monitoring Plan
-1. **Regime Shifting Faster Than Rolling Window:** A structural flash crash occurring within 1-5 days may trigger drawdowns before 30-day rolling metrics detect statistical decay. *Mitigation:* The daily Volatility Gate and hard daily stop-loss run independently of monthly rolling metrics.
-2. **False Retraining Signals from Noise:** High PSI ($>0.25$) caused by temporary market noise could cause unnecessary model retraining. *Mitigation:* Require PSI breach to persist across 2 consecutive monthly cycles before triggering automatic retrain.
+The earlier draft suggested automatic 30-day resets, T-bill cash, an established 10bps break-even and unapproved automatic retraining. Those statements were corrected on 6 November 2026 to match the current development contract and documented limitations.

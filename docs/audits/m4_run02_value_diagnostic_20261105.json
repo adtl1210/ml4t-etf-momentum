@@ -1,0 +1,575 @@
+{
+  "status": "DIAGNOSTIC_ONLY_NOT_SIGNOFF",
+  "policy": "row-order exact; discrete exact; abs=1e-8 rel=1e-12; USD abs=0.01; CAGR/Sharpe/MDD abs=1e-6",
+  "reference_count": 63,
+  "byte_matches": 12,
+  "value_matches": 43,
+  "files": {
+    "EqualWeight_plain_events.csv": {
+      "reference_sha256": "3335d1ec425380b26b88801b267b111214efd65b5781bf2ba827e4186f06d8c9",
+      "actual_sha256": "145ff6d3ac998082740ea34582dbae864aa0ede58d28cddbaf7080adae963478",
+      "byte_match": false,
+      "value_match": true,
+      "first_difference": null
+    },
+    "EqualWeight_plain_nav.csv": {
+      "reference_sha256": "e7da39ef5e20ff8c54664c445224bac25b0bd644a79fbbab2028a81b31544a7b",
+      "actual_sha256": "10f30f291857223385fc7636085e6e0bc6a4a54f391b1a5f369b5f81537276ef",
+      "byte_match": false,
+      "value_match": true,
+      "first_difference": null
+    },
+    "EqualWeight_plain_trades.csv": {
+      "reference_sha256": "7d7ca8df143adc89bc683e7c2716a41add0b6fb5ac23e5979707bec5ebea5a77",
+      "actual_sha256": "8f3206280df494db9a54af5c18e7f0dd69294651eb2ab29d26059a0529e87e69",
+      "byte_match": false,
+      "value_match": true,
+      "first_difference": null
+    },
+    "HistoricalMean_lag1_plain_events.csv": {
+      "reference_sha256": "08158e0a9b0e5e0810303bf3c4b170c10e6a79f6454496e742a8ee80a850c44d",
+      "actual_sha256": "08158e0a9b0e5e0810303bf3c4b170c10e6a79f6454496e742a8ee80a850c44d",
+      "byte_match": true,
+      "value_match": true,
+      "first_difference": null
+    },
+    "HistoricalMean_lag1_plain_nav.csv": {
+      "reference_sha256": "e6154d83bb1ef26a6b269c8f8b3c27aa0d09e25c7c0893ea4f35f1e56901bf40",
+      "actual_sha256": "95a6e75041eb3dfb03acf8bca08629ac7d94ba541958411c28f7700504eb9d27",
+      "byte_match": false,
+      "value_match": true,
+      "first_difference": null
+    },
+    "HistoricalMean_lag1_plain_trades.csv": {
+      "reference_sha256": "c11f03ddf263f17fc87541373cea69d9a6bee5151f82de4483e094316fde226a",
+      "actual_sha256": "da960b810e5e2b4fe287ac62fc7f646dcd3e21e5dc4ed0556cf8f3ecc6af56de",
+      "byte_match": false,
+      "value_match": true,
+      "first_difference": null
+    },
+    "HistoricalMean_plain_events.csv": {
+      "reference_sha256": "08158e0a9b0e5e0810303bf3c4b170c10e6a79f6454496e742a8ee80a850c44d",
+      "actual_sha256": "08158e0a9b0e5e0810303bf3c4b170c10e6a79f6454496e742a8ee80a850c44d",
+      "byte_match": true,
+      "value_match": true,
+      "first_difference": null
+    },
+    "HistoricalMean_plain_nav.csv": {
+      "reference_sha256": "e6154d83bb1ef26a6b269c8f8b3c27aa0d09e25c7c0893ea4f35f1e56901bf40",
+      "actual_sha256": "95a6e75041eb3dfb03acf8bca08629ac7d94ba541958411c28f7700504eb9d27",
+      "byte_match": false,
+      "value_match": true,
+      "first_difference": null
+    },
+    "HistoricalMean_plain_trades.csv": {
+      "reference_sha256": "c11f03ddf263f17fc87541373cea69d9a6bee5151f82de4483e094316fde226a",
+      "actual_sha256": "da960b810e5e2b4fe287ac62fc7f646dcd3e21e5dc4ed0556cf8f3ecc6af56de",
+      "byte_match": false,
+      "value_match": true,
+      "first_difference": null
+    },
+    "LightGBM_kill_events.csv": {
+      "reference_sha256": "357493e315ec5bab3e66082fd98d97e29ad996ab474f911bd303213934b768d0",
+      "actual_sha256": "262cb6a6285470b3b113441bdf3cd123e334ab2229853be015ee525b4146d552",
+      "byte_match": false,
+      "value_match": false,
+      "first_difference": {
+        "kind": "value_or_order",
+        "line": 33,
+        "column": "date",
+        "reference": "2014-03-21",
+        "actual": "2014-04-01"
+      }
+    },
+    "LightGBM_kill_nav.csv": {
+      "reference_sha256": "f2e6f53dc09d6d20689015e7d4afa889d0e48b5203cb45caab8f47da4a296c0b",
+      "actual_sha256": "99c01b8000be31397ceaa94fab1daf35f41f464278373109ca0d5588e30de78a",
+      "byte_match": false,
+      "value_match": false,
+      "first_difference": {
+        "kind": "value_or_order",
+        "line": 274,
+        "column": "nav",
+        "reference": "109958.94912718964",
+        "actual": "109958.90943341065"
+      }
+    },
+    "LightGBM_kill_trades.csv": {
+      "reference_sha256": "0bd7fd9c3dadb1a3651d4d1fca96f957e925ab5f2973035700b2cc749eaee284",
+      "actual_sha256": "8d5178077eae0d7b7f8699695599cd6cd72e3034bce112c0a03db8e078e826fb",
+      "byte_match": false,
+      "value_match": false,
+      "first_difference": {
+        "kind": "value_or_order",
+        "line": 43,
+        "column": "ticker",
+        "reference": "QQQ",
+        "actual": "TLT"
+      }
+    },
+    "LightGBM_lag1_plain_events.csv": {
+      "reference_sha256": "3566c00f598c80243b700e599b1261ec4ee91f8943c0cca2aaf1979f02e54a3a",
+      "actual_sha256": "4c0ec3e56b3f12663319c7fb047160931a76c3380a577e084cdfdf85a96f3bd7",
+      "byte_match": false,
+      "value_match": false,
+      "first_difference": {
+        "kind": "value_or_order",
+        "line": 37,
+        "column": "date",
+        "reference": "2014-03-21",
+        "actual": "2014-04-01"
+      }
+    },
+    "LightGBM_lag1_plain_nav.csv": {
+      "reference_sha256": "b6d4632c695d7682bda0cc2c2f331b7e9193f04f37de31a35cfeef82cd649183",
+      "actual_sha256": "5e5c1e4e16b2fb70648ce5a93c361d1e1f264690ea32a5fb73a354d615f40932",
+      "byte_match": false,
+      "value_match": false,
+      "first_difference": {
+        "kind": "value_or_order",
+        "line": 278,
+        "column": "nav",
+        "reference": "104987.12734096909",
+        "actual": "105437.04694572066"
+      }
+    },
+    "LightGBM_lag1_plain_trades.csv": {
+      "reference_sha256": "a524615853e38ea63e58d80cdbc72efc3166dc05e9a95f991157f8468e2cc8d7",
+      "actual_sha256": "e6c35502aeefbe29155b39fd8d8fe64b388e0250c434d7a901a1375d5db9c409",
+      "byte_match": false,
+      "value_match": false,
+      "first_difference": {
+        "kind": "value_or_order",
+        "line": 44,
+        "column": "ticker",
+        "reference": "QQQ",
+        "actual": "IEF"
+      }
+    },
+    "LightGBM_plain_events.csv": {
+      "reference_sha256": "15cb4b3181b1aa8e39143f351f6746a0167b2bd86fc596feba750df83f9a40ab",
+      "actual_sha256": "4813d6cae5074fddec0248b7a0fe3f81a4f114fa3d4246a460c65cae06330b53",
+      "byte_match": false,
+      "value_match": false,
+      "first_difference": {
+        "kind": "value_or_order",
+        "line": 33,
+        "column": "date",
+        "reference": "2014-03-21",
+        "actual": "2014-04-01"
+      }
+    },
+    "LightGBM_plain_nav.csv": {
+      "reference_sha256": "87ee8226220e318c51fc0e4dcbe8959834ad04ecbcd3eb10ecc2fde0d4e50198",
+      "actual_sha256": "0c33a5dad4da6bbb79ffc95861ead1c0552dbdae3b98ef1a93d64de40eb0e59e",
+      "byte_match": false,
+      "value_match": false,
+      "first_difference": {
+        "kind": "value_or_order",
+        "line": 274,
+        "column": "nav",
+        "reference": "109958.94912718964",
+        "actual": "109958.90943341065"
+      }
+    },
+    "LightGBM_plain_trades.csv": {
+      "reference_sha256": "0d1a905e8b69ea76721f98bb11d0b5fc505073db3ba921eb32fbb3b5fb5034a4",
+      "actual_sha256": "645c1de93dcf1d22d5e2061d6cfd128069da84f33412bd915acd0c0ac02f9c54",
+      "byte_match": false,
+      "value_match": false,
+      "first_difference": {
+        "kind": "value_or_order",
+        "line": 43,
+        "column": "ticker",
+        "reference": "QQQ",
+        "actual": "TLT"
+      }
+    },
+    "Ridge_kill_events.csv": {
+      "reference_sha256": "451a652c08205d9065a9c4869e27855b84aaf0ba188a25819e48bad04983721e",
+      "actual_sha256": "b3635ae2a1dd5430f2b94f9f25a99fd5461ca1fdad846831137fee43c158439c",
+      "byte_match": false,
+      "value_match": true,
+      "first_difference": null
+    },
+    "Ridge_kill_nav.csv": {
+      "reference_sha256": "35d48a1837b407b49bcdc978a9ad0d02d4eb73c67ac82514db774bc12cad8ca1",
+      "actual_sha256": "8b8ac437907fa85c05b80fa9c9af46f488985449ddda7c232c0bab13b9a7cb28",
+      "byte_match": false,
+      "value_match": true,
+      "first_difference": null
+    },
+    "Ridge_kill_trades.csv": {
+      "reference_sha256": "9add89dc8990e65adc6abb989238f4cde71e2c1a6b09926c78eeaffddd67b80d",
+      "actual_sha256": "9c2c6c525e24094f49d6b4044987e044507313c97876ab18ad5c0edeed0b5f73",
+      "byte_match": false,
+      "value_match": true,
+      "first_difference": null
+    },
+    "Ridge_lag1_plain_events.csv": {
+      "reference_sha256": "84a6d41edb935420eec99944ac5fec206a84ddea0d865279a36ee324ec33ad09",
+      "actual_sha256": "aa78a8cb926c47b99786848fe2522cb2a2d255f728870d616880cd8ca70764e4",
+      "byte_match": false,
+      "value_match": true,
+      "first_difference": null
+    },
+    "Ridge_lag1_plain_nav.csv": {
+      "reference_sha256": "a9622fe1c71bb7399a0930a3545e78cc4b330298903b338519e530fa21876027",
+      "actual_sha256": "5ce4990d7f82fcbfde4cb04585c3539feea0c51e977c646f6f6e3a7f19a4eb37",
+      "byte_match": false,
+      "value_match": true,
+      "first_difference": null
+    },
+    "Ridge_lag1_plain_trades.csv": {
+      "reference_sha256": "cb06e2348b2ce34093bded988dc463013f7a0303e7c598a00821436fefbe8824",
+      "actual_sha256": "949fb8a1a8841feb207f64e16345f989c929d43213baa1e4ebf1db743be21534",
+      "byte_match": false,
+      "value_match": true,
+      "first_difference": null
+    },
+    "Ridge_plain_events.csv": {
+      "reference_sha256": "dda1c75c16e0f7048d912c42779519a6c81433deb22a46c9adc2abdd48603c65",
+      "actual_sha256": "a556c9b6b77e8dbd1db26a8c09df8ca96ea69d2cd1863cb0e3bc4cea8ddaf1b1",
+      "byte_match": false,
+      "value_match": true,
+      "first_difference": null
+    },
+    "Ridge_plain_nav.csv": {
+      "reference_sha256": "b5b8046f257112c35534f3dfd9234c3b5d54233da044ccab6d60b58c882846d5",
+      "actual_sha256": "286b0c6f342c1c01ae6d689b4dfced9ec87c8207b63b3be773bf1d10ddb4bc59",
+      "byte_match": false,
+      "value_match": true,
+      "first_difference": null
+    },
+    "Ridge_plain_trades.csv": {
+      "reference_sha256": "67335e240d3414b45156140766b2d412a6b6d7198729405134fac23bc247094e",
+      "actual_sha256": "2064cf07529c4d293fbe7c555e94af5a210206402c34b30a6071aeb692643fd4",
+      "byte_match": false,
+      "value_match": true,
+      "first_difference": null
+    },
+    "Rule_kill_events.csv": {
+      "reference_sha256": "1af145241468b8cee3229851c33539024506ab3bd038f01ecc179097e9ed1c2b",
+      "actual_sha256": "762124751845cba70865c3d5ca95cc788aa4e819aa2672dd361c60d447b1c1d1",
+      "byte_match": false,
+      "value_match": true,
+      "first_difference": null
+    },
+    "Rule_kill_nav.csv": {
+      "reference_sha256": "61db1d108a70afe1d5686b65cdd00400fa88e7d20f359746083717825a0529a2",
+      "actual_sha256": "9a7cf62bf35547d4f8e3a16e3ebf365833bbb0f8aac0923774e11be06ac74ee0",
+      "byte_match": false,
+      "value_match": true,
+      "first_difference": null
+    },
+    "Rule_kill_trades.csv": {
+      "reference_sha256": "b02708fbc8a9b4324690a78a7c465e9fb30d180ede16ec5f5a520473ca830274",
+      "actual_sha256": "01c050fa003ddba382368387808d5f75e083188d44c1ac9fb42e8d06886a9d63",
+      "byte_match": false,
+      "value_match": true,
+      "first_difference": null
+    },
+    "Rule_lag1_plain_events.csv": {
+      "reference_sha256": "ff896e9bab6e3a8b921cb2f92f9e9e8fb62a12a0f3129450172e7be7c18e9e4c",
+      "actual_sha256": "5486903e8b7007b448feb5b51d4bdf55039422bef45068c9d46690206e08ed40",
+      "byte_match": false,
+      "value_match": true,
+      "first_difference": null
+    },
+    "Rule_lag1_plain_nav.csv": {
+      "reference_sha256": "1b49e4f1cab1592ad63119dd9706aae5a86c929d7583bd77d8fe12c7df81cf86",
+      "actual_sha256": "4f6cc2233c68820c6d8be1c6356fcc79050a1cefafcc17d06b1b51df08657ee4",
+      "byte_match": false,
+      "value_match": true,
+      "first_difference": null
+    },
+    "Rule_lag1_plain_trades.csv": {
+      "reference_sha256": "3b0c04a1bc17854a98381e995c1131f6f86abcd2e7ed3341131730a7073a5613",
+      "actual_sha256": "fd93b3b2bfa2fa29e417a3d894002a853e0fc80ab803e05dd5ddc1811f867bae",
+      "byte_match": false,
+      "value_match": true,
+      "first_difference": null
+    },
+    "Rule_plain_events.csv": {
+      "reference_sha256": "0ce7e5eecd96d5bb227b7d282f3cfc267b4e332af1d684819c0d3106266f34ef",
+      "actual_sha256": "510bc27f99a1316b88a361526c51cfc12bda0fb2318f04a7f5a35a84800fa128",
+      "byte_match": false,
+      "value_match": true,
+      "first_difference": null
+    },
+    "Rule_plain_nav.csv": {
+      "reference_sha256": "34f0462a8fac144b44bc540fc4cc3a918ed10366b75e7720fe217ba05e7817a2",
+      "actual_sha256": "7a844ae1ab9fe6ef6fa5df8a47c6c19238f2b90350e62ab805f813121cd0b76d",
+      "byte_match": false,
+      "value_match": true,
+      "first_difference": null
+    },
+    "Rule_plain_trades.csv": {
+      "reference_sha256": "4cca64161e361e9f951148c9f5d5db7284708e0c2a969d45ff0ce53fe9eb5eee",
+      "actual_sha256": "7273fe05560bf50e885b4f6996a6d55124d95ae4f277527fea86c959ed8d1254",
+      "byte_match": false,
+      "value_match": true,
+      "first_difference": null
+    },
+    "SPY_BH_plain_events.csv": {
+      "reference_sha256": "2fcab0452e107799864979fb77f85ed29e0330f7833845cdfacbd2c414a043fe",
+      "actual_sha256": "2fcab0452e107799864979fb77f85ed29e0330f7833845cdfacbd2c414a043fe",
+      "byte_match": true,
+      "value_match": true,
+      "first_difference": null
+    },
+    "SPY_BH_plain_nav.csv": {
+      "reference_sha256": "aacb828dd8b0bccf1c9fc8e9cb37f745c1ec21ce3eac3d68de6a421594a4b650",
+      "actual_sha256": "7a28e7e2ba2e6c809f96d96e2193ed24ada750996349005a58ac344e105bb693",
+      "byte_match": false,
+      "value_match": true,
+      "first_difference": null
+    },
+    "SPY_BH_plain_trades.csv": {
+      "reference_sha256": "4289b882a070a89d65de29a7624bdfaa9cfe53fd260837050e7633d7944cabfb",
+      "actual_sha256": "4289b882a070a89d65de29a7624bdfaa9cfe53fd260837050e7633d7944cabfb",
+      "byte_match": true,
+      "value_match": true,
+      "first_difference": null
+    },
+    "SixtyForty_plain_events.csv": {
+      "reference_sha256": "969818cc40f613b8d98f88bf2f1df7054a0eb8de4b6217e2464eafe287d96c65",
+      "actual_sha256": "be2497029b2bca6a355002cfaaa14624edff890005ec74ca76f6c5a915b54cfc",
+      "byte_match": false,
+      "value_match": true,
+      "first_difference": null
+    },
+    "SixtyForty_plain_nav.csv": {
+      "reference_sha256": "0d2427a8bb3513759e3b05c25509b52f25eeac368ce64219a524705e8fb4ab41",
+      "actual_sha256": "0077db40ebe95f0aa43194b64d03c69a3ae27c9529efe94c185afb078761579f",
+      "byte_match": false,
+      "value_match": true,
+      "first_difference": null
+    },
+    "SixtyForty_plain_trades.csv": {
+      "reference_sha256": "3a4b840800685d986b26e9bff4fe272626cd0c758951ce7f6a4fea4175b6370c",
+      "actual_sha256": "239e860dee2d9d622ada8d317954f8bd0a1d08cff357e0221222a17ac2dfdb2b",
+      "byte_match": false,
+      "value_match": true,
+      "first_difference": null
+    },
+    "Zero_lag1_plain_events.csv": {
+      "reference_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "actual_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "byte_match": true,
+      "value_match": true,
+      "first_difference": null
+    },
+    "Zero_lag1_plain_nav.csv": {
+      "reference_sha256": "342502404591404ee8f9eec07bd531c278d24dacbf2c528cdcac513d81175ee1",
+      "actual_sha256": "342502404591404ee8f9eec07bd531c278d24dacbf2c528cdcac513d81175ee1",
+      "byte_match": true,
+      "value_match": true,
+      "first_difference": null
+    },
+    "Zero_lag1_plain_trades.csv": {
+      "reference_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "actual_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "byte_match": true,
+      "value_match": true,
+      "first_difference": null
+    },
+    "Zero_plain_events.csv": {
+      "reference_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "actual_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "byte_match": true,
+      "value_match": true,
+      "first_difference": null
+    },
+    "Zero_plain_nav.csv": {
+      "reference_sha256": "342502404591404ee8f9eec07bd531c278d24dacbf2c528cdcac513d81175ee1",
+      "actual_sha256": "342502404591404ee8f9eec07bd531c278d24dacbf2c528cdcac513d81175ee1",
+      "byte_match": true,
+      "value_match": true,
+      "first_difference": null
+    },
+    "Zero_plain_trades.csv": {
+      "reference_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "actual_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "byte_match": true,
+      "value_match": true,
+      "first_difference": null
+    },
+    "tables/break_even.csv": {
+      "reference_sha256": "9f535a6db4c15160e4456b01d580128e246722e98adaf725ea49358f50c3fa24",
+      "actual_sha256": "9f535a6db4c15160e4456b01d580128e246722e98adaf725ea49358f50c3fa24",
+      "byte_match": true,
+      "value_match": true,
+      "first_difference": null
+    },
+    "tables/conformal.csv": {
+      "reference_sha256": "a7be57117730a57f2d33e5b3fb83a7e9df399341a0811e64fa47739a49f64d5f",
+      "actual_sha256": "c343f7111fa55b1afbbe3981763224a038ec9601dd87baa0995f3bfb310e1f55",
+      "byte_match": false,
+      "value_match": false,
+      "first_difference": {
+        "kind": "value_or_order",
+        "line": 11,
+        "column": "radius",
+        "reference": "0.07230048799156298",
+        "actual": "0.07127943510808302"
+      }
+    },
+    "tables/cost_sweep.csv": {
+      "reference_sha256": "8ec63fc2de75243fbdef1301b7f4302b3f3548826954579c93a87d4163b060ba",
+      "actual_sha256": "2ff67d7e4281e0184b5aa80872aaac794605ece334cc91d7fe8d7d79fb354cdf",
+      "byte_match": false,
+      "value_match": false,
+      "first_difference": {
+        "kind": "value_or_order",
+        "line": 18,
+        "column": "cagr",
+        "reference": "0.052608215379174705",
+        "actual": "0.014461518796448525"
+      }
+    },
+    "tables/folds.csv": {
+      "reference_sha256": "1a8d2efbf0c62d7903daa93e5042d3fc7f813913b0053282127a87e02a030d2c",
+      "actual_sha256": "1a8d2efbf0c62d7903daa93e5042d3fc7f813913b0053282127a87e02a030d2c",
+      "byte_match": true,
+      "value_match": true,
+      "first_difference": null
+    },
+    "tables/headline.csv": {
+      "reference_sha256": "36638bb9ab7ebefcd5d1ea56b8ef902ca4ad0f88bf487809c4204ce8fdfad141",
+      "actual_sha256": "a5624e9ac62d5bf815b9740374d0afeeabc30c3b5143352e4f41af0961251851",
+      "byte_match": false,
+      "value_match": false,
+      "first_difference": {
+        "kind": "value_or_order",
+        "line": 4,
+        "column": "cagr",
+        "reference": "0.05028551411633986",
+        "actual": "0.01315012180393249"
+      }
+    },
+    "tables/inference.csv": {
+      "reference_sha256": "ff635ef129d34f5ce9795ea3364792e2056b801c0f8c5b302e1f5ae17e48192b",
+      "actual_sha256": "bad3eb3c18e47e29e40c77df1cc341cbc5a51fcc81f33802cb713faba04f0152",
+      "byte_match": false,
+      "value_match": false,
+      "first_difference": {
+        "kind": "value_or_order",
+        "line": 2,
+        "column": "dsr_sensitivity",
+        "reference": "0.9822489686446023",
+        "actual": "0.8084376808233675"
+      }
+    },
+    "tables/inner_search.csv": {
+      "reference_sha256": "3bf2f3f0c4fe27b0683c509729e299657c4b749935e529f903d94d8d6fc29a78",
+      "actual_sha256": "3a1df38ad6425668a39d3a1fa44326d5c694018fea80fbce95899fbc5b3c7ddf",
+      "byte_match": false,
+      "value_match": false,
+      "first_difference": {
+        "kind": "value_or_order",
+        "line": 41,
+        "column": "inner_mae",
+        "reference": "0.03180402312517803",
+        "actual": "0.031882483392580006"
+      }
+    },
+    "tables/monthly_dataset.csv": {
+      "reference_sha256": "daac6c25d4c1a76a97cf626a802f0161d5933bd9872108f417a43b494eb18f97",
+      "actual_sha256": "9b8e95785ef09045e31501b79483ed7475e8f2f266a2c747683ee303a1c211be",
+      "byte_match": false,
+      "value_match": true,
+      "first_difference": null
+    },
+    "tables/monthly_ic.csv": {
+      "reference_sha256": "53922810c4bb5badfcc5f804e73fcaa2308e6f1a311734bc3e46c50846365b89",
+      "actual_sha256": "b9c59781bc0c943e9dd201c67dd6b36e45641b446ce26eb785d1e58fed4a8f94",
+      "byte_match": false,
+      "value_match": false,
+      "first_difference": {
+        "kind": "value_or_order",
+        "line": 145,
+        "column": "lag1_ic",
+        "reference": "-0.6",
+        "actual": "-0.7"
+      }
+    },
+    "tables/paired_ic.csv": {
+      "reference_sha256": "04683a29ad10027cd6f5c51883ed79ea0b56e4f5bd2aaf9474d9b217e5984cd9",
+      "actual_sha256": "8f979c6709437386fae43012741bbc26d5c5ff0978b55b4f317b2eb88ecfe447",
+      "byte_match": false,
+      "value_match": false,
+      "first_difference": {
+        "kind": "value_or_order",
+        "line": 3,
+        "column": "mean",
+        "reference": "0.019611099721716763",
+        "actual": "0.028739846113925403"
+      }
+    },
+    "tables/predictions.csv": {
+      "reference_sha256": "2525eaedd6a5b385b453a03b399390ef35d0a2370283c54bcb6e9a52dfb4f128",
+      "actual_sha256": "cc1ee549ca38292b2a20ff6787520350bf42c4eded4d5ba83e4ceba017b5e6f5",
+      "byte_match": false,
+      "value_match": false,
+      "first_difference": {
+        "kind": "value_or_order",
+        "line": 542,
+        "column": "prediction",
+        "reference": "0.01601663579708368",
+        "actual": "0.015923224551963225"
+      }
+    },
+    "tables/signal_summary.csv": {
+      "reference_sha256": "1403a33b878590c0d6af77a9a66774304472ba1ef6b9fd6ca454f37ff199f17b",
+      "actual_sha256": "27332b13e9347913b59901dbcb55d1047866dfcdbec889e3fc0f960b1b29b78a",
+      "byte_match": false,
+      "value_match": false,
+      "first_difference": {
+        "kind": "value_or_order",
+        "line": 3,
+        "column": "mean",
+        "reference": "0.13191879202940904",
+        "actual": "0.14104753842161769"
+      }
+    },
+    "tables/targets.csv": {
+      "reference_sha256": "11620b1b13cf92db9975b938c9d735c6594fba4f181c613fb7b4341cfe28184e",
+      "actual_sha256": "757f2210d49c6fc975f7755bac0f05ea5f5460484ce2071ca062771dc9fc7385",
+      "byte_match": false,
+      "value_match": false,
+      "first_difference": {
+        "kind": "value_or_order",
+        "line": 145,
+        "column": "weights",
+        "reference": "{\"GLD\": 0.5, \"QQQ\": 0.5}",
+        "actual": "{\"GLD\": 0.5, \"TLT\": 0.5}"
+      }
+    },
+    "tables/tree_shap.csv": {
+      "reference_sha256": "6d8c73fbc279981e137bbb4299edaf3563dfe9859880194d427526db31c2f5e6",
+      "actual_sha256": "813980d2708ce89b484ff375efa7dbefc683c2b2e4228c95ba0e05c23bc51889",
+      "byte_match": false,
+      "value_match": false,
+      "first_difference": {
+        "kind": "value_or_order",
+        "line": 902,
+        "column": "shap",
+        "reference": "6.997065159715501e-05",
+        "actual": "0.0"
+      }
+    },
+    "tables/triage.csv": {
+      "reference_sha256": "fb96d6a0350b734e3e474a692cc69db299b87528b3846437c3a86e88449d3e12",
+      "actual_sha256": "ac1b23fd9d3963488c066f278629c49b0e28ee0b2257e197c81bee83696efe01",
+      "byte_match": false,
+      "value_match": true,
+      "first_difference": null
+    }
+  },
+  "limits": [
+    "No independent operator verification",
+    "Does not rehash raw input files or approve setup",
+    "No risk/pay-date/PIT/holdout gate certification"
+  ]
+}

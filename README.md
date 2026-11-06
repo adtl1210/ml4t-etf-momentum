@@ -2,7 +2,7 @@
 
 ML4T midterm project (five team members). Each month, hold at most two of five ETFs (SPY, QQQ, IEF, TLT, GLD) chosen by a momentum rule, Ridge or LightGBM; halve exposure when SPY volatility is high. Question: do the ML models select better than the momentum rule, after costs and an honest walk-forward evaluation?
 
-**Status (5 November 2026):** development run (validation 2013–2023) complete; the selection rule keeps the **Rule** baseline. Reproducibility of the LightGBM rows is still open (`docs/audits/` on branch `m4/development-delivery-20261105`), so there is no freeze yet. No model, metric or backtest has been evaluated on the 2024–2025 holdout (`holdout_evaluations: 0`); incidental exposure to post-2023 distribution data is logged in `results/research_ledger.md`.
+**Status (5 November 2026):** development run (validation 2013–2023) complete; the selection rule keeps the **Rule** baseline. Reproducibility of the LightGBM rows is still open (see `docs/audits/`), so there is no freeze yet. No model, metric or backtest has been evaluated on the 2024–2025 holdout (`holdout_evaluations: 0`); incidental exposure to post-2023 distribution data is logged in `results/research_ledger.md`.
 
 ## Reproduce the headline table (clean machine, from the repo root)
 
@@ -10,13 +10,13 @@ Python 3.14 was used (Mac arm64 by M1, Windows 10 x64 for the M2 test). M1's ref
 
 ```bash
 python -m pip install -r requirements.txt
-python scripts/download_development.py --init-snapshot
+python scripts/verify_snapshot.py
 python scripts/build_dataset.py
 python -m pytest -q tests
 python scripts/reproduce_m1.py --output results/repro_<your_name> --operator <your_name>
 ```
 
-1. `download_development.py --init-snapshot` downloads 2006-01-01 .. 2023-12-29 from Yahoo (yfinance 1.4.0) into `data/raw/development/`. It refuses if a snapshot is already there. No holdout date is requested.
+1. Place the team's five frozen development CSVs in `data/raw/development/` and verify their hashes before building. A fresh Yahoo download is a separate source check; do not assume it is the same snapshot. No holdout date is requested.
 2. `build_dataset.py` builds `data/processed/panel.parquet` (NYSE calendar, total returns with dividends on the ex-date, `Adj Close` not used, cash earns 0).
 3. `reproduce_m1.py` runs the full pipeline (`scripts/run_m1.py`) into `results/repro_<your_name>/run/` and compares all 63 output CSVs with the published run in `results/m1_v3/`; the headline table is `tables/headline.csv`. `run_m1.py` never overwrites `results/m1_v3/` and refuses to run with uncommitted code. It takes about half a minute.
 4. `notebooks/07_results.ipynb` displays the published tables (`results/m1_v3/tables/`); to view a rerun, point its `TABLES` path at `results/repro_<your_name>/run/tables`. Notebooks 00–07 follow the textbook's stage order and run from the repo root (all executed without errors on Windows, 31/10/2026).
@@ -49,7 +49,7 @@ Other possible sources of differences: Yahoo revising history after 31/10/2026 (
 
 ## Data notes
 
-- **Frozen snapshot.** The team's model runs use five CSVs whose hashes are in `results/m1_v3/receipt.json` and `results/data_quality/audit_20261028/01_input_manifest.json`; `python scripts/verify_snapshot.py` checks them. The snapshot is shared inside the team, not through Git (Yahoo terms). A fresh download cannot match it byte for byte because Yahoo back-adjusts `Adj Close` with every new dividend, but it gives the same model inputs (table above).
+- **Frozen snapshot.** The team's model runs use five CSVs whose hashes are in `results/m1_v3/receipt.json` and `results/data_quality/audit_20261028/01_input_manifest.json`; `python scripts/verify_snapshot.py` checks them. The snapshot is shared inside the team, not through Git (Yahoo terms). A fresh download cannot match it byte for byte because Yahoo back-adjusts `Adj Close` with every new dividend, and may differ in model inputs. The 31 October M2 check matched the usable inputs then; future downloads must be verified separately.
 - **Later downloads** without `--init-snapshot` go to `data/raw/downloads/<UTC time>/` and never touch the snapshot; `check_rerun.py` compares them with the fixed records. The records `five_development_access.json` (original Mac download) and `windows_rerun.json` (28/10/2026) are never overwritten; each run writes its own file in `results/data_quality/reruns/`.
 - **Known vendor errors** (`results/data_quality/distributions/README.md`): Yahoo misses two distributions (QQQ 2020-09-21, TLT 2012-11-01), understating one day's total return by ≤ 0.22%. Kept as is and disclosed.
 

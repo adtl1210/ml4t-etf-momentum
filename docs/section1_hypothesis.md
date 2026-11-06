@@ -1,50 +1,29 @@
-# SECTION 1: HYPOTHESIS AND SOURCES OF EDGE
+# Section 1 Hypothesis and sources of edge
 
+## Mechanism and scope
 
-## 1.1 Entry point and mechanism
+The development hypothesis is that relative momentum can rank a fixed menu of SPY, QQQ, IEF, TLT and GLD at monthly decision dates. Gradual investor response and portfolio flows may contribute to persistence; compensation for crash risk is another plausible explanation. These are mechanisms to test, not demonstrated causes in this five-ETF sample. Rapid reversals can undermine momentum, motivating a training-fitted volatility gate.
 
-The project follows the **mechanism-first** entry point recommended for the midterm (ML4T Ch. 1, Fig. 1.3): an economic rationale fixes the search space (five ETFs, a fixed set of 15 features with stated driver hypotheses, a rule baseline derived from the mechanism) and states in advance what should break.
+The Rule ranks positive 12-minus-1 momentum among eligible ETFs, selecting at most two at 50% target each and keeping unused capital in zero-interest cash. Ridge and LightGBM are compared with the Rule using the same monthly prediction and account framework. The fixed ETF menu reflects the selected sample and is not a survivorship-free universe.
 
-**Mechanism:** Cross-asset ETF momentum persists because investors underreact to news and institutional allocation flows rebalance gradually, so recent winners keep attracting capital for weeks; the other side of the trade is slow-moving or rule-constrained capital (periodic rebalancers, investors anchored to old prices) that trades for reasons unrelated to near-term returns. The effect should break in high-volatility reversals (momentum crashes), which is why exposure is halved when SPY's 21-session volatility exceeds the 80th percentile of its training-window distribution.
+The narrative was written after development results were observed. The revised protocol/code was committed before the v3 replay, while earlier development results had already been seen. It would be inaccurate to describe the entire research history as preregistered.
 
-## 1.2 Sources of edge (ML4T Table 6.1)
+## Evaluation and selection
 
-1. **Flow predictability** — recurrent, rule-based rebalancing and gradual institutional allocation create persistent price pressure in the leading asset classes.
-2. **Risk compensation** — part of the momentum premium pays for crash risk that capital- or risk-constrained participants avoid in market stress; the volatility gate deliberately gives up some of this premium to limit drawdowns.
+Weak or negative predictive and net trading results would challenge the hypothesis. A confidence interval that includes zero means the data do not clearly establish a nonzero effect; it does not prove the effect is zero. Cost sensitivity and performance under stressed market windows are reported with their assumptions, including the finite tested cost grid.
 
-## 1.3 Falsification criteria
+The recorded operational selection rule keeps Rule by default. An ML candidate must have a positive lower 95% HAC bound for paired monthly IC improvement over Rule, net Sharpe at least 0.05 above Rule, and positive total net return. If both qualify, lower turnover wins, then Ridge breaks a tie. In development neither ML candidate cleared the paired-IC condition; Rule remains the candidate, not a frozen production model. The 2024–2025 holdout remains sealed and is not used for selection.
 
-The hypothesis is rejected if any of the following holds:
+## Primary references
 
-1. **No predictive power:** the 95% Newey-West (HAC) confidence interval of the **monthly** cross-sectional Spearman IC spans zero in validation (2013–2023) and in the holdout (2024–2025).
-2. **Uneconomic after costs:** net Sharpe ratio ≤ 0 after the 5 bps per-leg cost, or break-even cost below 10 bps per leg.
-3. **Out-of-sample decay:** holdout net Sharpe falls by more than 50% relative to validation, or turns negative.
+1. Jegadeesh and Titman (1993), “Returns to Buying Winners and Selling Losers,” *Journal of Finance*, 48, 65–91.
+2. Moskowitz, Ooi and Pedersen (2012), “Time Series Momentum,” *Journal of Financial Economics*, 104, 228–250.
+3. Daniel and Moskowitz (2016), “Momentum Crashes,” *Journal of Financial Economics*, 122, 221–247.
+4. Barroso and Santa-Clara (2015), “Momentum Has Its Moments,” *Journal of Financial Economics*, 116, 111–120.
+5. Moreira and Muir (2017), “Volatility-Managed Portfolios,” *Journal of Finance*, 72, 1611–1644.
 
-## 1.4 Model selection rule
+## What could break this
 
-The **Rule baseline** (top two ETFs by positive 12-1 momentum, 50% each, remainder in cash) is the default. Ridge or LightGBM is eligible to replace it only if **all** of the following hold on the validation folds:
+Five selected ETFs provide a small and survivor-selected cross section; selection effects need not have a known direction. Regime changes, data revisions, unverified dividend cash timing and trading frictions may materially alter results. LightGBM's cross-environment rerun has a material discrepancy. A 10 bps cost is a tested scenario, not a verified break-even threshold.
 
-1. The lower bound of the paired 95% HAC confidence interval of the monthly IC difference versus the Rule is **positive**;
-2. Its net Sharpe ratio is **at least 0.05 higher** than the Rule's;
-3. Its total net return is **positive**.
-
-If both ML models qualify, the one with lower turnover is chosen; Ridge breaks a remaining tie. These are operational selection conditions, not family-wise significance guarantees. All models and variants are reported regardless of which is selected. The holdout is never used for selection or tuning.
-
-## 1.5 Research ledger
-
-Every run is recorded in `results/run_log.csv` immediately after it finishes (git commit, data hash, setup hash, result) and summarised in `results/research_ledger.md`. Bug fixes are not trials; any change to parameters, features or model choice made after seeing validation results is a new trial. The holdout (2024–2025) stays sealed until the freeze and is evaluated exactly once.
-
-## 1.6 Primary references
-
-1. Jegadeesh, N., & Titman, S. (1993). Returns to buying winners and selling losers: Implications for stock market efficiency. *Journal of Finance*, 48(1), 65–91.
-2. Moskowitz, T. J., Ooi, Y. H., & Pedersen, L. H. (2012). Time series momentum. *Journal of Financial Economics*, 104(2), 228–250.
-3. Daniel, K., & Moskowitz, T. J. (2016). Momentum crashes. *Journal of Financial Economics*, 122(2), 221–247.
-4. Barroso, P., & Santa-Clara, P. (2015). Momentum has its moments. *Journal of Financial Economics*, 116(1), 111–120.
-5. Moreira, A., & Muir, T. (2017). Volatility-managed portfolios. *Journal of Finance*, 72(4), 1611–1644.
-
-## 1.7 What could break this
-
-1. Regime shifts faster than the 21-session volatility window: the gate reacts after the first losses of a crash.
-2. Costs above the 10 bps break-even per leg, e.g. wider spreads at the open auction in stress.
-3. The five-ETF menu was chosen with 2026 hindsight (point-in-time universe = FAIL, disclosed), so absolute returns are likely biased upward; Rule-versus-ML comparisons share the menu and are less affected.
-4. With only five assets, the monthly cross-sectional IC is very noisy; a true but small edge may not be distinguishable from zero.
+Correction recorded 6 November 2026: the previous version used wording implying prior registration of the full search and asserted a 10bps break-even. The chronological and cost qualifications above replace those claims; prior revisions remain in Git history.
