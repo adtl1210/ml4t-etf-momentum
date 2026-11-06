@@ -22,7 +22,7 @@ For execution parity, compare matching decision and fill timestamps, prices, cos
 
 Classify suspected problems as data/implementation error, signal decay, or cost inflation. M1 investigates code and execution, M2 investigates data and corporate actions, M4 checks accounting/cost impacts, and M3 records decisions and actual times. Proposed retraining, fallback, pause, restart or retirement thresholds must be agreed and versioned separately; none changes the already implemented latched drawdown ladder or authorizes resetting it.
 
-The current 5bps all-in assumption is a scenario, not a verified broker schedule or established break-even level. NAV includes gross dividend receivables that are not released into buying power; no realistic payable-date cash simulation is yet established. Holdout 2024–2025 stays sealed until the recorded freeze criteria are met.
+The current 5bps all-in assumption is a scenario, not a verified broker schedule or established break-even level. NAV includes gross dividend receivables that are not released into buying power; no realistic payable-date cash simulation is yet established. No 2024–2025 model evaluation is recorded; M2 reports an earlier download through 2025 and the scope of exposure requires audit. Holdout remains locked for evaluation.
 
 ## What could break this plan
 

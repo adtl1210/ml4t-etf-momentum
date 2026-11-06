@@ -205,3 +205,10 @@ Commit `169a28c` (2026-11-06, integration branch based on `1b9c1ac`) removed Ent
 ### Limits of this check
 
 Git history cannot show what team members viewed or held on their own machines. Before the freeze, each member should confirm in writing that no 2024–2025 data was used for any modelling or selection decision. Separately, the five-ETF menu was chosen in 2026 with the holdout years already known (point-in-time universe = FAIL, disclosed); holdout results inherit that hindsight.
+
+
+### Coordinator clarification and M3 follow-up — recorded 2026-11-06 02:40:40 UTC
+
+The project coordinator reports that, to their knowledge, no team member viewed 2024–2025 strategy results or performance before the Rule selection. This is the coordinator's present understanding, not individual attestations or independent verification of the notebook/cache. M2's restored Entry 8 says the 27 October notebook requested prices through 2025-12-31, printed only January 2007 rows, and did not feed that request to a model, metric or backtest. M2's 6 November audit separately reports a repository-wide masked scan, later-dividend-adjusted 2023 ratios exposed in notebooks and the frozen CSVs, and a temporary `data/raw/etf_prices.csv` with unknown contents. M3 verified that restored Entries 7 and 8 match the pre-integration text verbatim; M3 has not independently rerun the full masked scan or inspected the missing file.
+
+The coordinator and team still need M2's notebook/cell provenance and individual confirmations. A price request, an indirect adjusted-price ratio, viewing actual holdout prices, and using holdout performance in selection are different kinds of exposure and should not be conflated. No model holdout evaluation is recorded. Freeze and any evaluation remain blocked pending the exposure and existing reproducibility/data audits.

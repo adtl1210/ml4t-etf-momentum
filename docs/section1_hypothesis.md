@@ -12,7 +12,7 @@ The narrative was written after development results were observed. The revised p
 
 Weak or negative predictive and net trading results would challenge the hypothesis. A confidence interval that includes zero means the data do not clearly establish a nonzero effect; it does not prove the effect is zero. Cost sensitivity and performance under stressed market windows are reported with their assumptions, including the finite tested cost grid.
 
-The recorded operational selection rule keeps Rule by default. An ML candidate must have a positive lower 95% HAC bound for paired monthly IC improvement over Rule, net Sharpe at least 0.05 above Rule, and positive total net return. If both qualify, lower turnover wins, then Ridge breaks a tie. In development neither ML candidate cleared the paired-IC condition; Rule remains the candidate, not a frozen production model. The 2024–2025 holdout remains sealed and is not used for selection.
+The recorded operational selection rule keeps Rule by default. An ML candidate must have a positive lower 95% HAC bound for paired monthly IC improvement over Rule, net Sharpe at least 0.05 above Rule, and positive total net return. If both qualify, lower turnover wins, then Ridge breaks a tie. In development neither ML candidate cleared the paired-IC condition; Rule remains the candidate, not a frozen production model. No model evaluation on 2024–2025 has been recorded; M2 reports an earlier request through 2025 displaying only 2007 rows, and the scope of exposure requires audit. The holdout remains locked for evaluation.
 
 ## Primary references
 
