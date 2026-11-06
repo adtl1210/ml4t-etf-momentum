@@ -1,0 +1,476 @@
+{
+  "classification": "post-result development diagnostic, not independent reproduction",
+  "results": {
+    "lightgbm_m4_versions_mac": {
+      "python": "3.13.13 | packaged by Anaconda, Inc. | (main, Apr 14 2026, 06:14:06) [Clang 20.1.8 ]",
+      "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+      "lightgbm_version": "4.6.0",
+      "optuna_version": "4.8.0",
+      "numpy_version": "2.3.5",
+      "pandas_version": "2.2.3",
+      "sklearn_version": "1.8.0",
+      "panel_sha256": "2732a1b838ee028736ae34d36086f90090e2827c138e33f107fcecaaa7472bcf",
+      "setup_sha256": "7a1fb0d8733f3a8218190d89d87774868eb532fc22e01ba1bcb8dc019e58ea15",
+      "trials": [
+        {
+          "year": 2014,
+          "model": "LightGBM",
+          "trial": 0,
+          "inner_mae": 0.031863967598118034,
+          "max_depth": 2,
+          "num_leaves": 4,
+          "min_child_samples": 10,
+          "reg_lambda": 10,
+          "best_iteration": 25
+        },
+        {
+          "year": 2014,
+          "model": "LightGBM",
+          "trial": 1,
+          "inner_mae": 0.03180402312517803,
+          "max_depth": 3,
+          "num_leaves": 7,
+          "min_child_samples": 20,
+          "reg_lambda": 0.1,
+          "best_iteration": 23
+        },
+        {
+          "year": 2014,
+          "model": "LightGBM",
+          "trial": 2,
+          "inner_mae": 0.032113618198788066,
+          "max_depth": 2,
+          "num_leaves": 4,
+          "min_child_samples": 40,
+          "reg_lambda": 10,
+          "best_iteration": 1
+        },
+        {
+          "year": 2014,
+          "model": "LightGBM",
+          "trial": 3,
+          "inner_mae": 0.0320061371297228,
+          "max_depth": 2,
+          "num_leaves": 4,
+          "min_child_samples": 40,
+          "reg_lambda": 1,
+          "best_iteration": 10
+        }
+      ],
+      "best_trial": 1,
+      "prediction_first": {
+        "date": "2014-01-31",
+        "symbol": "GLD",
+        "value": 0.01601663579708368
+      },
+      "holdout_accessed": false
+    },
+    "m4_serialized_fold2014": {
+      "source": "M4 run02 development monthly CSV; serialized round trip, not original in-memory panel",
+      "input_sha256": "9b8e95785ef09045e31501b79483ed7475e8f2f266a2c747683ee303a1c211be",
+      "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+      "python": "3.13.13 | packaged by Anaconda, Inc. | (main, Apr 14 2026, 06:14:06) [Clang 20.1.8 ]",
+      "versions": {
+        "lightgbm": "4.6.0",
+        "optuna": "4.8.0",
+        "numpy": "2.3.5",
+        "pandas": "2.2.3",
+        "scikit_learn": "1.8.0"
+      },
+      "trials": [
+        {
+          "year": 2014,
+          "model": "LightGBM",
+          "trial": 0,
+          "inner_mae": 0.031863967598118006,
+          "max_depth": 2,
+          "num_leaves": 4,
+          "min_child_samples": 10,
+          "reg_lambda": 10,
+          "best_iteration": 25
+        },
+        {
+          "year": 2014,
+          "model": "LightGBM",
+          "trial": 1,
+          "inner_mae": 0.03188248339257998,
+          "max_depth": 3,
+          "num_leaves": 7,
+          "min_child_samples": 20,
+          "reg_lambda": 0.1,
+          "best_iteration": 20
+        },
+        {
+          "year": 2014,
+          "model": "LightGBM",
+          "trial": 2,
+          "inner_mae": 0.03211361819878804,
+          "max_depth": 2,
+          "num_leaves": 4,
+          "min_child_samples": 40,
+          "reg_lambda": 10,
+          "best_iteration": 1
+        },
+        {
+          "year": 2014,
+          "model": "LightGBM",
+          "trial": 3,
+          "inner_mae": 0.03200613712972277,
+          "max_depth": 2,
+          "num_leaves": 4,
+          "min_child_samples": 40,
+          "reg_lambda": 1,
+          "best_iteration": 10
+        }
+      ],
+      "best_trial": 0,
+      "first_prediction": {
+        "date": "2014-01-31",
+        "symbol": "GLD",
+        "value": 0.015923224551963225
+      },
+      "holdout_accessed": false
+    },
+    "m1_serialized_fold2014": {
+      "source": "monthly_dataset.csv development monthly CSV; serialized round trip, not original in-memory panel",
+      "input_sha256": "daac6c25d4c1a76a97cf626a802f0161d5933bd9872108f417a43b494eb18f97",
+      "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+      "python": "3.13.13 | packaged by Anaconda, Inc. | (main, Apr 14 2026, 06:14:06) [Clang 20.1.8 ]",
+      "versions": {
+        "lightgbm": "4.6.0",
+        "optuna": "4.8.0",
+        "numpy": "2.3.5",
+        "pandas": "2.2.3",
+        "scikit_learn": "1.8.0"
+      },
+      "trials": [
+        {
+          "year": 2014,
+          "model": "LightGBM",
+          "trial": 0,
+          "inner_mae": 0.031863967598118006,
+          "max_depth": 2,
+          "num_leaves": 4,
+          "min_child_samples": 10,
+          "reg_lambda": 10,
+          "best_iteration": 25
+        },
+        {
+          "year": 2014,
+          "model": "LightGBM",
+          "trial": 1,
+          "inner_mae": 0.03188248339257998,
+          "max_depth": 3,
+          "num_leaves": 7,
+          "min_child_samples": 20,
+          "reg_lambda": 0.1,
+          "best_iteration": 20
+        },
+        {
+          "year": 2014,
+          "model": "LightGBM",
+          "trial": 2,
+          "inner_mae": 0.03211361819878803,
+          "max_depth": 2,
+          "num_leaves": 4,
+          "min_child_samples": 40,
+          "reg_lambda": 10,
+          "best_iteration": 1
+        },
+        {
+          "year": 2014,
+          "model": "LightGBM",
+          "trial": 3,
+          "inner_mae": 0.032006137129722764,
+          "max_depth": 2,
+          "num_leaves": 4,
+          "min_child_samples": 40,
+          "reg_lambda": 1,
+          "best_iteration": 10
+        }
+      ],
+      "best_trial": 0,
+      "first_prediction": {
+        "date": "2014-01-31",
+        "symbol": "GLD",
+        "value": 0.015923224551963225
+      },
+      "holdout_accessed": false
+    },
+    "m1_roundtrip_fold2014": {
+      "source": "monthly_dataset.csv development monthly CSV; serialized round trip, not original in-memory panel",
+      "float_precision": "round_trip",
+      "input_sha256": "daac6c25d4c1a76a97cf626a802f0161d5933bd9872108f417a43b494eb18f97",
+      "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+      "python": "3.13.13 | packaged by Anaconda, Inc. | (main, Apr 14 2026, 06:14:06) [Clang 20.1.8 ]",
+      "versions": {
+        "lightgbm": "4.6.0",
+        "optuna": "4.8.0",
+        "numpy": "2.3.5",
+        "pandas": "2.2.3",
+        "scikit_learn": "1.8.0"
+      },
+      "trials": [
+        {
+          "year": 2014,
+          "model": "LightGBM",
+          "trial": 0,
+          "inner_mae": 0.031863967598118034,
+          "max_depth": 2,
+          "num_leaves": 4,
+          "min_child_samples": 10,
+          "reg_lambda": 10,
+          "best_iteration": 25
+        },
+        {
+          "year": 2014,
+          "model": "LightGBM",
+          "trial": 1,
+          "inner_mae": 0.03180402312517803,
+          "max_depth": 3,
+          "num_leaves": 7,
+          "min_child_samples": 20,
+          "reg_lambda": 0.1,
+          "best_iteration": 23
+        },
+        {
+          "year": 2014,
+          "model": "LightGBM",
+          "trial": 2,
+          "inner_mae": 0.032113618198788066,
+          "max_depth": 2,
+          "num_leaves": 4,
+          "min_child_samples": 40,
+          "reg_lambda": 10,
+          "best_iteration": 1
+        },
+        {
+          "year": 2014,
+          "model": "LightGBM",
+          "trial": 3,
+          "inner_mae": 0.0320061371297228,
+          "max_depth": 2,
+          "num_leaves": 4,
+          "min_child_samples": 40,
+          "reg_lambda": 1,
+          "best_iteration": 10
+        }
+      ],
+      "best_trial": 1,
+      "first_prediction": {
+        "date": "2014-01-31",
+        "symbol": "GLD",
+        "value": 0.01601663579708368
+      },
+      "holdout_accessed": false
+    },
+    "raw_parser_high": {
+      "mode": "high",
+      "versions": {
+        "python": "3.13.13 | packaged by Anaconda, Inc. | (main, Apr 14 2026, 06:14:06) [Clang 20.1.8 ]",
+        "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+        "pandas": "2.2.3",
+        "numpy": "2.3.5",
+        "lightgbm": "4.6.0",
+        "optuna": "4.8.0",
+        "sklearn": "1.8.0"
+      },
+      "ref_panel_sha256": "2732a1b838ee028736ae34d36086f90090e2827c138e33f107fcecaaa7472bcf",
+      "raw_difference_summary": {
+        "open": {
+          "unequal_values": 0,
+          "max_abs_difference": 0.0
+        },
+        "high": {
+          "unequal_values": 0,
+          "max_abs_difference": 0.0
+        },
+        "low": {
+          "unequal_values": 0,
+          "max_abs_difference": 0.0
+        },
+        "close": {
+          "unequal_values": 0,
+          "max_abs_difference": 0.0
+        },
+        "volume": {
+          "unequal_values": 0,
+          "max_abs_difference": 0.0
+        },
+        "dividend": {
+          "unequal_values": 0,
+          "max_abs_difference": 0.0
+        },
+        "capital_gain": {
+          "unequal_values": 0,
+          "max_abs_difference": 0.0
+        },
+        "ret_cc": {
+          "unequal_values": 5,
+          "max_abs_difference": NaN
+        },
+        "ret_oo": {
+          "unequal_values": 5,
+          "max_abs_difference": NaN
+        },
+        "dollar_volume": {
+          "unequal_values": 0,
+          "max_abs_difference": 0.0
+        }
+      },
+      "trials": [
+        {
+          "year": 2014,
+          "model": "LightGBM",
+          "trial": 0,
+          "inner_mae": 0.031863967598118034,
+          "max_depth": 2,
+          "num_leaves": 4,
+          "min_child_samples": 10,
+          "reg_lambda": 10,
+          "best_iteration": 25
+        },
+        {
+          "year": 2014,
+          "model": "LightGBM",
+          "trial": 1,
+          "inner_mae": 0.03180402312517803,
+          "max_depth": 3,
+          "num_leaves": 7,
+          "min_child_samples": 20,
+          "reg_lambda": 0.1,
+          "best_iteration": 23
+        },
+        {
+          "year": 2014,
+          "model": "LightGBM",
+          "trial": 2,
+          "inner_mae": 0.032113618198788066,
+          "max_depth": 2,
+          "num_leaves": 4,
+          "min_child_samples": 40,
+          "reg_lambda": 10,
+          "best_iteration": 1
+        },
+        {
+          "year": 2014,
+          "model": "LightGBM",
+          "trial": 3,
+          "inner_mae": 0.0320061371297228,
+          "max_depth": 2,
+          "num_leaves": 4,
+          "min_child_samples": 40,
+          "reg_lambda": 1,
+          "best_iteration": 10
+        }
+      ],
+      "best_trial": 1,
+      "first_prediction": 0.01601663579708368,
+      "holdout_accessed": false
+    },
+    "raw_parser_round_trip": {
+      "mode": "round_trip",
+      "versions": {
+        "python": "3.13.13 | packaged by Anaconda, Inc. | (main, Apr 14 2026, 06:14:06) [Clang 20.1.8 ]",
+        "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+        "pandas": "2.2.3",
+        "numpy": "2.3.5",
+        "lightgbm": "4.6.0",
+        "optuna": "4.8.0",
+        "sklearn": "1.8.0"
+      },
+      "ref_panel_sha256": "2732a1b838ee028736ae34d36086f90090e2827c138e33f107fcecaaa7472bcf",
+      "raw_difference_summary": {
+        "open": {
+          "unequal_values": 4649,
+          "max_abs_difference": 5.684341886080802e-14
+        },
+        "high": {
+          "unequal_values": 4817,
+          "max_abs_difference": 5.684341886080802e-14
+        },
+        "low": {
+          "unequal_values": 4726,
+          "max_abs_difference": 5.684341886080802e-14
+        },
+        "close": {
+          "unequal_values": 4640,
+          "max_abs_difference": 5.684341886080802e-14
+        },
+        "volume": {
+          "unequal_values": 0,
+          "max_abs_difference": 0.0
+        },
+        "dividend": {
+          "unequal_values": 0,
+          "max_abs_difference": 0.0
+        },
+        "capital_gain": {
+          "unequal_values": 0,
+          "max_abs_difference": 0.0
+        },
+        "ret_cc": {
+          "unequal_values": 5427,
+          "max_abs_difference": NaN
+        },
+        "ret_oo": {
+          "unequal_values": 5500,
+          "max_abs_difference": NaN
+        },
+        "dollar_volume": {
+          "unequal_values": 4640,
+          "max_abs_difference": 1.52587890625e-05
+        }
+      },
+      "trials": [
+        {
+          "year": 2014,
+          "model": "LightGBM",
+          "trial": 0,
+          "inner_mae": 0.03186396759811802,
+          "max_depth": 2,
+          "num_leaves": 4,
+          "min_child_samples": 10,
+          "reg_lambda": 10,
+          "best_iteration": 25
+        },
+        {
+          "year": 2014,
+          "model": "LightGBM",
+          "trial": 1,
+          "inner_mae": 0.03180402312517802,
+          "max_depth": 3,
+          "num_leaves": 7,
+          "min_child_samples": 20,
+          "reg_lambda": 0.1,
+          "best_iteration": 23
+        },
+        {
+          "year": 2014,
+          "model": "LightGBM",
+          "trial": 2,
+          "inner_mae": 0.03211361819878806,
+          "max_depth": 2,
+          "num_leaves": 4,
+          "min_child_samples": 40,
+          "reg_lambda": 10,
+          "best_iteration": 1
+        },
+        {
+          "year": 2014,
+          "model": "LightGBM",
+          "trial": 3,
+          "inner_mae": 0.03200613712972279,
+          "max_depth": 2,
+          "num_leaves": 4,
+          "min_child_samples": 40,
+          "reg_lambda": 1,
+          "best_iteration": 10
+        }
+      ],
+      "best_trial": 1,
+      "first_prediction": 0.01601663579708368,
+      "holdout_accessed": false
+    }
+  }
+}
