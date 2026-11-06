@@ -6,7 +6,9 @@ The coordinator reports that, according to current information, nobody used 2024
 
 ## Synthetic technical rehearsal
 
-Five tests fabricate 2018–2020 daily data and FAKE symbols. They check monthly entry/exit and distribution bounds, strict label-end purging and final-period boundaries, cash zero, training-frozen gate, refusal of real holdout calendar dates by development labels, and a latched drawdown state across a year boundary. They do not read ETF data or open the real holdout. All 35 tests passed on the M1 Mac. These are contract checks, **not a real holdout runner**; `scripts/download_holdout.py` still refuses access.
+The coordinator chose a new $100,000 account at evaluation start on 6 November; positions, sale/dividend receivables and risk stage start at zero and the high-water mark starts at $100,000. Risk does not reset across 2024/2025. The coordinator chose the 2023-12-29 close signal, 2024-01-02 first open, and 2025-12-31 close valuation with no forced final-open sale or use of 2026 prices. These dates were checked against XNYS session metadata, not price data. This is not freeze approval.
+
+Synthetic tests fabricate 2018–2020 daily data and FAKE symbols. They check monthly entry/exit and distribution bounds, strict label-end purging and final-period boundaries, cash zero, training-frozen gate, refusal of real holdout calendar dates by development labels, a fresh account and a latched drawdown state across a year boundary. They also cover opt-in prior-close seeding and no forced final-open sale. Separate tests rehearse local create-once and failure/retry behavior on fake directories. They do not read ETF data or open the real holdout. All 43 tests passed on the M1 Mac. A default-development replay from a local clone matched 63/63 CSVs exactly; same operator/machine means it is not independent M4/M5 validation. These are contract checks, **not a real holdout runner or production lock**; `scripts/download_holdout.py` still refuses access.
 
 ## Post-result 2014 development diagnostics
 

@@ -10,7 +10,9 @@
 
 ## Kiểm thử kỹ thuật bằng dữ liệu giả
 
-Năm tests synthetic ở `tests/test_holdout_synthetic_contract.py` kiểm tra ranh giới entry/exit, purging theo label_end, cash 0 và vol gate, phát hiện rò rỉ ngày holdout ở development labels, và risk state không reset qua năm. Toàn bộ bộ test local 35/35 đạt trên Mac. Dữ liệu giả dùng năm 2018–2020 và mã FAKE; không tải hay đọc giá thật 2024–2025. Tests này **không** triển khai runner holdout thật hoặc chứng minh pipeline thật đã sẵn sàng.
+Điều phối viên chọn tài khoản giả lập mới **100.000 USD**, vị thế và khoản phải thu bằng 0, risk stage 0 và high-water mark ban đầu 100.000 USD; không reset risk giữa 2024–2025. Tín hiệu lấy sau đóng cửa 29/12/2023, khớp dự kiến từ mở cửa 02/01/2024; dừng tại đóng cửa 31/12/2025, định giá vị thế còn lại và không ép bán đầu phiên cuối. Không lấy giá 2026 cho nhãn. Đây là lựa chọn thiết kế, chưa phải freeze; lịch trên được kiểm tra bằng metadata XNYS, chưa dùng giá holdout.
+
+Các tests synthetic kiểm tra ranh giới entry/exit, purging theo label_end, cash 0 và vol gate, từ chối ngày holdout trong development labels, tài khoản mới và risk state không reset qua năm. Kiểm thử phát hiện engine cũ cần giá đóng cửa phiên trước để đặt lệnh phiên đầu và mặc định ép bán phiên cuối; hai tùy chọn mới đã được kiểm thử giả, giữ nguyên mặc định development. Bộ test riêng mô phỏng một lần đặt chỗ, chạy đồng thời và gián đoạn trên thư mục giả. Toàn bộ bộ test local 43/43 đạt trên Mac. Một lần chạy lại development từ bản clone cục bộ khớp byte 63/63, nhưng do cùng người và cùng máy nên không thay thế M4/M5. Dữ liệu giả dùng năm 2018–2020 và mã FAKE; không tải hay đọc giá thật 2024–2025. Các thử nghiệm này **không** triển khai runner holdout thật hoặc cơ chế khóa vận hành thực tế.
 
 ## Chẩn đoán LightGBM — phát hiện mới
 

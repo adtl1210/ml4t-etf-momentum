@@ -25,13 +25,37 @@ class MonthlyCashEngine:
     def __init__(self,daily,start,end):
         self.names=sorted(daily.ticker.unique());self.dates=sorted(daily.loc[daily.date.between(start,end),'date'].unique())
         self.rows={pd.Timestamp(day):{r.ticker:r for r in g.itertuples()} for day,g in daily.groupby('date') if pd.Timestamp(start)<=day<=pd.Timestamp(end)}
+        self.previous_session_closes = None
+        self.previous_session_date = None
+        earlier = daily.loc[daily.date < pd.Timestamp(start)]
+        if not earlier.empty:
+            previous = earlier.loc[earlier.date.eq(earlier.date.max())]
+            if not previous.ticker.duplicated().any() and set(previous.ticker) == set(self.names):
+                self.previous_session_date = pd.Timestamp(earlier.date.max())
+                self.previous_session_closes = {r.ticker: float(r.close) for r in previous.itertuples()}
         self.lag_adv={}
         for s,g in daily.sort_values('date').groupby('ticker'):
             for row,adv in zip(g.itertuples(),g.adv20_shares.shift(1)):self.lag_adv[(pd.Timestamp(row.date),s)]=adv
 
-    def run(self,signals,per_leg_bps=5.,kill_switch=True,max_name_target=.5):
+    def run(self,signals,per_leg_bps=5.,kill_switch=True,max_name_target=.5,
+            seed_previous_close=False,liquidate_at_end=True,expected_prior_session=None):
+        """Run one cash account. Optional boundary controls require prior review.
+
+        Defaults preserve the historical development replay. The seed contains
+        only the latest prior session's closes and no prior account holdings.
+        """
+        if not isinstance(seed_previous_close,bool) or not isinstance(liquidate_at_end,bool):
+            raise ValueError('Boundary controls must be boolean')
+        if not seed_previous_close and expected_prior_session is not None:
+            raise ValueError('Expected prior-session date requires seeding')
+        if seed_previous_close and (expected_prior_session is None or
+                pd.Timestamp(expected_prior_session) != self.previous_session_date):
+            raise ValueError('Expected prior-session date is missing or mismatched')
+        if seed_previous_close and (self.previous_session_closes is None or
+                any(not np.isfinite(p) or p <= 0 for p in self.previous_session_closes.values())):
+            raise ValueError('Complete positive prior-session closes required')
         cash=100000.;dividend_claim=0.;lots={s:[] for s in self.names};receivables=[];desired={s:0 for s in self.names}
-        nav_prev=100000.;previous_prices={};last_nav=100000.;history=[];trades=[];events=[];holdings=[]
+        nav_prev=100000.;previous_prices=dict(self.previous_session_closes) if seed_previous_close else {};last_nav=100000.;history=[];trades=[];events=[];holdings=[]
         def qty(s):return sum(l['qty'] for l in lots[s])
         def pending():return sum(x['amount'] for x in receivables)
         def nav(prices):return cash+pending()+dividend_claim+sum(qty(s)*prices[s] for s in self.names)
@@ -60,7 +84,7 @@ class MonthlyCashEngine:
             if risk_stage>=3:desired={s:min(desired[s],qty(s)) for s in self.names}
             if risk_stage>=4:desired={s:0 for s in self.names}
             last_stage=risk_stage
-            if i==len(self.dates)-1:desired={s:0 for s in self.names}
+            if liquidate_at_end and i==len(self.dates)-1:desired={s:0 for s in self.names}
             before=nav(op);cost_today=0.;turnover=0.;used={s:0. for s in self.names}
             for side in ['SELL','BUY']:
                 for s in self.names:
