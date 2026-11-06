@@ -2,7 +2,7 @@
 
 ML4T midterm project (five team members). Each month, hold at most two of five ETFs (SPY, QQQ, IEF, TLT, GLD) chosen by a momentum rule, Ridge or LightGBM; halve exposure when SPY volatility is high. Question: do the ML models select better than the momentum rule, after costs and an honest walk-forward evaluation?
 
-**Status (5 November 2026):** development run (validation 2013–2023) complete; the selection rule keeps the **Rule** baseline. Reproducibility of the LightGBM rows is still open (see `docs/audits/`), so there is no freeze yet. No model, metric or backtest has been evaluated on the 2024–2025 holdout (`holdout_evaluations: 0`); incidental exposure to post-2023 distribution data is logged in `results/research_ledger.md`.
+**Status (5 November 2026):** development run (validation 2013–2023) complete; the selection rule keeps the **Rule** baseline. Reproducibility of the LightGBM rows is still open (see `docs/audits/`), so there is no freeze yet. No model, metric or backtest has been evaluated on the 2024–2025 holdout (`holdout_evaluations: 0`); M2 reports an earlier price request through 2025 that displayed only 2007 rows, and later issuer distribution exposure; the extent of analyst exposure requires audit in `results/research_ledger.md`.
 
 ## Reproduce the headline table (clean machine, from the repo root)
 
