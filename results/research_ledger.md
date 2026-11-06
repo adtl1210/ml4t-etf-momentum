@@ -157,3 +157,51 @@ The historical run02 comparison using the later diagnostic found 12/63 byte matc
 ### M2 Windows reproduction artifacts added on 6 November
 
 Main now includes `results/repro_M2_windows_20261031/`: the accompanying README reports Windows development reruns with a fresh Yahoo download and the team's snapshot. LightGBM/Optuna were pinned but other package versions differed from M1; strict CSV comparison did not pass and LightGBM results differed. The recorded M2 run does not establish a separate independent M4/M5 pass. The exact operator, logs, source revision and raw-input evidence should be checked before any signoff; the artifacts were added to the repository after their recorded execution. No holdout evaluation is implied.
+
+---
+
+## Restored entries and holdout-exposure disclosure — recorded 2026-11-06 02:21 UTC
+
+Written by M2 (prepared with the AI assistant) after a repository-wide holdout check. Nothing above this heading was changed.
+
+### Why this section exists
+
+Commit `169a28c` (2026-11-06, integration branch based on `1b9c1ac`) removed Entries 7 and 8 from this file, although they had reached this file in `74f2772` (2026-11-05). Entry 8 held the holdout-exposure disclosure that `docs/section3_data.md` points to. The removal looks like an integration side effect. The two entries are restored below word for word from `74f2772`; their original "Written" dates are theirs, and only their position in this file is new. They belong chronologically before the "M3 audit" section.
+
+### Restored from commit `74f2772`
+
+#### Entry 7: Clean-clone reproduction test on Windows (not a trial)
+- **Written (UTC):** 2026-10-31
+- **Run date (UTC):** 2026-10-31 08:44
+- **Executor:** M2's machine (prepared with the AI assistant). Not an independent-person check; M4/M5 reruns are still required.
+- **Git commit:** fresh clone of `main` (commit in `results/repro_M2_windows_20261031/clone_commit.txt`)
+- **What and why:** simulates the instructor's test (clone, data script, pipeline from the root) before writing the README. Two runs of `scripts/reproduce_m1.py`: one on a fresh Yahoo download (`--init-snapshot`), one on the frozen snapshot. Same code, protocol and data as R0001–R0030; nothing was selected or changed, so no trial is added. The temporary clones' run logs were not merged into `results/run_log.csv`.
+- **Outcome:** fresh download and snapshot give identical headline tables. Rule, Ridge, benchmarks and the monthly dataset match M1's Mac run. LightGBM rows differ from the Mac reference (Sharpe up to +0.08 on Windows) despite deterministic settings; the selection outcome (Rule) is unchanged in both runs. Evidence: `results/repro_M2_windows_20261031/`.
+- **Correction (2026-11-05):** an earlier version of this entry attributed the difference to the platform. That is not established: the Windows test pinned only LightGBM and Optuna (NumPy 2.4.6, pandas 3.0.3, scikit-learn 1.9.0 differ from `requirements.txt`).
+- **Decision:** document in README "Expected differences"; M1 to note the LightGBM environment sensitivity in Section 5.
+
+#### Entry 8: M2 data closure, extended triage and Sections 3–4
+- **Written (UTC):** 2026-11-05
+- **Run date (UTC):** 2026-11-05 11:47
+- **Executor:** M2 (prepared with the AI assistant)
+- **Git commit:** `e8c2452` (notebooks committed before the run)
+- **run_log rows:** R0032 (same data, window and gates as R0031; descriptive, no selection or deletion)
+- **What changed and why:** advisory PROCEED/REVISE/STOP labels, top-3 mechanism checks and a DAG (`results/figures/dag_top3.png`; drawn by M2 because the figure was still missing, M3 to review); regime slice by Sharpe and drawdown in notebook 06; inception dates and the SPY 2008-10-13 print checked on issuer pages and NAV; `results/data_quality/download_manifest.json`; PDF Sections 3 and 4.
+- **Outcome:** labels 13 REVISE, 2 STOP, 0 PROCEED. Controlling for beta cuts the IC of `mom_126` from 0.106 to 0.042 and of `rvol_ratio_21_63` from 0.191 to 0.040. SPY's 2008-10-13 issuer NAV return is +11.56% against +14.5% in vendor closes. The labels were written after seeing the gates, so they confirm nothing.
+- **Holdout exposure disclosed:** on 2026-10-27 an early M2 notebook cell requested prices through 2025-12-31 and printed only its first rows (January 2007). No file from that request was used. Issuer downloads on 2026-10-31 and 2026-11-05 also contained post-2023 rows, filtered in memory except for the printed dividends in Entry 5. No model, metric or backtest used any of this.
+- **Decision:** none; inputs for the PDF.
+
+### Holdout check of the repository
+
+- **Scope:** every blob reachable from every branch on GitHub, at `origin/main` = `b61e160`, including the contents of docx/xlsx files and the joined `deliverables/M4_20261105/M4_package`. PNG files were not parsed; `fig_cumulative_and_drawdown.png` was opened and ends before 2024. The check printed locations and counts, with numeric values masked.
+- **Result:** no 2024–2025 prices, returns, labels, predictions or NAV in the repository. No raw or processed data file was ever committed. The only 2024 dates in data files are two payable dates of 2023 ex-date distributions (SPY 2024-01-31, QQQ 2024-01-15) in `results/data_quality/distributions/`, which the model pipeline does not read. All `run_log.csv` rows (R0001–R0032) have `holdout = False`. `scripts/download_holdout.py` still refuses access and no freeze tag exists.
+- **Holdout evaluations:** 0.
+
+### Exposures not previously disclosed
+
+1. **Adj Close ratio published.** `Adj Close / Close` on 2023-12-29 appears in `results/data_quality/windows_rerun.json`, the `check_*` files in `results/data_quality/reruns/`, `notebooks/02_data.ipynb` and `docs/section3_data.md` (TLT 0.889). It was computed to show why Adj Close is excluded. Because Yahoo back-adjusts with later dividends, these ratios summarise distributions paid after 2023 up to the download date, including the holdout years. They do not reveal 2024–2025 prices or returns, and no model, metric or backtest used them. The same information sits in the `Adj Close` column of the frozen CSVs shared with M4/M5; `scripts/build_dataset.py` drops that column before the panel is built.
+2. **`data/raw/etf_prices.csv` (contents unknown).** A directory listing on M2's machine on 2026-10-28 showed this file; it was gone minutes later. It was never committed, is not in the audited archive (`rar_sha256` 945a2a73…), and its contents were not inspected. It may or may not be the output of the 2026-10-27 notebook cell in Entry 8. No code in the repository refers to it. M2 to add a dated line here stating what the file was, if known.
+
+### Limits of this check
+
+Git history cannot show what team members viewed or held on their own machines. Before the freeze, each member should confirm in writing that no 2024–2025 data was used for any modelling or selection decision. Separately, the five-ETF menu was chosen in 2026 with the holdout years already known (point-in-time universe = FAIL, disclosed); holdout results inherit that hindsight.
