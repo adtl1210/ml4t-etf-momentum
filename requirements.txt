@@ -1,4 +1,4 @@
-# Versions observed on native Mac arm64 / Python3.14; Windows clean install untested.
+# Versions observed on native Mac arm64 / Python3.14; Windows 10 clean install from these pins tested 10/11/2026 (results/repro_M2_cleanvenv_20261110/).
 yfinance==1.4.0
 numpy==2.5.4
 pandas==3.0.6

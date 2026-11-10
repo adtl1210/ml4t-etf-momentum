@@ -2,37 +2,44 @@
 
 ML4T midterm project (five team members). Each month, hold at most two of five ETFs (SPY, QQQ, IEF, TLT, GLD) chosen by a momentum rule, Ridge or LightGBM; halve exposure when SPY volatility is high. Question: do the ML models select better than the momentum rule, after costs and an honest walk-forward evaluation?
 
-**Status (5 November 2026):** development run (validation 2013–2023) complete; the selection rule keeps the **Rule** baseline. Reproducibility of the LightGBM rows is still open (see `docs/audits/`), so there is no freeze yet. No model, metric or backtest has been evaluated on the 2024–2025 holdout (`holdout_evaluations: 0`); M2 reports an earlier price request through 2025 that displayed only 2007 rows, and later issuer distribution exposure; the extent of analyst exposure requires audit in `results/research_ledger.md`.
+**Status (10 November 2026):** development run (validation 2013–2023) complete; the selection rule keeps the **Rule** baseline. Reproducibility of the LightGBM rows is still open (see `docs/audits/`), so there is no freeze yet. No model, metric or backtest has been evaluated on the 2024–2025 holdout (`holdout_evaluations: 0`); M2 reports an earlier price request through 2025 that displayed only 2007 rows, and later issuer distribution exposure; the extent of analyst exposure requires audit in `results/research_ledger.md`.
 
 ## Reproduce the headline table (clean machine, from the repo root)
 
-Python 3.14 was used (Mac arm64 by M1, Windows 10 x64 for the M2 test). M1's reference run used the exact versions in `requirements.txt`.
+Python 3.14. Use a fresh virtual environment so the exact versions in `requirements.txt` are installed. Git does not contain the data (Yahoo terms), so a new clone first downloads it. The commands below were run end to end on 10/11/2026 on Windows 10 from a fresh clone of `main` in a new virtual environment; total run time about 2 minutes plus installation.
 
 ```bash
+python -m venv .venv
+```
+Activate it (`.venv\Scripts\activate` on Windows, `source .venv/bin/activate` on macOS/Linux), then:
+```bash
 python -m pip install -r requirements.txt
-python scripts/verify_snapshot.py
+python scripts/download_development.py --init-snapshot
+python scripts/check_rerun.py --csv-dir data/raw/development
 python scripts/build_dataset.py
 python -m pytest -q tests
 python scripts/reproduce_m1.py --output results/repro_<your_name> --operator <your_name>
+python scripts/compare_repro_values.py results/m1_v3 results/repro_<your_name>/run --output results/repro_<your_name>/value_comparison.json
 ```
 
-1. Place the team's five frozen development CSVs in `data/raw/development/` and verify their hashes before building. A fresh Yahoo download is a separate source check; do not assume it is the same snapshot. No holdout date is requested.
-2. `build_dataset.py` builds `data/processed/panel.parquet` (NYSE calendar, total returns with dividends on the ex-date, `Adj Close` not used, cash earns 0).
-3. `reproduce_m1.py` runs the full pipeline (`scripts/run_m1.py`) into `results/repro_<your_name>/run/` and compares all 63 output CSVs with the published run in `results/m1_v3/`; the headline table is `tables/headline.csv`. `run_m1.py` never overwrites `results/m1_v3/` and refuses to run with uncommitted code. It takes about half a minute.
-4. `notebooks/07_results.ipynb` displays the published tables (`results/m1_v3/tables/`); to view a rerun, point its `TABLES` path at `results/repro_<your_name>/run/tables`. Notebooks 00–07 follow the textbook's stage order and run from the repo root (all executed without errors on Windows, 31/10/2026).
+1. **Data script.** `download_development.py --init-snapshot` downloads the five ETFs for 2006-01-01 to 2023-12-29 into `data/raw/development/` (it refuses if CSVs are already there and never requests a 2024 or later date). `check_rerun.py` should report `matches M2-01: True` for all five: every column the project uses (`stable_sha256`, all columns except `Adj Close`) equals the team's recorded download.
+2. **Expected and harmless:** `python scripts/verify_snapshot.py` prints `DIFFERS` after a fresh download. It checks byte-identical files against the team's frozen snapshot, and a new download always differs in `Adj Close`, which Yahoo back-adjusts with every new dividend and which the project does not use. Team members who hold the frozen snapshot place it in `data/raw/development/` instead and run `verify_snapshot.py`, which must print `Snapshot verified.`
+3. `build_dataset.py` builds `data/processed/panel.parquet` (NYSE calendar, total returns with dividends on the ex-date, `Adj Close` not used, cash earns 0). It prints `content sha256: 8d15a1c72ee6d72f`; the frozen snapshot gives the same value, so the model inputs are identical either way.
+4. `reproduce_m1.py` runs the full pipeline (`scripts/run_m1.py`) into `results/repro_<your_name>/run/` and compares all 63 output CSVs byte for byte with the published run in `results/m1_v3/`; the headline table is `run/tables/headline.csv`. It exits 1 because of the LightGBM rows (next section). `compare_repro_values.py` then compares values with tolerances: 43 of 63 files match on 10/11/2026, and all 20 that differ are LightGBM outputs or tables containing LightGBM rows. `run_m1.py` never overwrites `results/m1_v3/` and refuses to run with uncommitted code.
+5. **Results notebook.** `notebooks/07_results.ipynb` displays the published tables (`results/m1_v3/tables/`); to view a rerun, point its `TABLES` path at `results/repro_<your_name>/run/tables`. Jupyter is not in `requirements.txt`; install it with `python -m pip install notebook`, then run `python -m jupyter nbconvert --to notebook --execute notebooks/07_results.ipynb --output-dir results/repro_<your_name>` (ran without errors on 10/11/2026). Notebooks 00–07 follow the textbook's stage order and run from the repo root.
 
 ### Expected differences and why
 
-Tested on 31/10/2026 on the M2 machine from a fresh clone (`results/repro_M2_windows_20261031/`), once with a fresh Yahoo download and once with the team's frozen snapshot. This is not an independent-person check, and the strict 63-file comparison exits 1 because of byte-level differences and the LightGBM rows:
+Evidence: `results/repro_M2_cleanvenv_20261110/` (clean virtual environment with the exact `requirements.txt` versions, fresh clone, fresh download, 10/11/2026) and `results/repro_M2_windows_20261031/` (earlier test with only LightGBM and Optuna pinned). Both were run on the M2 machine with the AI assistant, so neither is an independent-person check.
 
 | Output | Result |
 |---|---|
-| Fresh download vs. frozen snapshot | **Identical** headline tables (max difference 0.0). A new download differs from the snapshot only in `Adj Close`, which the project does not use. |
-| Rule, Ridge, benchmarks (SPY, 60/40, equal weight), monthly dataset | Match M1's Mac run (differences ≤ 1e-5, floating point). |
-| **LightGBM rows** | **Differ between environments** even with `deterministic=True`, `n_jobs=1` and fixed seeds: `LightGBM_kill` net Sharpe is 0.648 (M1 Mac reference), 0.724 (M2 Windows test) and 0.268 (Linux rerun for M4). **The cause is not established:** these runs differ in operating system, architecture and some library versions (the Windows test pinned only LightGBM and Optuna; it used NumPy 2.4.6, pandas 3.0.3, scikit-learn 1.9.0). |
-| **Model selection** | **Unchanged** in the Mac and Windows runs: the paired IC lower bound of LightGBM vs. Rule is negative (Mac −0.128, Windows −0.131), so the Rule is kept. |
+| Fresh download vs. frozen snapshot | **Identical** panel (content hash `8d15a1c72ee6d72f`) and headline tables. A new download differs from the snapshot only in `Adj Close`, which the project does not use. |
+| Rule, Ridge, benchmarks (SPY, 60/40, equal weight), Zero, historical mean | **Exact match** with M1's Mac run on 10/11/2026 (difference 0 in CAGR, Sharpe, MDD and turnover). |
+| **LightGBM rows** | **Differ between environments** even with `deterministic=True`, `n_jobs=1` and fixed seeds. `LightGBM_kill` net Sharpe: 0.648 on M1's Mac (reference), **0.268 on Windows with the exact `requirements.txt` versions (10/11/2026)**, 0.268 on the Linux rerun for M4, and 0.724 on the earlier Windows test with other NumPy/pandas/scikit-learn versions. Windows and Linux agree when the versions match, which points at the Mac environment or the library versions rather than the operating system alone, but **the cause is not established**. |
+| **Model selection** | **Unchanged** in every run: the paired IC lower bound of LightGBM vs. Rule stays negative (Mac −0.128, Windows exact versions −0.129, earlier Windows −0.131), so the Rule is kept. |
 
-Other possible sources of differences: Yahoo revising history after 31/10/2026 (checked with `scripts/check_rerun.py`, which compares a new download with the recorded `stable_sha256`), and library versions other than those in `requirements.txt`. macOS LightGBM may need an OpenMP runtime from the package manager.
+Other possible sources of differences: Yahoo revising history after 10/11/2026 (detected by `check_rerun.py` through `stable_sha256`), and library versions other than those in `requirements.txt`. macOS LightGBM may need an OpenMP runtime from the package manager.
 
 ## Repository map
 
@@ -49,7 +56,7 @@ Other possible sources of differences: Yahoo revising history after 31/10/2026 (
 
 ## Data notes
 
-- **Frozen snapshot.** The team's model runs use five CSVs whose hashes are in `results/m1_v3/receipt.json` and `results/data_quality/audit_20261028/01_input_manifest.json`; `python scripts/verify_snapshot.py` checks them. The snapshot is shared inside the team, not through Git (Yahoo terms). A fresh download cannot match it byte for byte because Yahoo back-adjusts `Adj Close` with every new dividend, and may differ in model inputs. The 31 October M2 check matched the usable inputs then; future downloads must be verified separately.
+- **Frozen snapshot.** The team's model runs use five CSVs whose hashes are in `results/m1_v3/receipt.json` and `results/data_quality/audit_20261028/01_input_manifest.json`; `python scripts/verify_snapshot.py` checks them. The snapshot is shared inside the team, not through Git (Yahoo terms). A fresh download cannot match it byte for byte because Yahoo back-adjusts `Adj Close` with every new dividend, and may differ in model inputs. The M2 checks on 31 October and 10 November 2026 matched the usable inputs (identical panel content hash); future downloads must be verified separately with `check_rerun.py`.
 - **Later downloads** without `--init-snapshot` go to `data/raw/downloads/<UTC time>/` and never touch the snapshot; `check_rerun.py` compares them with the fixed records. The records `five_development_access.json` (original Mac download) and `windows_rerun.json` (28/10/2026) are never overwritten; each run writes its own file in `results/data_quality/reruns/`.
 - **Known vendor errors** (`results/data_quality/distributions/README.md`): Yahoo misses two distributions (QQQ 2020-09-21, TLT 2012-11-01), understating one day's total return by ≤ 0.22%. Kept as is and disclosed.
 
