@@ -1,0 +1,45 @@
+{
+  "created_utc": "2026-12-01T10:56:41.364509+00:00",
+  "status": "RECONCILED_PARTIAL_NOT_PIT_CERTIFIED",
+  "source_sha256": "dde4f12fe6fbcc58b3493b1d566183de0001029cb198647e01828a4f0156932d",
+  "corrected_panel_sha256": "18a7f9fa4d786edacadd269d5acb4688feb5282a6fd2e7d6bb246de2b71d4cba",
+  "pay_dates_sha256": "65acc595d0f9240aa0762edfea0c08084fc335730eb6f0c7438fcad1ea838bd8",
+  "included_events": 115,
+  "included_by_symbol": {
+    "QQQ": 46,
+    "SPY": 69
+  },
+  "all_vendor_positive_events": 1444,
+  "not_covered_events": 1329,
+  "not_covered_by_symbol": {
+    "IJH": 72,
+    "IWB": 73,
+    "IWD": 72,
+    "IWF": 73,
+    "IWM": 72,
+    "IWN": 72,
+    "IYR": 72,
+    "MDY": 71,
+    "QQQ": 30,
+    "SPY": 3,
+    "VTV": 72,
+    "VUG": 72,
+    "XLB": 72,
+    "XLE": 73,
+    "XLI": 72,
+    "XLK": 69,
+    "XLP": 72,
+    "XLU": 72,
+    "XLV": 73,
+    "XLY": 72
+  },
+  "assumptions": [
+    "source historical reconciliation only, not pay-date knowledge timestamp certification",
+    "amount agreement tolerance <=0.001 USD/share",
+    "release first modeled session on/after valid pay date",
+    "unknown or unvalidated pay dates retained as restricted receivables",
+    "events with payment after 2023 kept restricted at development end",
+    "other 18 symbols have no validated pay dates in this table",
+    "No 2024+ price or holdout evaluated"
+  ]
+}

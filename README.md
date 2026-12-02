@@ -1,5 +1,7 @@
 # ETF Momentum with a Volatility State Gate
 
+> **Final project working material (2 December):** See [current team assignments, exploratory 20-ETF work, and limitations](docs/final_project/README.md). The midterm 5-ETF instructions and results below remain historical; the revised adaptive-risk/ML system and independent final validation are not yet complete.
+
 ML4T midterm project (five team members). Each month, hold at most two of five ETFs (SPY, QQQ, IEF, TLT, GLD) chosen by a momentum rule, Ridge or LightGBM; halve exposure when SPY volatility is high. Question: do the ML models select better than the momentum rule, after costs and an honest walk-forward evaluation?
 
 **Status (10 November 2026):** development run (validation 2013–2023) complete; the selection rule keeps the **Rule** baseline. Reproducibility of the LightGBM rows is still open (see `docs/audits/`), so there is no freeze yet. No model, metric or backtest has been evaluated on the 2024–2025 holdout (`holdout_evaluations: 0`); M2 reports an earlier price request through 2025 that displayed only 2007 rows, and later issuer distribution exposure; the extent of analyst exposure requires audit in `results/research_ledger.md`.

@@ -1,0 +1,104 @@
+{
+  "classification": "DIAGNOSTIC_ONLY_NOT_INDEPENDENT_SIGNOFF",
+  "file_count": 13,
+  "byte_matches": 13,
+  "value_matches": 13,
+  "files": {
+    "EqualWeight20_monthly_events.csv": {
+      "reference_sha256": "68722ee9bcfe4f38628732bec77463b2fcb9dd58944ccb7993642001cd280683",
+      "actual_sha256": "68722ee9bcfe4f38628732bec77463b2fcb9dd58944ccb7993642001cd280683",
+      "byte_match": true,
+      "value_match": true,
+      "first_difference": null
+    },
+    "EqualWeight20_monthly_nav.csv": {
+      "reference_sha256": "a78c38b456c663d8262d486e42274fad199d8e8d08bef1df9b42036861fe84a8",
+      "actual_sha256": "a78c38b456c663d8262d486e42274fad199d8e8d08bef1df9b42036861fe84a8",
+      "byte_match": true,
+      "value_match": true,
+      "first_difference": null
+    },
+    "EqualWeight20_monthly_trades.csv": {
+      "reference_sha256": "1ce076f0f9bcab89e70ff381c268c41b9212c31b09ade761b434d8160d1b8a4a",
+      "actual_sha256": "1ce076f0f9bcab89e70ff381c268c41b9212c31b09ade761b434d8160d1b8a4a",
+      "byte_match": true,
+      "value_match": true,
+      "first_difference": null
+    },
+    "Rule20_fixed_latched_events.csv": {
+      "reference_sha256": "4164c11e97be58cd94af40817f3ac12d1eeb8cb887c43dda9102c7a878dbe3b3",
+      "actual_sha256": "4164c11e97be58cd94af40817f3ac12d1eeb8cb887c43dda9102c7a878dbe3b3",
+      "byte_match": true,
+      "value_match": true,
+      "first_difference": null
+    },
+    "Rule20_fixed_latched_nav.csv": {
+      "reference_sha256": "b09871cfa82175307d2935f436703ad670b0da20d471c14e908aef36920e3259",
+      "actual_sha256": "b09871cfa82175307d2935f436703ad670b0da20d471c14e908aef36920e3259",
+      "byte_match": true,
+      "value_match": true,
+      "first_difference": null
+    },
+    "Rule20_fixed_latched_trades.csv": {
+      "reference_sha256": "db973c278e16448e3239cb8ff8817402615ceb3fe1e87acd81ebff7a92af8c15",
+      "actual_sha256": "db973c278e16448e3239cb8ff8817402615ceb3fe1e87acd81ebff7a92af8c15",
+      "byte_match": true,
+      "value_match": true,
+      "first_difference": null
+    },
+    "Rule20_no_drawdown_events.csv": {
+      "reference_sha256": "a7ba6971c91629e02677946062d8243faae1d03d8eeaa13078fb00ad601249cf",
+      "actual_sha256": "a7ba6971c91629e02677946062d8243faae1d03d8eeaa13078fb00ad601249cf",
+      "byte_match": true,
+      "value_match": true,
+      "first_difference": null
+    },
+    "Rule20_no_drawdown_nav.csv": {
+      "reference_sha256": "a5cc39f9444132b927f97572a1bc9bc160c56a34ce237c38a219ff4899ed07e0",
+      "actual_sha256": "a5cc39f9444132b927f97572a1bc9bc160c56a34ce237c38a219ff4899ed07e0",
+      "byte_match": true,
+      "value_match": true,
+      "first_difference": null
+    },
+    "Rule20_no_drawdown_trades.csv": {
+      "reference_sha256": "06f15c6e72098b82159e754e8d8ae21765fbee68e4e71d2fd12ccd27467634eb",
+      "actual_sha256": "06f15c6e72098b82159e754e8d8ae21765fbee68e4e71d2fd12ccd27467634eb",
+      "byte_match": true,
+      "value_match": true,
+      "first_difference": null
+    },
+    "SPY_buyhold_events.csv": {
+      "reference_sha256": "4fc8940b58135c39de97147f0d59955a8370760a47e5aa0f020e3857a3a107a5",
+      "actual_sha256": "4fc8940b58135c39de97147f0d59955a8370760a47e5aa0f020e3857a3a107a5",
+      "byte_match": true,
+      "value_match": true,
+      "first_difference": null
+    },
+    "SPY_buyhold_nav.csv": {
+      "reference_sha256": "0817230de7bf98bd0f54e560d9e99799a8a10b89e4c57331765a018888dd2831",
+      "actual_sha256": "0817230de7bf98bd0f54e560d9e99799a8a10b89e4c57331765a018888dd2831",
+      "byte_match": true,
+      "value_match": true,
+      "first_difference": null
+    },
+    "SPY_buyhold_trades.csv": {
+      "reference_sha256": "4814e1280c1e21cefbdc029212678fe4b301d2df51eec53c4d93ad998a5d74fa",
+      "actual_sha256": "4814e1280c1e21cefbdc029212678fe4b301d2df51eec53c4d93ad998a5d74fa",
+      "byte_match": true,
+      "value_match": true,
+      "first_difference": null
+    },
+    "decisions.csv": {
+      "reference_sha256": "90b8ef0a445d062116af0a700eda379215af6be4313fe257b4b8c64855f641cd",
+      "actual_sha256": "90b8ef0a445d062116af0a700eda379215af6be4313fe257b4b8c64855f641cd",
+      "byte_match": true,
+      "value_match": true,
+      "first_difference": null
+    }
+  },
+  "limits": [
+    "Strict row order; criteria inherited from scripts/compare_repro_values.py",
+    "Same-machine repeat is not independent; numeric tolerances are not team-ratified",
+    "Comparison cannot certify input provenance, PIT, or full strategy validity"
+  ]
+}
