@@ -1,0 +1,10 @@
+# M1 development run log — 2 December 2026
+
+Operator: coordinator/M1 with AI assistance; same Mac as prior diagnostic. Source baseline: `3f15c9aae47dbc3d1f08cbd3a578343fc21e1cc9` plus the M1 working changes in this branch. These runs are exploratory and were executed before M2 data acceptance, M3 independent review, or a final protocol freeze. Prior development outcomes had been seen. No 2024–2025 price input or holdout evaluation was used. Output paths are private local folders; published artifacts do not include raw market data, the feature panel or prediction rows.
+
+1. `inspect_monthly_folds.py`: completed with exit code 0 using the corrected 20-ETF panel and monthly features. `receipt.json` records input hashes, 4,280 labels, coverage and `folds.csv` hash. Folds are diagnostic, not evidence of model edge.
+2. `fit_development_models.py` v1: completed exit 0, 5,200 prediction rows. `model_receipt_v1.json` retains all inner-validation trial scores, selection, environment and hashes.
+3. The model script was amended to fail if a labelled observation lacks a matching monthly feature row; it was then rerun to a new output directory (v2), exit 0, 5,200 prediction rows. `model_receipt.json` records v2. The two local prediction CSV hashes match exactly (`c18a39874eeb85719447725d11cfbb1f1f679ce55919805245fe3adeb2fd6462`). This is a same-operator, same-Mac check and does not establish Windows reproducibility. v1 was not deleted or overwritten.
+4. `python -m unittest discover -s experiments/final_risk_prototype -q`: 23 synthetic tests passed, exit 0. This does not exercise an integrated adaptive account or market backtest.
+
+The model command used Python 3.13 with sklearn 1.8.0 and LightGBM 4.6.0; `DYLD_LIBRARY_PATH` pointed to the `libomp.dylib` bundled with the existing local sklearn environment. Receipts capture exact package versions/platform. This runtime workaround is not a tested setup recipe for other machines. Model RMSE is calculated on gross monthly prediction targets; no transaction cost, strategy P&L, adaptive risk or performance metrics are reported.

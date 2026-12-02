@@ -1,0 +1,46 @@
+{
+  "classification": "DIAGNOSTIC_ONLY_NOT_FINAL",
+  "models_trained": false,
+  "holdout_used": false,
+  "cash_rate": 0,
+  "label": "decision close -> next open to following decision next open; gross distributions, no cash rate",
+  "input_sha256": {
+    "panel_corrected.parquet": "18a7f9fa4d786edacadd269d5acb4688feb5282a6fd2e7d6bb246de2b71d4cba",
+    "features_monthly_corrected.parquet": "aad5727a2f17243c7e4eb31ad7be8ca112be56622069521aacd186fd67cc9896"
+  },
+  "candidate_symbols": [
+    "IJH",
+    "IWB",
+    "IWD",
+    "IWF",
+    "IWM",
+    "IWN",
+    "IYR",
+    "MDY",
+    "QQQ",
+    "SPY",
+    "VTV",
+    "VUG",
+    "XLB",
+    "XLE",
+    "XLI",
+    "XLK",
+    "XLP",
+    "XLU",
+    "XLV",
+    "XLY"
+  ],
+  "labels_rows": 4280,
+  "features_count": 20,
+  "dataset_rows": 4280,
+  "rows_with_all_features_finite": 4020,
+  "last_label_end": "2023-12-01",
+  "folds_sha256": "18a242373d151879c7cd2045bc66707f9dd98fc417093c6cd45c3718654ffe05",
+  "limitations": [
+    "Inputs not certified PIT or accepted by M2",
+    "Retrospective survivor universe",
+    "Labels include gross ex-date distributions and are not proof of account buying-power treatment",
+    "Feature eligibility and fold-local preprocessing need review",
+    "No strategy/model/holdout result"
+  ]
+}

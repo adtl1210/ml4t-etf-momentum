@@ -1,5 +1,7 @@
 # Adaptive risk design — draft, 2 December 2026
 
+**Later update, 2 December:** the coordinator approved fill-dependent advancement, frozen prior-decision USD targets, and simulated cancellation of residual buys after the 95% condition. See [the dated decision record](m1_recovery_decisions_20261202.md). This document preserves the earlier draft; its statements below about those questions being unanswered and `FULL_PENDING` are historical, not current. Integration and independent review remain pending.
+
 The coordinator approved these candidate rules for testing. They are **not integrated** into the backtest engine, not a final strategy, and not evidence of an edge. Exact final evaluation dates, team signoff and the treatment of all data issues remain open. Previous development results were observed before some choices below.
 
 ## Regimes and thresholds
