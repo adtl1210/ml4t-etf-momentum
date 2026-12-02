@@ -1,0 +1,191 @@
+{
+  "classification": "EXPLORATORY_DEVELOPMENT_NOT_FINAL",
+  "model": "momentum rule only; not Ridge/LightGBM; no dynamic recovery risk",
+  "period": "2013-02-01 through 2023-12-29; decision 2013-01-31, next open; 2023-12 decision omitted",
+  "candidate_universe": [
+    "SPY",
+    "QQQ",
+    "IWM",
+    "IWD",
+    "IWF",
+    "IWB",
+    "MDY",
+    "IWN",
+    "IJH",
+    "VUG",
+    "IYR",
+    "XLE",
+    "VTV",
+    "XLK",
+    "XLV",
+    "XLI",
+    "XLP",
+    "XLU",
+    "XLY",
+    "XLB"
+  ],
+  "candidate_receipt_sha256": "ba402ebc0361d33762e5eedc307b28a4cf6b1692701a0f0cc8322fbd0a2a4a1a",
+  "inputs": {
+    "panel_corrected.parquet": "18a7f9fa4d786edacadd269d5acb4688feb5282a6fd2e7d6bb246de2b71d4cba",
+    "features_monthly_corrected.parquet": "aad5727a2f17243c7e4eb31ad7be8ca112be56622069521aacd186fd67cc9896"
+  },
+  "fold_file_sha256": "1a8d2efbf0c62d7903daa93e5042d3fc7f813913b0053282127a87e02a030d2c",
+  "engine_reference": "isolated copy of ce95dac, modified dividend ledger; not published or independently reviewed",
+  "pay_dates_sha256": "65acc595d0f9240aa0762edfea0c08084fc335730eb6f0c7438fcad1ea838bd8",
+  "pay_date_coverage": {
+    "validated_events_available_but_unused": 115,
+    "unvalidated_events": 1329,
+    "policy": "all dividends remain restricted for every scenario"
+  },
+  "vol_training": [
+    {
+      "year": 2013,
+      "training_start": "2007-02-28",
+      "training_end": "2011-10-31",
+      "observations": 57,
+      "q80": 0.28778918392462793
+    },
+    {
+      "year": 2014,
+      "training_start": "2007-02-28",
+      "training_end": "2012-10-31",
+      "observations": 69,
+      "q80": 0.274063953288125
+    },
+    {
+      "year": 2015,
+      "training_start": "2007-02-28",
+      "training_end": "2013-10-31",
+      "observations": 81,
+      "q80": 0.2561374830554203
+    },
+    {
+      "year": 2016,
+      "training_start": "2007-02-28",
+      "training_end": "2014-10-31",
+      "observations": 93,
+      "q80": 0.2250818258085823
+    },
+    {
+      "year": 2017,
+      "training_start": "2007-02-28",
+      "training_end": "2015-10-30",
+      "observations": 105,
+      "q80": 0.2247610443402083
+    },
+    {
+      "year": 2018,
+      "training_start": "2007-02-28",
+      "training_end": "2016-10-31",
+      "observations": 117,
+      "q80": 0.2058997581776297
+    },
+    {
+      "year": 2019,
+      "training_start": "2007-02-28",
+      "training_end": "2017-10-31",
+      "observations": 129,
+      "q80": 0.20017914362582412
+    },
+    {
+      "year": 2020,
+      "training_start": "2007-02-28",
+      "training_end": "2018-10-31",
+      "observations": 141,
+      "q80": 0.20150511410334077
+    },
+    {
+      "year": 2021,
+      "training_start": "2007-02-28",
+      "training_end": "2019-10-31",
+      "observations": 153,
+      "q80": 0.20048020945399997
+    },
+    {
+      "year": 2022,
+      "training_start": "2007-02-28",
+      "training_end": "2020-10-30",
+      "observations": 165,
+      "q80": 0.20986900590846921
+    },
+    {
+      "year": 2023,
+      "training_start": "2007-02-28",
+      "training_end": "2021-10-29",
+      "observations": 177,
+      "q80": 0.203241065863953
+    }
+  ],
+  "max_target": 0.2,
+  "fee_bps_per_side": 5,
+  "kill": "strict latched old midterm 5/10/15/20; no restart",
+  "data_limitations": [
+    "Yahoo historical OHLC/volume unit and point-in-time vintage not verified",
+    "All dividend receivables remain restricted for all scenarios; SPY does not reinvest distributions, materially limiting real-world comparability",
+    "QQQ 2020-09-21 distribution corrected from Nasdaq in a separate versioned snapshot",
+    "Other ETF dividend completeness not independently verified",
+    "Survivor-selected universe",
+    "Mean dollar-volume filter and share capacity depend on unverified volume convention",
+    "Candidate roster adopted for trial but not team freeze"
+  ],
+  "no_future_price": true,
+  "holdout_evaluations": 0,
+  "results": {
+    "Rule20_fixed_latched": {
+      "sessions": 2747,
+      "start_nav_usd": 100000.0,
+      "end_nav_usd": 203038.94077012196,
+      "total_return": 1.0303894077012195,
+      "cagr": 0.06712730745971718,
+      "daily_sharpe_zero_cash": 0.7874987713001014,
+      "max_drawdown": 0.116016150577397,
+      "mean_gross_exposure": 0.5482222506718516,
+      "total_cost_usd": 2605.1430531492233,
+      "trades": 768,
+      "end_risk_stage": 2,
+      "end_restricted_dividend_claim_usd": 16084.804761
+    },
+    "Rule20_no_drawdown": {
+      "sessions": 2747,
+      "start_nav_usd": 100000.0,
+      "end_nav_usd": 283549.3502140858,
+      "total_return": 1.8354935021408578,
+      "cagr": 0.10032895489786586,
+      "daily_sharpe_zero_cash": 0.7790576629077293,
+      "max_drawdown": 0.20932416820115418,
+      "mean_gross_exposure": 0.819834997913768,
+      "total_cost_usd": 4527.945039717674,
+      "trades": 672,
+      "end_risk_stage": 0,
+      "end_restricted_dividend_claim_usd": 28948.085146
+    },
+    "SPY_buyhold": {
+      "sessions": 2747,
+      "start_nav_usd": 100000.0,
+      "end_nav_usd": 352203.66095500183,
+      "total_return": 2.5220366095500184,
+      "cagr": 0.12243428162279191,
+      "daily_sharpe_zero_cash": 0.8183599539908025,
+      "max_drawdown": 0.3081496126548613,
+      "mean_gross_exposure": 0.9307313986607118,
+      "total_cost_usd": 49.940472976684575,
+      "trades": 1,
+      "end_risk_stage": 0,
+      "end_restricted_dividend_claim_usd": 37004.019
+    },
+    "EqualWeight20_monthly": {
+      "sessions": 2747,
+      "start_nav_usd": 100000.0,
+      "end_nav_usd": 319598.4697539042,
+      "total_return": 2.1959846975390422,
+      "cagr": 0.11247596760564504,
+      "daily_sharpe_zero_cash": 0.7611236304363321,
+      "max_drawdown": 0.32730828698605763,
+      "mean_gross_exposure": 0.928867205690744,
+      "total_cost_usd": 129.98009579277038,
+      "trades": 876,
+      "end_risk_stage": 0,
+      "end_restricted_dividend_claim_usd": 36479.165979
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "recorded_utc": "2026-12-01T11:01:39.864247+00:00",
+  "status": "DEVELOPMENT_PLAN_AFTER_PREVIOUS_RESULTS_OBSERVED",
+  "scope": "Corrected QQQ 20 ETF; 2013-02-01\u20132023-12-29; Rule fixed/no drawdown, SPY buy-and-hold, equal-weight 20",
+  "dividend_policy": "all dividends held restricted in all accounts as user selected; partial-paydate run remains sensitivity",
+  "file_sha256": {
+    "work/m2_final_20261201/rule20_corrected_restricted.py": "50358512e487057171cc7f7170a896443338c4bc722514579c7c636a2aed8939",
+    "work/m2_final_20261201/paydate_engine/etfmom/backtest.py": "3e65aace529d6baf5488dd7bed88c883e035f29dd12f3cc66f54cfa3121f162c",
+    "work/m2_final_20261201/paydate_engine/etfmom/dividend_ledger.py": "4ab0837fac94b3fa881b0f0b6eb935bade89f08a1e87be99efc53643e95dd927",
+    "outputs/m2_final_20261201/FINAL_DEV_CANDIDATE_QQQ_CORRECTED_NOT_FROZEN/correction_receipt.json": "ba402ebc0361d33762e5eedc307b28a4cf6b1692701a0f0cc8322fbd0a2a4a1a"
+  },
+  "limits": [
+    "not independent",
+    "retrospective universe and inputs not PIT certified",
+    "not final dynamic/ML strategy",
+    "no 2024\u20132025 or holdout"
+  ]
+}

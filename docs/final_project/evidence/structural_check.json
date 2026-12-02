@@ -1,0 +1,63 @@
+{
+  "classification": "SAME_OPERATOR_STRUCTURAL_ONLY",
+  "all_checks_passed": true,
+  "checks": {
+    "decision_before_entry_and_no_holdout": true,
+    "top5_and_gate": true,
+    "monthly_unique": true,
+    "Rule20_fixed_latched_dates": true,
+    "Rule20_fixed_latched_nav_cash_gross": true,
+    "Rule20_fixed_latched_cost": true,
+    "Rule20_fixed_latched_final_nav": true,
+    "Rule20_fixed_latched_receivables_identity": true,
+    "Rule20_no_drawdown_dates": true,
+    "Rule20_no_drawdown_nav_cash_gross": true,
+    "Rule20_no_drawdown_cost": true,
+    "Rule20_no_drawdown_final_nav": true,
+    "Rule20_no_drawdown_receivables_identity": true,
+    "SPY_buyhold_dates": true,
+    "SPY_buyhold_nav_cash_gross": true,
+    "SPY_buyhold_cost": true,
+    "SPY_buyhold_final_nav": true,
+    "SPY_buyhold_receivables_identity": true,
+    "EqualWeight20_monthly_dates": true,
+    "EqualWeight20_monthly_nav_cash_gross": true,
+    "EqualWeight20_monthly_cost": true,
+    "EqualWeight20_monthly_final_nav": true,
+    "EqualWeight20_monthly_receivables_identity": true
+  },
+  "event_summary": {
+    "Rule20_fixed_latched": {
+      "verified_paid_count": 0,
+      "verified_paid_usd": 0.0,
+      "unverified_receivable_count": 215,
+      "final_restricted_usd": 16084.804761
+    },
+    "Rule20_no_drawdown": {
+      "verified_paid_count": 0,
+      "verified_paid_usd": 0.0,
+      "unverified_receivable_count": 215,
+      "final_restricted_usd": 28948.085146
+    },
+    "SPY_buyhold": {
+      "verified_paid_count": 0,
+      "verified_paid_usd": 0.0,
+      "unverified_receivable_count": 44,
+      "final_restricted_usd": 37004.019
+    },
+    "EqualWeight20_monthly": {
+      "verified_paid_count": 0,
+      "verified_paid_usd": 0.0,
+      "unverified_receivable_count": 885,
+      "final_restricted_usd": 36479.165979
+    }
+  },
+  "limits": [
+    "No validation of corporate-action source truth or actual payment timeliness",
+    "No independent rerun",
+    "Does not validate full economic fairness or dynamic risk",
+    "Partial pay-date coverage differs across assets",
+    "No holdout evaluated"
+  ],
+  "receipt_sha256": "74ad09ee213caee5776bad8687e552fdc3db93711a0c82e17cdb1e643b8e6a35"
+}

@@ -1,0 +1,142 @@
+{
+  "status": "COMPLETE",
+  "created_utc": "2026-12-01T10:22:04.727294+00:00",
+  "classification": "development only; vendor history, NOT PIT certification",
+  "requested_start": "2006-01-01",
+  "requested_end_exclusive": "2024-01-01",
+  "holdout_evaluations": 0,
+  "excludes_adjusted_close": "Adj Close is removed from saved output and model candidates; vendor response may embed later revisions.",
+  "environment": {
+    "python": "3.14.8 (main, Oct  1 2026, 20:50:07) [Clang 22.1.3 ]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "pandas": "3.0.6",
+    "numpy": "2.5.4",
+    "yfinance": "1.4.0",
+    "exchange_calendars": "4.13.2"
+  },
+  "records": [
+    {
+      "symbol": "IWB",
+      "retrieval_started_utc": "2026-12-01T10:22:04.899908+00:00",
+      "status": "SUCCESS",
+      "rows": 4529,
+      "first_date": "2006-01-03",
+      "last_date": "2023-12-29",
+      "missing_nyse_sessions": 0,
+      "extra_non_nyse": 0,
+      "bad_ohlcv_rows": 0,
+      "zero_volume_rows": 0,
+      "dividend_events": 73,
+      "split_events": [],
+      "columns": [
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "Dividends",
+        "Stock Splits",
+        "Capital Gains"
+      ],
+      "sha256": "6076b5793564b730f2661b9a509b3c590e387d5c67bc0b8464549e07d25ec65f",
+      "acceptance": "PENDING_CORPORATE_ACTIONS_AND_TEAM_REVIEW",
+      "completed_utc": "2026-12-01T10:22:05.948365+00:00"
+    },
+    {
+      "symbol": "IWS",
+      "retrieval_started_utc": "2026-12-01T10:22:06.353205+00:00",
+      "status": "SUCCESS",
+      "rows": 4529,
+      "first_date": "2006-01-03",
+      "last_date": "2023-12-29",
+      "missing_nyse_sessions": 0,
+      "extra_non_nyse": 0,
+      "bad_ohlcv_rows": 0,
+      "zero_volume_rows": 0,
+      "dividend_events": 72,
+      "split_events": [
+        {
+          "date": "2008-07-24",
+          "factor": 3.0
+        }
+      ],
+      "columns": [
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "Dividends",
+        "Stock Splits",
+        "Capital Gains"
+      ],
+      "sha256": "b431590ebad6bf648b6bc68e310468706a928f9e85abfa2788e9d408266f599d",
+      "acceptance": "PENDING_CORPORATE_ACTIONS_AND_TEAM_REVIEW",
+      "completed_utc": "2026-12-01T10:22:06.912077+00:00"
+    },
+    {
+      "symbol": "IWN",
+      "retrieval_started_utc": "2026-12-01T10:22:07.318179+00:00",
+      "status": "SUCCESS",
+      "rows": 4529,
+      "first_date": "2006-01-03",
+      "last_date": "2023-12-29",
+      "missing_nyse_sessions": 0,
+      "extra_non_nyse": 0,
+      "bad_ohlcv_rows": 0,
+      "zero_volume_rows": 0,
+      "dividend_events": 72,
+      "split_events": [],
+      "columns": [
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "Dividends",
+        "Stock Splits",
+        "Capital Gains"
+      ],
+      "sha256": "072edb116a31c3716a661cf90740ad0644990dd74e8a6e11332d49a61209507c",
+      "acceptance": "PENDING_CORPORATE_ACTIONS_AND_TEAM_REVIEW",
+      "completed_utc": "2026-12-01T10:22:07.799103+00:00"
+    },
+    {
+      "symbol": "IWP",
+      "retrieval_started_utc": "2026-12-01T10:22:08.203370+00:00",
+      "status": "SUCCESS",
+      "rows": 4529,
+      "first_date": "2006-01-03",
+      "last_date": "2023-12-29",
+      "missing_nyse_sessions": 0,
+      "extra_non_nyse": 0,
+      "bad_ohlcv_rows": 0,
+      "zero_volume_rows": 0,
+      "dividend_events": 72,
+      "split_events": [
+        {
+          "date": "2008-07-24",
+          "factor": 2.0
+        },
+        {
+          "date": "2020-12-07",
+          "factor": 2.0
+        }
+      ],
+      "columns": [
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "Dividends",
+        "Stock Splits",
+        "Capital Gains"
+      ],
+      "sha256": "1ed23894dc5206442239303b96d0dd4a012b4288e566e180f7bf3a258c574c2a",
+      "acceptance": "PENDING_CORPORATE_ACTIONS_AND_TEAM_REVIEW",
+      "completed_utc": "2026-12-01T10:22:08.831519+00:00"
+    }
+  ],
+  "success_count": 4
+}

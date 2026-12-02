@@ -1,0 +1,14 @@
+{
+  "recorded_utc": "2026-12-01T10:59:39.323181+00:00",
+  "status": "EXPLORATORY_PLAN_AFTER_PRIOR_DEVELOPMENT_RESULTS_OBSERVED",
+  "scope": "2013-02-01 to 2023-12-29; Rule20 fixed latched risk and no drawdown overlay, SPY buy-and-hold, equal weight 20 monthly; user approved corrected QQQ, partial pay-date release, both benchmarks",
+  "file_sha256": {
+    "work/m2_final_20261201/rule20_partial_paydates.py": "af0e9dabe027bc7a16bb112979f6ec45cfd4074ae34a81899c2110d45c42558e",
+    "work/m2_final_20261201/paydate_engine/etfmom/backtest.py": "3e65aace529d6baf5488dd7bed88c883e035f29dd12f3cc66f54cfa3121f162c",
+    "work/m2_final_20261201/paydate_engine/etfmom/dividend_ledger.py": "4ab0837fac94b3fa881b0f0b6eb935bade89f08a1e87be99efc53643e95dd927",
+    "outputs/m2_final_20261201/FINAL_DEV_CANDIDATE_QQQ_CORRECTED_NOT_FROZEN/verified_pay_dates.csv": "65acc595d0f9240aa0762edfea0c08084fc335730eb6f0c7438fcad1ea838bd8"
+  },
+  "pay_dates_covered": 115,
+  "pay_dates_unverified": 1329,
+  "caution": "Partial payout coverage creates asymmetry; not final or independent; no 2024 data, no holdout; no change to old results"
+}
