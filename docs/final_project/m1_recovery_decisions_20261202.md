@@ -1,5 +1,7 @@
 # M1 recovery decisions and work status — 2 December 2026
 
+**3 December update:** An isolated account simulator now connects the recovery helper and risk controls for synthetic-only checks; it is separate from the historical development engine and does not yet implement real-data, full nested validation or continuous outer-fold evaluation. See [the dated run log](evidence/m1_20261203/run_log.md). The paragraphs below preserve the status as of 2 December. The coordinator's answer about changing ETF targets during an unfilled ramp is still pending.
+
 **Status: candidate development specification.** Decisions below were supplied by the coordinator on 2 December after previous development outcomes were observed. They are not prospective preregistration, team signoff, a backtest result, or independent M3 review. Preserve earlier protocols and outputs. M3 must record the chronology and review this text against the account engine and team decisions.
 
 ## Decisions and intended timing

@@ -1,0 +1,28 @@
+{
+  "classification": "EXPLORATORY_DECISIONS_ONLY_NOT_TRADES",
+  "holdout_used": false,
+  "selection": "positive score; liquidity63 >= USD 5m; top five; equal 20% per selected, remaining cash",
+  "strategies": [
+    "Rule_skip21",
+    "TSMOM_full252",
+    "Ridge",
+    "LightGBM"
+  ],
+  "tsmom": "252-session own total-return momentum above zero, rank top five; not standalone asset-level regression",
+  "input_hashes": {
+    "panel_corrected.parquet": "18a7f9fa4d786edacadd269d5acb4688feb5282a6fd2e7d6bb246de2b71d4cba",
+    "features_monthly_corrected.parquet": "aad5727a2f17243c7e4eb31ad7be8ca112be56622069521aacd186fd67cc9896",
+    "predictions.csv": "c18a39874eeb85719447725d11cfbb1f1f679ce55919805245fe3adeb2fd6462"
+  },
+  "prediction_receipt_hash": "89072efa5e8d72128801630430be962463ab52dbfd8ed841c9f2da4e67aadc19",
+  "decisions_sha256": "88c982ff4c53a042194d1dae1e37282c54eab815b579ab87178efe4b2c302b5c",
+  "selected_rows": 2341,
+  "decision_months": 130,
+  "limitations": [
+    "No trading/cost/risk implementation or returns",
+    "Candidate universe and Yahoo values not PIT certified",
+    "TSMOM and model choices after development observation",
+    "Feature inclusion and liquidity source unapproved",
+    "No holdout, no independent rerun"
+  ]
+}
