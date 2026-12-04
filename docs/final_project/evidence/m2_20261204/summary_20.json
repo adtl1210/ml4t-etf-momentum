@@ -1,0 +1,384 @@
+{
+  "retrieved_utc": "2026-12-04T15:05:31+00:00",
+  "tolerance_usd": 0.001,
+  "period": [
+    "2006-01-03",
+    "2023-12-29"
+  ],
+  "sources": [
+    {
+      "source": "State Street workbook",
+      "symbols": [
+        "SPY",
+        "MDY",
+        "XLE",
+        "XLK",
+        "XLV",
+        "XLI",
+        "XLP",
+        "XLU",
+        "XLY",
+        "XLB"
+      ],
+      "sha256": "8a300282cc92565346d8e0a9d0bacda343524d6c6e168fe331e8f13deb139837"
+    },
+    {
+      "source": "iShares fund download",
+      "symbols": [
+        "IWM"
+      ],
+      "portfolio_id": 239710,
+      "sha256": "114c4daa203f59688bd6700b12da84bf2b3da0980ac6b472b27aba4e30b3cd30"
+    },
+    {
+      "source": "iShares fund download",
+      "symbols": [
+        "IWD"
+      ],
+      "portfolio_id": 239708,
+      "sha256": "52c544021d24cab85b274f36b17d71628812f0579fa6ae851b8a388bf1efad62"
+    },
+    {
+      "source": "iShares fund download",
+      "symbols": [
+        "IWF"
+      ],
+      "portfolio_id": 239706,
+      "sha256": "d4178d326935b504421fde5f30b2e61d6d7d72bc0fb451656d39209a6db88325"
+    },
+    {
+      "source": "iShares fund download",
+      "symbols": [
+        "IWB"
+      ],
+      "portfolio_id": 239707,
+      "sha256": "13ce0bef247e78dcba6a1653f8296b3b52989affbb0c59b01a2b9a25c837f542"
+    },
+    {
+      "source": "iShares fund download",
+      "symbols": [
+        "IWN"
+      ],
+      "portfolio_id": 239712,
+      "sha256": "ee1b7214936183f29c8149f3c5c5d42cde4eab52ce0a22727ab7e01a3fb2bea0"
+    },
+    {
+      "source": "iShares fund download",
+      "symbols": [
+        "IJH"
+      ],
+      "portfolio_id": 239763,
+      "sha256": "d2e10d6452371ff3be8fc279cade3ea0d5fdd88d9a49d2c887b9a0a96cd1b42e"
+    },
+    {
+      "source": "iShares fund download",
+      "symbols": [
+        "IYR"
+      ],
+      "portfolio_id": 239520,
+      "sha256": "7cf2bbbef3032a09838e8bdbcdd48e140645d0668e625111e07163154ae572e1"
+    },
+    {
+      "source": "Nasdaq dividend API",
+      "symbols": [
+        "QQQ"
+      ],
+      "sha256": "865171dbd7ce1fe2fc30cb0150a5020e7015e59712fe1c88a499a5f994490a28"
+    }
+  ],
+  "no_free_source": [
+    "VTV",
+    "VUG"
+  ],
+  "totals": {
+    "vendor_events": 1444,
+    "matched_with_payable_date": 1259,
+    "amount_differs": 11,
+    "vendor_only": 3,
+    "source_only": 3,
+    "no_source": 171
+  },
+  "symbols": [
+    {
+      "symbol": "IJH",
+      "vendor_events": 72,
+      "source": "iShares fund download",
+      "source_from": "2006-03-27",
+      "unit_factor_inferred": 1,
+      "match": 71,
+      "amount_differs": 1,
+      "vendor_only": 0,
+      "source_only": 0,
+      "no_source": 0,
+      "payable_before_ex": 0,
+      "pay_lag_median_days": 6.0
+    },
+    {
+      "symbol": "IWB",
+      "vendor_events": 73,
+      "source": "iShares fund download",
+      "source_from": "2006-03-24",
+      "unit_factor_inferred": 1,
+      "match": 73,
+      "amount_differs": 0,
+      "vendor_only": 0,
+      "source_only": 0,
+      "no_source": 0,
+      "payable_before_ex": 0,
+      "pay_lag_median_days": 6.0
+    },
+    {
+      "symbol": "IWD",
+      "vendor_events": 72,
+      "source": "iShares fund download",
+      "source_from": "2006-03-24",
+      "unit_factor_inferred": 1,
+      "match": 72,
+      "amount_differs": 0,
+      "vendor_only": 0,
+      "source_only": 0,
+      "no_source": 0,
+      "payable_before_ex": 0,
+      "pay_lag_median_days": 6.0
+    },
+    {
+      "symbol": "IWF",
+      "vendor_events": 73,
+      "source": "iShares fund download",
+      "source_from": "2006-03-24",
+      "unit_factor_inferred": 1,
+      "match": 73,
+      "amount_differs": 0,
+      "vendor_only": 0,
+      "source_only": 0,
+      "no_source": 0,
+      "payable_before_ex": 0,
+      "pay_lag_median_days": 6.0
+    },
+    {
+      "symbol": "IWM",
+      "vendor_events": 72,
+      "source": "iShares fund download",
+      "source_from": "2006-03-24",
+      "unit_factor_inferred": 1,
+      "match": 72,
+      "amount_differs": 0,
+      "vendor_only": 0,
+      "source_only": 0,
+      "no_source": 0,
+      "payable_before_ex": 0,
+      "pay_lag_median_days": 6.0
+    },
+    {
+      "symbol": "IWN",
+      "vendor_events": 72,
+      "source": "iShares fund download",
+      "source_from": "2006-03-24",
+      "unit_factor_inferred": 1,
+      "match": 72,
+      "amount_differs": 0,
+      "vendor_only": 0,
+      "source_only": 0,
+      "no_source": 0,
+      "payable_before_ex": 0,
+      "pay_lag_median_days": 6.0
+    },
+    {
+      "symbol": "IYR",
+      "vendor_events": 72,
+      "source": "iShares fund download",
+      "source_from": "2006-03-24",
+      "unit_factor_inferred": 1,
+      "match": 72,
+      "amount_differs": 0,
+      "vendor_only": 0,
+      "source_only": 0,
+      "no_source": 0,
+      "payable_before_ex": 0,
+      "pay_lag_median_days": 6.0
+    },
+    {
+      "symbol": "MDY",
+      "vendor_events": 71,
+      "source": "State Street workbook",
+      "source_from": "2006-03-17",
+      "unit_factor_inferred": 1,
+      "match": 70,
+      "amount_differs": 0,
+      "vendor_only": 1,
+      "source_only": 1,
+      "no_source": 0,
+      "payable_before_ex": 0,
+      "pay_lag_median_days": 42.0
+    },
+    {
+      "symbol": "QQQ",
+      "vendor_events": 76,
+      "source": "Nasdaq dividend API",
+      "source_from": "2012-06-15",
+      "unit_factor_inferred": 1,
+      "match": 47,
+      "amount_differs": 0,
+      "vendor_only": 2,
+      "source_only": 0,
+      "no_source": 27,
+      "payable_before_ex": 0,
+      "pay_lag_median_days": 39.0
+    },
+    {
+      "symbol": "SPY",
+      "vendor_events": 72,
+      "source": "State Street workbook",
+      "source_from": "2006-03-17",
+      "unit_factor_inferred": 1,
+      "match": 71,
+      "amount_differs": 1,
+      "vendor_only": 0,
+      "source_only": 0,
+      "no_source": 0,
+      "payable_before_ex": 0,
+      "pay_lag_median_days": 42.0
+    },
+    {
+      "symbol": "VTV",
+      "vendor_events": 72,
+      "source": "none",
+      "source_from": null,
+      "unit_factor_inferred": 1,
+      "match": 0,
+      "amount_differs": 0,
+      "vendor_only": 0,
+      "source_only": 0,
+      "no_source": 72,
+      "payable_before_ex": 0,
+      "pay_lag_median_days": null
+    },
+    {
+      "symbol": "VUG",
+      "vendor_events": 72,
+      "source": "none",
+      "source_from": null,
+      "unit_factor_inferred": 1,
+      "match": 0,
+      "amount_differs": 0,
+      "vendor_only": 0,
+      "source_only": 0,
+      "no_source": 72,
+      "payable_before_ex": 0,
+      "pay_lag_median_days": null
+    },
+    {
+      "symbol": "XLB",
+      "vendor_events": 72,
+      "source": "State Street workbook",
+      "source_from": "2006-03-17",
+      "unit_factor_inferred": 2,
+      "match": 71,
+      "amount_differs": 1,
+      "vendor_only": 0,
+      "source_only": 0,
+      "no_source": 0,
+      "payable_before_ex": 0,
+      "pay_lag_median_days": 10.0
+    },
+    {
+      "symbol": "XLE",
+      "vendor_events": 73,
+      "source": "State Street workbook",
+      "source_from": "2006-03-17",
+      "unit_factor_inferred": 2,
+      "match": 72,
+      "amount_differs": 1,
+      "vendor_only": 0,
+      "source_only": 0,
+      "no_source": 0,
+      "payable_before_ex": 0,
+      "pay_lag_median_days": 10.0
+    },
+    {
+      "symbol": "XLI",
+      "vendor_events": 72,
+      "source": "State Street workbook",
+      "source_from": "2006-03-17",
+      "unit_factor_inferred": 1,
+      "match": 71,
+      "amount_differs": 1,
+      "vendor_only": 0,
+      "source_only": 0,
+      "no_source": 0,
+      "payable_before_ex": 0,
+      "pay_lag_median_days": 10.0
+    },
+    {
+      "symbol": "XLK",
+      "vendor_events": 69,
+      "source": "State Street workbook",
+      "source_from": "2006-06-16",
+      "unit_factor_inferred": 2,
+      "match": 68,
+      "amount_differs": 1,
+      "vendor_only": 0,
+      "source_only": 2,
+      "no_source": 0,
+      "payable_before_ex": 0,
+      "pay_lag_median_days": 10.0
+    },
+    {
+      "symbol": "XLP",
+      "vendor_events": 72,
+      "source": "State Street workbook",
+      "source_from": "2006-03-17",
+      "unit_factor_inferred": 1,
+      "match": 70,
+      "amount_differs": 2,
+      "vendor_only": 0,
+      "source_only": 0,
+      "no_source": 0,
+      "payable_before_ex": 0,
+      "pay_lag_median_days": 10.0
+    },
+    {
+      "symbol": "XLU",
+      "vendor_events": 72,
+      "source": "State Street workbook",
+      "source_from": "2006-03-17",
+      "unit_factor_inferred": 2,
+      "match": 71,
+      "amount_differs": 1,
+      "vendor_only": 0,
+      "source_only": 0,
+      "no_source": 0,
+      "payable_before_ex": 0,
+      "pay_lag_median_days": 10.0
+    },
+    {
+      "symbol": "XLV",
+      "vendor_events": 73,
+      "source": "State Street workbook",
+      "source_from": "2006-03-17",
+      "unit_factor_inferred": 1,
+      "match": 72,
+      "amount_differs": 1,
+      "vendor_only": 0,
+      "source_only": 0,
+      "no_source": 0,
+      "payable_before_ex": 0,
+      "pay_lag_median_days": 10.0
+    },
+    {
+      "symbol": "XLY",
+      "vendor_events": 72,
+      "source": "State Street workbook",
+      "source_from": "2006-03-17",
+      "unit_factor_inferred": 2,
+      "match": 71,
+      "amount_differs": 1,
+      "vendor_only": 0,
+      "source_only": 0,
+      "no_source": 0,
+      "payable_before_ex": 0,
+      "pay_lag_median_days": 10.0
+    }
+  ],
+  "holdout_evaluations": 0
+}

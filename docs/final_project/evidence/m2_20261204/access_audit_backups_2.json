@@ -1,0 +1,74 @@
+{
+  "status": "COMPLETE",
+  "created_utc": "2026-12-04T15:00:50.733678+00:00",
+  "classification": "development only; vendor history, NOT PIT certification",
+  "requested_start": "2006-01-01",
+  "requested_end_exclusive": "2024-01-01",
+  "holdout_evaluations": 0,
+  "excludes_adjusted_close": "Adj Close is removed from saved output and model candidates; vendor response may embed later revisions.",
+  "environment": {
+    "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:29:05) [MSC v.1942 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "yfinance": "1.4.0",
+    "exchange_calendars": "4.13.2"
+  },
+  "records": [
+    {
+      "symbol": "VTV",
+      "retrieval_started_utc": "2026-12-04T15:00:50.773172+00:00",
+      "status": "SUCCESS",
+      "rows": 4529,
+      "first_date": "2006-01-03",
+      "last_date": "2023-12-29",
+      "missing_nyse_sessions": 0,
+      "extra_non_nyse": 0,
+      "bad_ohlcv_rows": 0,
+      "zero_volume_rows": 0,
+      "dividend_events": 72,
+      "split_events": [],
+      "columns": [
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "Dividends",
+        "Stock Splits",
+        "Capital Gains"
+      ],
+      "sha256": "629c6057f0e12e2412b52df9f1404d61d6a5e39876e71a479615eabce9fce309",
+      "acceptance": "PENDING_CORPORATE_ACTIONS_AND_TEAM_REVIEW",
+      "completed_utc": "2026-12-04T15:00:51.421702+00:00"
+    },
+    {
+      "symbol": "VUG",
+      "retrieval_started_utc": "2026-12-04T15:00:51.822577+00:00",
+      "status": "SUCCESS",
+      "rows": 4529,
+      "first_date": "2006-01-03",
+      "last_date": "2023-12-29",
+      "missing_nyse_sessions": 0,
+      "extra_non_nyse": 0,
+      "bad_ohlcv_rows": 0,
+      "zero_volume_rows": 0,
+      "dividend_events": 72,
+      "split_events": [],
+      "columns": [
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "Dividends",
+        "Stock Splits",
+        "Capital Gains"
+      ],
+      "sha256": "6af769314fe1cb30b4ff9e7874c1b51172a84515071d6b4795703095a25af212",
+      "acceptance": "PENDING_CORPORATE_ACTIONS_AND_TEAM_REVIEW",
+      "completed_utc": "2026-12-04T15:00:52.171480+00:00"
+    }
+  ],
+  "success_count": 2
+}
