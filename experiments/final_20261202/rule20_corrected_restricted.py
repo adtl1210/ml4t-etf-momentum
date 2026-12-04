@@ -92,7 +92,7 @@ def main():
       'candidate_universe':receipt['universe'],'candidate_receipt_sha256':hashfile(BASE/'correction_receipt.json'),
       'inputs':{p.name:hashfile(p) for p in [panel_path,features_path]},'fold_file_sha256':hashfile(REPO/'results/m1_v3/tables/folds.csv'),
       'engine_reference':'isolated copy of ce95dac, modified dividend ledger; not published or independently reviewed',
-      'pay_dates_sha256':hashfile(pay_path),'pay_date_coverage':{'validated_events_available_but_unused':115,'unvalidated_events':1329,'policy':'all dividends remain restricted for every scenario'},
+      'pay_dates_sha256':hashfile(pay_path),'pay_date_coverage':{'validated_events_available_but_unused':pay_receipt['included_events'],'unvalidated_events':pay_receipt['not_covered_events'],'policy':'all dividends remain restricted for every scenario'},
       'vol_training':thresholds,'max_target':.2,'fee_bps_per_side':5,'kill':'strict latched old midterm 5/10/15/20; no restart',
       'data_limitations':['Yahoo historical OHLC/volume unit and point-in-time vintage not verified','All dividend receivables remain restricted for all scenarios; SPY does not reinvest distributions, materially limiting real-world comparability','QQQ 2020-09-21 distribution corrected from Nasdaq in a separate versioned snapshot','Other ETF dividend completeness not independently verified','Survivor-selected universe','Mean dollar-volume filter and share capacity depend on unverified volume convention','Candidate roster adopted for trial but not team freeze'],
       'no_future_price':True,'holdout_evaluations':0,'results':results}

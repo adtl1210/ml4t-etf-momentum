@@ -91,9 +91,9 @@ def main():
       'candidate_universe':receipt['universe'],'candidate_receipt_sha256':hashfile(BASE/'correction_receipt.json'),
       'inputs':{p.name:hashfile(p) for p in [panel_path,features_path]},'fold_file_sha256':hashfile(REPO/'results/m1_v3/tables/folds.csv'),
       'engine_reference':'isolated copy of ce95dac, modified dividend ledger; not published or independently reviewed',
-      'pay_dates_sha256':hashfile(pay_path),'pay_date_coverage':{'validated_events':115,'unvalidated_events':1329},
+      'pay_dates_sha256':hashfile(pay_path),'pay_date_coverage':{'validated_events':pay_receipt['included_events'],'unvalidated_events':pay_receipt['not_covered_events']},
       'vol_training':thresholds,'max_target':.2,'fee_bps_per_side':5,'kill':'strict latched old midterm 5/10/15/20; no restart',
-      'data_limitations':['Yahoo historical OHLC/volume unit and point-in-time vintage not verified','Only matched validated pay dates released; remaining 1329/1444 candidate events lack verified pay dates and stay restricted','QQQ 2020-09-21 distribution corrected from Nasdaq in a separate versioned snapshot','Other ETF dividend completeness not independently verified','Survivor-selected universe','Mean dollar-volume filter and share capacity depend on unverified volume convention','Candidate roster adopted for trial but not team freeze'],
+      'data_limitations':['Yahoo historical OHLC/volume unit and point-in-time vintage not verified',f"Only matched validated pay dates released; remaining {pay_receipt['not_covered_events']}/{pay_receipt['all_vendor_positive_events']} candidate events lack verified pay dates and stay restricted",'QQQ 2020-09-21 distribution corrected from Nasdaq in a separate versioned snapshot','Other ETF dividend completeness not independently verified','Survivor-selected universe','Mean dollar-volume filter and share capacity depend on unverified volume convention','Candidate roster adopted for trial but not team freeze'],
       'no_future_price':True,'holdout_evaluations':0,'results':results}
     (OUT/'receipt.json').write_text(json.dumps(metadata,indent=2)+'\n')
     print(json.dumps(results,indent=2),flush=True)

@@ -1,0 +1,79 @@
+{
+  "created_utc": "2026-12-04T15:23:48.209093+00:00",
+  "status": "RECONCILED_PARTIAL_NOT_PIT_CERTIFIED",
+  "source": "docs/final_project/evidence/m2_20261204/pay_dates_20.csv",
+  "source_sha256": "f4bc341987236195fd00c2c2f6ef61d008d97c22f757c217f917978816362e22",
+  "corrected_panel_sha256": "d09a7ef2a4abe2f125e1a92d0a72a50a25599b70efec9cb94e60f120febc36e5",
+  "pay_dates_sha256": "9b9190d61e4302c1520e6b297bb6eb03d845b4b0d8e45c0c8b8eaf3873306a11",
+  "included_events": 1255,
+  "included_by_symbol": {
+    "IJH": 71,
+    "IWB": 73,
+    "IWD": 72,
+    "IWF": 73,
+    "IWM": 72,
+    "IWN": 72,
+    "IYR": 72,
+    "MDY": 69,
+    "QQQ": 46,
+    "SPY": 69,
+    "XLB": 71,
+    "XLE": 72,
+    "XLI": 71,
+    "XLK": 68,
+    "XLP": 70,
+    "XLU": 71,
+    "XLV": 72,
+    "XLY": 71
+  },
+  "all_vendor_positive_events": 1444,
+  "not_covered_events": 189,
+  "not_covered_by_symbol": {
+    "IJH": 1,
+    "MDY": 2,
+    "QQQ": 30,
+    "SPY": 3,
+    "VTV": 72,
+    "VUG": 72,
+    "XLB": 1,
+    "XLE": 1,
+    "XLI": 1,
+    "XLK": 1,
+    "XLP": 2,
+    "XLU": 1,
+    "XLV": 1,
+    "XLY": 1
+  },
+  "excluded_review": [
+    {
+      "symbol": "MDY",
+      "ex_date": "2023-12-15",
+      "reason": "outside_development_payment_scope"
+    },
+    {
+      "symbol": "QQQ",
+      "ex_date": "2023-12-27",
+      "reason": "outside_development_payment_scope"
+    },
+    {
+      "symbol": "SPY",
+      "ex_date": "2006-06-16",
+      "reason": "invalid_date_order"
+    },
+    {
+      "symbol": "SPY",
+      "ex_date": "2023-12-15",
+      "reason": "outside_development_payment_scope"
+    }
+  ],
+  "assumptions": [
+    "source historical reconciliation only, not pay-date knowledge timestamp certification",
+    "amount agreement tolerance <=0.001 USD/share in vendor units",
+    "unit factor x2 for XLB XLE XLK XLU XLY inferred from issuer/vendor ratios (post-2023 split back-adjustment), not an issuer notice",
+    "release first modeled session on/after valid pay date",
+    "unknown or unvalidated pay dates retained as restricted receivables",
+    "events with payment after 2023 kept restricted at development end",
+    "VTV VUG and QQQ before 2012-06 have no free independent source and stay restricted",
+    "No 2024+ price or holdout evaluated"
+  ]
+}
