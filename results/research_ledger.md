@@ -247,3 +247,71 @@ On 1 December the same operator ran exploratory Rule-only 20-ETF development acc
 On 2 December the same operator relocated the prototype scripts to project-relative paths and replayed the already-seen development snapshot on the same Mac: 13/13 account/decision CSVs matched byte-for-byte with the earlier corrected, restricted-dividend diagnostic. This is not an independent M4/M5 run or Windows verification. Synthetic helper tests include 10 data/account/comparator, 14 adaptive risk/recovery and 3 in-memory fingerprint tests on the Mac; prototypes do not form a completed trading system. User decisions remain pending on recovery after partial fills and after reaching 100%.
 
 TEJ NEXT login succeeded but the U.S. tab returned no visible dataset in this session; cause not established. LSEG connector required reauthentication and the coordinator reported no usable LSEG account. The Windows/Mac LightGBM divergence remains unresolved. No team freeze, independent rerun, or new 2024–2025 holdout evaluation has been performed. The individual exposure attestations and earlier data-exposure scope remain unresolved. Do not treat 2024–2025 as certified pristine or open it before the required gates.
+
+---
+
+## M3 independent rules and timing review — recorded 2026-12-07 14:19 UTC
+
+- **Reviewer:** M3 (rules and decision ledger)
+- **Review date:** 2026-12-07 (recorded 2026-12-07 14:19:40 UTC; no earlier entry backdated)
+- **Scope:** Static audit of Draft PR #18 code, prototypes, and configuration (`setup.yaml`, `src/etfmom/*`, `experiments/final_20261202/*`, `experiments/final_risk_prototype/*`, `experiments/final_m1_development/*`, and `docs/final_project/*`).
+
+### Rule-by-Rule Verification & Lookahead Audit (t-1 vs. t)
+
+*(Timing convention: Decisions are evaluated using market closes and account values known at the end of day `t`, and trades can execute no earlier than the next market open `t+1`. Thus, day `t` close is `t-1` information relative to `t+1` execution.)*
+
+1. **95% Recovery Rule**
+   - **What it does & where it lives:** Checks at month-end whether every ETF chosen in the prior recovery decision has reached at least 95% of its frozen dollar target before allowing the portfolio to step up from 25% → 50% → 100% (`experiments/final_risk_prototype/recovery_ramp.py`, lines 10–34 and 104–128; `experiments/final_m1_development/adaptive_account.py`, lines 116–118 and 133–134). An empty target list never counts as completed.
+   - **Lookahead check (`t-1` vs. `t`):** Strictly causal in the prototype — it compares shares already held against day `t` closing prices to set targets for `t+1` open, using no future prices.
+   - **Integration status:** **Synthetic prototype only** (`adaptive_account.py` requires `synthetic=True`). It is **not integrated** into the main backtest engine (`src/etfmom/backtest.py` or `experiments/final_20261202/paydate_engine/etfmom/backtest.py`).
+
+2. **Cancellation of Remaining Buy Orders**
+   - **What it does & where it lives:** Once all recovery targets reach at least 95% at month-end, any unfilled buy shares left over from the prior recovery target are canceled while sell orders remain intact (`experiments/final_risk_prototype/recovery_ramp.py`, lines 120–127; called in `experiments/final_m1_development/adaptive_account.py`, lines 117–118, alongside general buy blocks at lines 132 and 140). Because the simulator tracks desired share counts rather than live broker tickets, cancellation works by lowering the desired share count to current holdings.
+   - **Lookahead check (`t-1` vs. `t`):** Strictly causal — evaluated at month-end close `t` before placing next-open (`t+1`) orders.
+   - **Integration status:** **Synthetic prototype only**. The main backtest engine (`src/etfmom/backtest.py`, lines 74–85) does not have 95% buy cancellation; it only overwrites targets monthly or blocks buys during a permanent risk latch.
+
+3. **Waiting / Cooldown Period (3 Calendar Months)**
+   - **What it does & where it lives:** When account drawdown reaches the active no-buy threshold (e.g., 15% in Candidate A), new purchases are blocked and a 3-calendar-month timer starts; re-entry can only be evaluated at the first month-end on or after that 3-month date (`experiments/final_risk_prototype/risk_calibration.py`, lines 174–221; called daily in `experiments/final_m1_development/adaptive_account.py`, lines 110–114). Staying in drawdown does not restart the clock every day.
+   - **Lookahead check (`t-1` vs. `t`):** Strictly causal — drawdown is measured from day `t` closing portfolio value to decide `t+1` open restrictions.
+   - **Integration status:** **Synthetic prototype only**. It conflicts with the current main engine and `setup.yaml` (line 74), which enforce a permanent, non-recoverable risk latch (`src/etfmom/kill_switch.py`, lines 18–38).
+
+4. **Recovery Signal (SPY Trend/Momentum Gate & 25% → 50% → 100% Ramp)**
+   - **What it does & where it lives:** After the 3-month wait ends and drawdown falls below the no-buy threshold, buying resumes only if SPY is above its 200-day moving average and has positive 63-day total return (`experiments/final_risk_prototype/risk_calibration.py`, lines 182 and 219). Exposure then steps up monthly (25% → 50% → 100% → normal mode), pauses buying if the signal fails before completion, and restarts at 25% when the signal returns (`experiments/final_risk_prototype/recovery_ramp.py`, lines 51–101; combined multiplicatively with the volatility gate and drawdown halving in `experiments/final_m1_development/adaptive_account.py`, lines 115–123).
+   - **Lookahead check (`t-1` vs. `t`):** Causal helper definitions for SPY 63-day momentum, 200-day trend, and training-only 80th-percentile volatility exist (`src/etfmom/features.py`, lines 52 and 57; `src/etfmom/volatility_gate.py`, lines 11–28; `experiments/final_risk_prototype/risk_calibration.py`, lines 141–171). However, `adaptive_account.py` currently relies on pre-supplied synthetic flags rather than computing these indicators from real market data, so causal wiring still must be verified when integrated.
+   - **Integration status:** **Synthetic prototype only**; not connected to real data, nested cross-validation folds, or the main backtest engine.
+
+5. **20% Drawdown Stop (Hard Kill-Switch)**
+   - **What it does & where it lives:** Whenever portfolio drawdown from its all-time peak reaches or exceeds 20%, all buying is permanently halted and full liquidation is requested for the rest of the account run (subject to settled shares and daily 1% volume capacity). Implemented in both the main backtest engine (`src/etfmom/kill_switch.py`, lines 18–38; `src/etfmom/backtest.py`, lines 65, 85, and 96–98; `experiments/final_20261202/paydate_engine/etfmom/backtest.py`, lines 67, 95, and 106–108) and the adaptive prototype (`experiments/final_risk_prototype/risk_calibration.py`, lines 203–206; `experiments/final_risk_prototype/recovery_ramp.py`, lines 76–77; `experiments/final_m1_development/adaptive_account.py`, lines 109–125).
+   - **Lookahead check (`t-1` vs. `t`):** Strictly causal — triggered from the prior session's closing portfolio value (`t-1` close) before any next-open (`t`) trades occur.
+   - **Integration status:** **Integrated in the main backtest engine** (permanent latch version) and **present in the synthetic adaptive prototype**, though settlement delays and volume caps mean realized losses can exceed 20%.
+
+---
+
+### Open Ambiguities & Edge Cases (Questions for Instructor)
+
+1. **Outdated `setup.yaml` vs. Final-Project Prototype:** `setup.yaml` still specifies the midterm rules: 5 ETFs, top 2 at 50% each, permanent kill-switch with no recovery, and MAE-tuned models with 17 Ridge alphas and Optuna LightGBM (`setup.yaml`, lines 6–87 and 122–183). Meanwhile, PR #18 explores 20 ETFs, top 5 at 20% each, `TSMOM_full252`, RMSE-tuned simplified grids (`experiments/final_m1_development/fit_development_models.py`, lines 27–71), and Sharpe-selected A/B/C adaptive risk (`experiments/final_m1_development/calibrate_synthetic.py`, lines 12–44). Which specification is official for final grading, and should `setup.yaml` be formally updated?
+2. **Unintegrated Risk & Validation Pipeline:** The adaptive recovery logic only runs in `adaptive_account.py` (`synthetic=True`) and resets every 24 months in `calibrate_synthetic.py`, instead of preserving continuous account state across the 11 annual walk-forward folds. Can we treat the adaptive rules as proposed design only if full real-data integration is not completed before freeze?
+3. **Refreshing Targets When Recovery Is Incomplete:** When a prior recovery step fails to reach 95%, `adaptive_account.py` (lines 126–134) still overwrites the old frozen dollar targets with the new month's top-5 ETF picks and current portfolio value, conflicting with the 2 December decision to keep prior targets frozen (`docs/final_project/m1_recovery_decisions_20261202.md`, line 10). How should ETF rotation interact with an unfinished recovery ramp?
+4. **Empty Eligible List During Active Recovery:** If month `k` had valid ETFs that hit 95% by month `k+1`, but month `k+1` has zero eligible ETFs (`decisions[day] = {}`), the prototype still advances the recovery multiplier at month `k+1` and then stalls indefinitely at month `k+2` because the new target list is empty (`adaptive_account.py`, lines 117–134). Should an empty monthly selection pause advancement immediately?
+5. **Price Moves Distorting the 95% Completion Check:** Checking `held shares × closing price >= 95% of frozen dollar target` (`recovery_ramp.py`, lines 10–34) means a 100%-filled order can fail the 95% test if prices dip >5%, while an 80%-filled order can pass if prices rally >19% (canceling the remaining buy). Also, when high-volatility + drawdown halving + 25% recovery combine (`mult = 0.0625`, or 1.25% per ETF), whole-share rounding and fee-adjusted position caps can leave >5% shortfalls. Should completion check filled share counts or closing market value?
+6. **3-Month Calendar Date vs. 3 Monthly Rebalances:** Adding 3 calendar months (`risk_calibration.py`, lines 214–218) can miss a month-end trading session by 1–2 days around February or weekends (e.g., triggering on Nov 29 sets `wait_end` to Feb 29, which misses the Feb 28 trading close and forces a ~4-month wait). Should cooldown count **3 month-end rebalances** instead of exact calendar dates?
+7. **High-Volatility Regime Relaxing No-Buy Thresholds (Candidates B & C):** In Candidates B and C, entering high volatility raises the no-buy threshold (e.g., 12% → 18% in B; `risk_calibration.py`, lines 10–14). This allows an account stuck in `no_buy` at 14% drawdown to **exit** `no_buy` precisely when volatility spikes, and re-enter `no_buy` when volatility calms down (`test_adaptive_account.py`, lines 81–93). Is this intended?
+8. **Zero-Interest Cash Trap Without Peak Reset:** Because cash earns 0% (`cash_rate = 0`) and the high-water mark never resets (`adaptive_account.py`, line 109), an account that sits mostly in cash while drawdown exceeds the no-buy threshold (e.g., ≥15% in Candidate A) can never recover below the threshold to resume buying (`docs/final_project/adaptive_risk_draft_en.md`, line 27). Should a peak reset or partial-cash rule apply, or is permanent cash after deep drawdown acceptable?
+9. **Daily vs. Monthly Gate Checks & Mid-Month Signal Loss:** `adaptive_account.py` checks the volatility regime daily (lines 110, 123, 138) instead of only at month-end, whereas `recovery_ramp.py` (lines 86–87) ignores mid-month loss of the SPY recovery signal, letting capacity-delayed buys continue until month-end. Which cadence should govern each control?
+10. **Settlement Lag, Restricted Dividends, & Exact Boundary Rounding:** `adaptive_account.py` (line 72) omits the May 2024 T+1 settlement transition present in `src/etfmom/backtest.py` (line 15, which itself lags one extra session relative to open-to-open settlement). In addition, unreleased dividend receivables remain locked inside NAV, artificially dampening measured drawdown over multi-year runs, and `drawdown >= 0.20` (`risk_calibration.py`, line 205) lacks the floating-point boundary protection used in `StrictKillSwitch` (`nav <= peak * 0.80`).
+
+---
+
+### Holdout Boundary & Member Confirmation Log
+
+- **Holdout status confirmation:** M3 verifies that **no 2024–2025 holdout data was opened, read, or evaluated** during this rules and configuration audit (`holdout_evaluations: 0`). All code checks used static source inspection and synthetic-only specifications, and no new model or backtest run was executed.
+- **Required team sign-off before any freeze or holdout run:** Because Git history alone cannot verify what each teammate viewed locally, all five members must individually confirm below whether they have accessed or evaluated any 2024–2025 prices, returns, or strategy outcomes.
+
+| Member | Role | Viewed 2024–2025 raw prices/returns? (Yes/No) | Ran or viewed 2024–2025 strategy results? (Yes/No) | Notes / Exceptions Disclosed | Date & Initials |
+|---|---|---|---|---|---|
+| M1 | Model & Backtest (Coordinator) | Pending | Pending | | |
+| M2 | Data & Features | Pending | Pending | Prior Oct/Nov download & ratio disclosures recorded in Entries 5 & 8 above | |
+| M3 | Rules & Decision Ledger | No | No (0 holdout evaluations) | Static code/config audit only | 2026-12-07 / M3 |
+| M4 | Evaluation & Independent Rerun | Pending | Pending | | |
+| M5 | Written Report & Presentation | Pending | Pending | | |
+
