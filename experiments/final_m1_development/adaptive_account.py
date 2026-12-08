@@ -117,6 +117,7 @@ def simulate(daily, decisions, market, *, candidate='A', fee_bps=5., initial_nav
                  is_month_end=day in decisions,spy_above_ma200=info['above_ma200'],spy_mom63_positive=info['mom63_positive'])
         latched=no_buy.trigger_date is not None and not released
         signal=info['above_ma200'] and info['mom63_positive']; achieved=None; canceled={}
+        target_before=dict(prior_target)
         held={s:qty(s) for s in names}; marks={s:held[s]*cl[s] for s in names}
         if (day in decisions and ramp.phase in {'ACTIVE','FULL_PENDING'} and signal and not latched and not no_buy.hard_stopped):
             # An empty new eligible universe cannot advance the ramp, even if
@@ -149,7 +150,9 @@ def simulate(daily, decisions, market, *, candidate='A', fee_bps=5., initial_nav
         if not action.allow_buys: desired={s:min(desired[s],held[s]) for s in names}
         events.append({'date':day,'phase':ramp.phase,'reason':action.reason,'dd':dd,'no_buy':latched,
                        'hard_stop':no_buy.hard_stopped,'recovery_mult':action.target_multiplier,
-                       'canceled_buys':dict(canceled),'achieved':achieved,'triggered':latched and not previous_latched})
+                       'canceled_buys':dict(canceled),'achieved':achieved,'triggered':latched and not previous_latched,
+                       'previous_recovery_target_usd':target_before,'new_recovery_target_usd':dict(prior_target),
+                       'desired_shares_next_open':dict(desired)})
         history.append({'date':day,'nav':value,'cash':cash,'receivables':sum(v for _,v in receivables),
                         'dividend_claim':claims,'position_value':sum(marks.values()),'gross':sum(marks.values())/value,
                         'cost':day_cost,**{f'shares_{s}':held[s] for s in names}})

@@ -1,6 +1,6 @@
 # Holdout readiness assessment — 8 December 2026
 
-**Assessment: NOT READY.** The coordinator requests completion today. This assessment uses existing development artifacts, PR descriptions, the M3 ledger review and synthetic tests. It does not assert a team freeze, a pristine holdout or a new holdout evaluation. No 2024–2025 market data were read for this assessment. Operator: M1/coordinator with AI; checks below are not independent M4/M5 verification.
+**Assessment: NOT READY.** The coordinator requested completion today, then clarified the presentation/submission is on 15 December. This assessment uses existing development artifacts, PR descriptions, the M3 ledger review and synthetic tests. It does not assert a team freeze, a pristine holdout or a new holdout evaluation. No 2024–2025 market data were read for this assessment. Operator: M1/coordinator with AI; checks below are not independent M4/M5 verification.
 
 ## Repository and team evidence
 
@@ -16,7 +16,7 @@ When a recovery step has not met its 95% completion condition and the new monthl
 
 ## Work performed today
 
-In a separate synthetic working copy of PR #18, the prototype was changed to block advancement when the current month has no eligible ETF, even if prior targets were met. A hard-stop comparison on NAV versus 80% of peak was added to avoid a floating-point miss at exactly 20%. Added tests exercise both cases: 12 synthetic account/calibration tests and 23 risk/recovery tests passed on this Mac. This is a prototype fix, not integration into the actual backtest, formal M3 signoff, or an independent rerun. Prior experiment outputs and existing `setup.yaml` are untouched.
+In a separate synthetic working copy of PR #18, the prototype was changed to block advancement when the current month has no eligible ETF, even if prior targets were met. A hard-stop comparison on NAV versus 80% of peak was added to avoid a floating-point miss at exactly 20%. Added tests exercise both cases and the coordinator's changed-selection decision: 13 synthetic account/calibration tests and 23 risk/recovery tests passed on this Mac. This is a prototype fix, not integration into the actual backtest, formal M3 signoff, or an independent rerun. Prior experiment outputs and existing `setup.yaml` are untouched.
 
 ## Remaining gates
 

@@ -129,3 +129,21 @@ class ReviewRegressionTests(unittest.TestCase):
     self.assertTrue(result['events'][1]['hard_stop'])
     after=result['trades'][result['trades'].date>days[1]]
     self.assertTrue((after.side=='SELL').all())
+
+ def test_unfilled_recovery_refreshes_targets_but_preserves_level(self):
+    days=pd.bdate_range('2020-01-31','2020-08-31'); names=['SPY','A','B','C','D','F']; rows=[]
+    for i,d in enumerate(days):
+        for s in names:
+            price=84. if 1<=i<=5 else 100.
+            rows.append({'date':d,'ticker':s,'open':100. if i==1 else price,'close':price,
+                         'distribution':0.,'adv20_shares':100. if d>=pd.Timestamp('2020-05-29') else 1_000_000.})
+    market={d:{'vol':.1,'q80':.2,'above_ma200':True,'mom63_positive':True} for d in days}
+    ends=pd.Series(days,index=days).groupby(days.to_period('M')).max()
+    dec={d:{s:.2 for s in names if s!='F'} for d in ends}
+    dec[pd.Timestamp('2020-05-29')]={s:.2 for s in names if s!='D'}
+    result=simulate(pd.DataFrame(rows),dec,market,synthetic=True)
+    event=next(e for e in result['events'] if e['date']==pd.Timestamp('2020-06-30'))
+    self.assertEqual((event['reason'],event['recovery_mult']),('hold_until_target_achieved',.25))
+    self.assertIn('F',event['previous_recovery_target_usd'])
+    self.assertNotIn('F',event['new_recovery_target_usd'])
+    self.assertEqual(event['desired_shares_next_open']['F'],0)
