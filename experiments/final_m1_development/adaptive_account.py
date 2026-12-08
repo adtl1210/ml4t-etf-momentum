@@ -15,6 +15,17 @@ from recovery_ramp import RampState, step as ramp_step, settle_recovery_target
 from risk_calibration import NoBuyState, no_buy_step, thresholds
 
 
+def conservative_settlement_lag(day):
+    """Legacy next-open convention: release one session after T+n settlement.
+
+    The return value is a session-index offset for the simulator, not a
+    statement about actual broker cash availability. 2024+ calendar-only
+    checks are permitted; market data for that period remain prohibited.
+    """
+    day = pd.Timestamp(day)
+    return 4 if day < pd.Timestamp('2017-09-05') else (3 if day < pd.Timestamp('2024-05-28') else 2)
+
+
 def simulate(daily, decisions, market, *, candidate='A', fee_bps=5., initial_nav=100_000., synthetic=False):
     """Run invented daily bars. Mark close and create orders for next open.
 
@@ -69,7 +80,6 @@ def simulate(daily, decisions, market, *, candidate='A', fee_bps=5., initial_nav
     ramp=RampState(phase='NORMAL',multiplier=1.); prior_target={}; history=[]; trades=[]; events=[]
     def qty(symbol): return sum(lot['qty'] for lot in lots[symbol])
     def nav(prices): return cash + claims + sum(v for _,v in receivables) + sum(qty(s)*prices[s] for s in names)
-    def settlement_lag(day): return 4 if day<pd.Timestamp('2017-09-05') else 3
     for idx, rawday in enumerate(days):
         day=pd.Timestamp(rawday); bars=groups[day]; op={s:float(bars[s].open) for s in names}; cl={s:float(bars[s].close) for s in names}
         remaining=[]
@@ -95,7 +105,7 @@ def simulate(daily, decisions, market, *, candidate='A', fee_bps=5., initial_nav
                 if amount<=0: continue
                 notional=amount*op[symbol]; cost=notional*fee_rate; day_cost+=cost; volume_used[symbol]+=amount
                 if side=='BUY':
-                    cash-=notional+cost;lots[symbol].append({'qty':amount,'due':idx+settlement_lag(day)})
+                    cash-=notional+cost;lots[symbol].append({'qty':amount,'due':idx+conservative_settlement_lag(day)})
                 else:
                     left=amount
                     for lot in lots[symbol]:
@@ -103,7 +113,7 @@ def simulate(daily, decisions, market, *, candidate='A', fee_bps=5., initial_nav
                         take=min(left,lot['qty']);lot['qty']-=take;left-=take
                         if left==0: break
                     lots[symbol]=[x for x in lots[symbol] if x['qty']]
-                    receivables.append((idx+settlement_lag(day),notional-cost))
+                    receivables.append((idx+conservative_settlement_lag(day),notional-cost))
                 trades.append({'date':day,'ticker':symbol,'side':side,'shares':amount,'notional':notional,'cost':cost})
         if abs(nav(op)-(open_nav-day_cost))>1e-6 or cash < -1e-7: raise AssertionError('accounting identity')
         value=nav(cl);peak=max(peak,value); dd=1-value/peak

@@ -22,6 +22,8 @@ Later on 8 December, an explicitly post-observation development experiment conne
 
 A same-operator Mac local-clone replay matched 4/4 account files byte-for-byte. Two additional synthetic checks matched the new and old account engines for calm scenarios including partial fills, rebalancing, fees and restricted dividends. These are narrow checks, not independent M4/M5, cross-platform or full risk-state validation; 17 development tests and 23 risk tests pass locally.
 
+An additional synthetic calendar-only test and helper now handle the legacy engine's 2024-05-28 T+1 regime boundary. Its modeled next-open release remains deliberately one session later than T+n settlement, consistent with the earlier engine; this is a conservative simulation convention, not a verified broker rule. The account still refuses 2024+ market data and real holdout integration remains open. The synthetic development test suite now has 18 passing tests, with 23 risk tests.
+
 ## Remaining gates
 
 1. **Exposure:** M3's ledger identifies prior M2 raw-data/adjusted-ratio exposure and has pending individual confirmations. On 8 December the coordinator said they are not sure whether all five individually confirmed. Obtain the actual statements; if exposure cannot be reconstructed, disclose uncertainty and ask the professor how to label the evaluation. Do not claim all holdout prices were never accessed.

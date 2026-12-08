@@ -147,3 +147,10 @@ class ReviewRegressionTests(unittest.TestCase):
     self.assertIn('F',event['previous_recovery_target_usd'])
     self.assertNotIn('F',event['new_recovery_target_usd'])
     self.assertEqual(event['desired_shares_next_open']['F'],0)
+
+ def test_conservative_settlement_regime_calendar_only(self):
+    from adaptive_account import conservative_settlement_lag
+    self.assertEqual(conservative_settlement_lag('2017-09-01'),4)
+    self.assertEqual(conservative_settlement_lag('2017-09-05'),3)
+    self.assertEqual(conservative_settlement_lag('2024-05-24'),3)
+    self.assertEqual(conservative_settlement_lag('2024-05-28'),2)
