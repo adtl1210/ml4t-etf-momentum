@@ -2,6 +2,39 @@
 
 > **Final project working material (2 December):** See [current team assignments, exploratory 20-ETF work, and limitations](docs/final_project/README.md). The midterm 5-ETF instructions and results below remain historical; the revised adaptive-risk/ML system and independent final validation are not yet complete.
 
+## Final project: rebuild the 20-ETF development data (from the repo root)
+
+**Status (8 December 2026):** the 20-ETF snapshot below is a development candidate, not yet frozen; the one-command final pipeline and headline table are still being written by M1 (task M1-03 in `docs/ML4T_Phan_cong_v4.xlsx`). The 2024–2025 holdout is locked. Data stay outside Git (`outputs/`, Yahoo terms).
+
+```bash
+python -m venv .venv
+```
+Activate it (`.venv\Scripts\activate` on Windows, `source .venv/bin/activate` on macOS/Linux), then:
+```bash
+python -m pip install -r requirements.txt
+python experiments/final_20261202/download_audit.py
+python experiments/final_20261202/probe_replacements.py
+python experiments/final_20261202/probe_replacements_round2.py
+python experiments/final_20261202/stage_backup_candidate.py
+python experiments/final_20261202/create_qqq_corrected_snapshot.py
+python experiments/final_20261202/build_verified_paydates.py
+python -m unittest discover -s experiments/final_20261202
+```
+
+1. **Download (2006-01-01 to 2023-12-29 only).** The first three scripts download the 20 original tickers and the backups into `outputs/m2_final_20261201/`. They drop `Adj Close`, check every XNYS session and write `access_audit.json` with hashes. They refuse to overwrite an existing download.
+2. **Candidate universe.** `stage_backup_candidate.py` replaces RSP→IWB, IJR→IWN, IJK→VUG and XLF→VTV. `create_qqq_corrected_snapshot.py` adds the QQQ 2020-09-21 distribution that Yahoo misses, by editing that one row, and builds `FINAL_DEV_CANDIDATE_QQQ_CORRECTED_NOT_FROZEN/panel_corrected.parquet` and `features_monthly_corrected.parquet`.
+3. **Payable dates.** `build_verified_paydates.py` builds the verified payable dates (1,255 of 1,444 events). They are used only in the sensitivity run; the primary accounting keeps all dividends restricted.
+4. **Check that your data equal the team's.** Run the commands below. Every table must report `IDENTICAL_VALUES` or `EQUAL_TO_12_SIGNIFICANT_DIGITS`. Byte hashes of Parquet files differ across pandas/pyarrow versions, so compare content, not bytes. A new download can differ if Yahoo revised history; then `DIFFERENT` names the changed columns.
+   ```bash
+   python experiments/final_20261202/content_fingerprint.py outputs/m2_final_20261201/FINAL_DEV_CANDIDATE_QQQ_CORRECTED_NOT_FROZEN/panel_corrected.parquet outputs/m2_final_20261201/FINAL_DEV_CANDIDATE_QQQ_CORRECTED_NOT_FROZEN/features_monthly_corrected.parquet outputs/m2_final_20261201/FINAL_DEV_CANDIDATE_QQQ_CORRECTED_NOT_FROZEN/raw_development/QQQ_2006_2023.csv --output my_fingerprint.json
+   python experiments/final_20261202/content_fingerprint.py --compare docs/final_project/evidence/m2_20261208/content_fingerprint_m2.json my_fingerprint.json
+   ```
+5. **Holdout (after the team freeze only).** `experiments/final_20261202/download_holdout_20.py` downloads 2024–2025 once. It refuses to run without a freeze record approved by M1 and M3, the tagged freeze commit, matching development hashes and an exact confirmation sentence. See `docs/final_project/m2_final_data_status_20261208.md`.
+
+Data issues and their bias direction: `docs/final_project/m2_final_data_status_20261208.md`. Feature definitions and checks: `docs/report/section3_4_draft.md`.
+
+## Midterm (historical, 5 ETFs)
+
 ML4T midterm project (five team members). Each month, hold at most two of five ETFs (SPY, QQQ, IEF, TLT, GLD) chosen by a momentum rule, Ridge or LightGBM; halve exposure when SPY volatility is high. Question: do the ML models select better than the momentum rule, after costs and an honest walk-forward evaluation?
 
 **Status (10 November 2026):** development run (validation 2013–2023) complete; the selection rule keeps the **Rule** baseline. Reproducibility of the LightGBM rows is still open (see `docs/audits/`), so there is no freeze yet. No model, metric or backtest has been evaluated on the 2024–2025 holdout (`holdout_evaluations: 0`); M2 reports an earlier price request through 2025 that displayed only 2007 rows, and later issuer distribution exposure; the extent of analyst exposure requires audit in `results/research_ledger.md`.

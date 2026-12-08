@@ -310,8 +310,36 @@ TEJ NEXT login succeeded but the U.S. tab returned no visible dataset in this se
 | Member | Role | Viewed 2024–2025 raw prices/returns? (Yes/No) | Ran or viewed 2024–2025 strategy results? (Yes/No) | Notes / Exceptions Disclosed | Date & Initials |
 |---|---|---|---|---|---|
 | M1 | Model & Backtest (Coordinator) | Pending | Pending | | |
-| M2 | Data & Features | Pending | Pending | Prior Oct/Nov download & ratio disclosures recorded in Entries 5 & 8 above | |
+| M2 | Data & Features | No | No (0 holdout evaluations) | Prior Oct/Nov download & ratio disclosures recorded in Entries 5 & 8 above; further exceptions in the M2 entry of 2026-12-08 below | 2026-12-08 / M2 |
 | M3 | Rules & Decision Ledger | No | No (0 holdout evaluations) | Static code/config audit only | 2026-12-07 / M3 |
 | M4 | Evaluation & Independent Rerun | Pending | Pending | | |
 | M5 | Written Report & Presentation | Pending | Pending | | |
 
+
+---
+
+## M2 holdout confirmation, temporary file and final data tasks — recorded 2026-12-08 15:09 UTC
+
+- **Author:** M2 (data and features), prepared with an AI assistant on M2's Windows machine. Nothing below is backdated.
+
+### Individual holdout confirmation (M2)
+
+M2 states: **No**, M2 has not viewed 2024–2025 prices or returns, and **No**, M2 has not run or viewed any 2024–2025 strategy result (backtest, Sharpe, IC or other metric). M2's row in the confirmation table above was filled in on this date. Known exceptions, none of which fed a model, metric, backtest or selection:
+
+1. Entry 8: the 27 October notebook requested prices through 2025-12-31 and displayed only January 2007 rows.
+2. `Adj Close / Close` ratios on 2023-12-29 published in the midterm material summarise distributions paid after 2023 (Exposures section of the 6 November entry).
+3. The 4 December distribution reconciliation parsed issuer and Nasdaq files in memory; those files also list post-2023 distributions, which were filtered out by ex-date before 2024 and not printed. Three December 2023 distributions pay in January 2024 (payable dates of development dividends, not holdout prices).
+4. For XLB, XLE, XLK, XLU and XLY, issuer per-share distributions are about twice Yahoo's, which implies a post-2023 2-for-1 split that Yahoo applied backwards to 2006–2023 levels (PR #19). The development snapshot therefore carries this one piece of post-2023 corporate-action information.
+
+### `data/raw/etf_prices.csv` (open item from the 6 November entry)
+
+M2 does not know what this file contained. It was seen in a directory listing on 2026-10-28, removed minutes later, never opened, never committed, and not referenced by any code. Its contents cannot be reconstructed; it is recorded as **unknown**. No model, metric, backtest or selection used it.
+
+### Final-project data tasks performed today (development only)
+
+- `experiments/final_20261202/content_fingerprint.py` (+5 synthetic tests): value-level hashes of a table, independent of file bytes. M2's candidate panel, monthly features and corrected QQQ file are fingerprinted in `docs/final_project/evidence/m2_20261208/content_fingerprint_m2.json`. M1 runs the same tool on the files used by the 8 December runs (panel `18a7f9…`) so the team can confirm one snapshot without exchanging data.
+- `experiments/final_20261202/download_holdout_20.py` (+7 synthetic tests): one-shot holdout downloader for the 20-ETF universe. It refuses to touch the network unless a freeze record approved by M1 and M3 exists, the checkout is the tagged freeze commit with no changes, the development files match the frozen hashes and an exact confirmation sentence is given; it reserves its single use on disk before any request. **It was not run against the vendor; no 2024–2025 data were requested or read.** `scripts/download_holdout.py` (midterm lock) is unchanged.
+- `experiments/final_20261202/m2_feature_triage.py` (+2 synthetic tests): descriptive single-feature IC triage on decisions whose label ends before 2013-01-31 (first outer decision), Newey–West 95% intervals. Run once on the candidate snapshot (`docs/final_project/evidence/m2_20261208/feature_triage_pre2013.json`): no feature's interval excludes zero; the Rule's 12-1 momentum has mean IC −0.012; three market-state features are not rankable. **Recorded as a description, not a selection step: no feature was dropped or chosen from it.** It was run after the 2013–2023 development results had been observed.
+- `docs/final_project/m2_final_data_status_20261208.md`: snapshot reconciliation, open data issues with bias direction, and the holdout download procedure. README and a draft of report Sections 3 and 4 (`docs/report/section3_4_draft.md`) were updated accordingly.
+
+Limits: same machine and operator as the earlier M2 work, not an independent review; the snapshot is not yet accepted by M1 or frozen; no holdout evaluation exists (`holdout_evaluations: 0`).
