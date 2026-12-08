@@ -1,0 +1,22 @@
+{
+  "created_utc": "2026-12-08T08:13:40.332729+00:00",
+  "classification": "POST_OBSERVATION_EXPLORATORY_NOT_FROZEN",
+  "holdout_used": false,
+  "scope": "SPY buy-and-hold and monthly equal-weight 20, compared on Rule20 candidate A account dates; no benchmark overlays",
+  "cost": "5 bps per filled side",
+  "cash_rate": 0,
+  "dividends": "all restricted from buying power",
+  "inputs": {
+    "panel_corrected.parquet": "18a7f9fa4d786edacadd269d5acb4688feb5282a6fd2e7d6bb246de2b71d4cba",
+    "rule_receipt": "470eaade0d59fb0d16176b6f51afce297bcbe0836ad03fdb8ef9ebe400e14b35",
+    "decision_summary.csv": "31f84de31c085d3946013f27235b0e0d79ea3386813cfc62850b53bd168d39f4"
+  },
+  "code_sha256": "b9bdae6ca037a9d0c03f28027b9bb03951c1339a07f45444c252f0744b9db1af",
+  "limits": [
+    "Previously observed development results; not an untouched test",
+    "Different account engines; implementation parity must be independently checked",
+    "No risk matching",
+    "Restricted dividends are not a conventional reinvested total-return benchmark",
+    "Candidate universe and data not PIT certified"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "created_utc": "2026-12-08T08:13:43.617388+00:00",
+  "classification": "POST_OBSERVATION_EXPLORATORY_NOT_FROZEN",
+  "holdout_used": false,
+  "metrics": {
+    "Rule20_candidate_A": {
+      "sessions": 2728,
+      "end_nav": 170337.4511292593,
+      "cagr_252": 0.050430587214042255,
+      "daily_sharpe_252_cash0": 0.5413235303425326,
+      "max_drawdown": 0.16726029846934332,
+      "mean_gross": 0.6214660798023166,
+      "total_cost": 3852.4562238969806
+    },
+    "SPY_buyhold": {
+      "sessions": 2728,
+      "end_nav": 338402.6505270233,
+      "cagr_252": 0.11919725749954568,
+      "daily_sharpe_252_cash0": 0.7983335107615485,
+      "max_drawdown": 0.3081496126548613,
+      "mean_gross": 0.9306537435034942,
+      "total_cost": 49.940472976684575
+    },
+    "EqualWeight20_monthly": {
+      "sessions": 2728,
+      "end_nav": 303696.6953854663,
+      "cagr_252": 0.10806586941612384,
+      "daily_sharpe_252_cash0": 0.7347323845588614,
+      "max_drawdown": 0.32730828698605763,
+      "mean_gross": 0.9288446803101278,
+      "total_cost": 128.4809878177643
+    }
+  },
+  "limits": [
+    "Previously observed development results; not an untouched test",
+    "Different account engines; implementation parity must be independently checked",
+    "No risk matching",
+    "Restricted dividends are not a conventional reinvested total-return benchmark",
+    "Candidate universe and data not PIT certified"
+  ]
+}

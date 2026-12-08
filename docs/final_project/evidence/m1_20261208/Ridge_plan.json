@@ -1,0 +1,34 @@
+{
+  "created_utc": "2026-12-08T08:21:49.646689+00:00",
+  "classification": "POST_OBSERVATION_EXPLORATORY_NOT_FROZEN",
+  "candidate": "A, fixed 5/10/15 thresholds plus recovery and hard 20% stop",
+  "strategy": "Ridge",
+  "start": "2013-01-31 close; first order next open",
+  "end": "2023-11-30 close; no forced liquidation",
+  "fee_bps_per_side": 5,
+  "cash_rate": 0,
+  "vol_warmup_policy": "exclude initial months before first valid 21-session volatility; any later missing training vol fails",
+  "dividends": "all gross claims restricted from buying power",
+  "initial_nav": 100000,
+  "holdout": "reject 2024+; no holdout input/evaluation",
+  "inputs": {
+    "panel_corrected.parquet": "18a7f9fa4d786edacadd269d5acb4688feb5282a6fd2e7d6bb246de2b71d4cba",
+    "decision_targets.csv": "88c982ff4c53a042194d1dae1e37282c54eab815b579ab87178efe4b2c302b5c",
+    "decision_summary.csv": "31f84de31c085d3946013f27235b0e0d79ea3386813cfc62850b53bd168d39f4",
+    "receipt.json": "0003c174e3f95284a90b7c8c20e96cfc2f02925cb5bfbffe464a377133152fe8",
+    "folds.csv": "18a242373d151879c7cd2045bc66707f9dd98fc417093c6cd45c3718654ffe05"
+  },
+  "code_sha256": {
+    "run_models_development.py": "8e9afbff9d101a41576795951622ac60f2cdeb89b77fd8c573c01b06f95f619e",
+    "development_account.py": "c583280b5122a0e7a03525fb7ab5795e1db564fcaaed922074c1f5d606273fbc"
+  },
+  "known_limitations": [
+    "Prior development results observed",
+    "User decisions and M3 review not a final freeze",
+    "20-ETF Yahoo snapshot retrospective and not PIT certified",
+    "candidate A fixed, no A/B/C optimization",
+    "prototype implementation not accepted or independently reproduced",
+    "gross distributions held outside buying power",
+    "not directly comparable to other periods or accounting conventions"
+  ]
+}

@@ -1,0 +1,486 @@
+[
+  {
+    "outer_year": 2013,
+    "inner_start": "2009-11-02",
+    "inner_end": "2011-10-31",
+    "inner_train_max_label_end": "2009-11-02",
+    "validation_first_decision": "2009-11-30",
+    "inner_q80": 0.27406395328812494,
+    "inner_q80_count": 44,
+    "inner_q80_start": "2006-02-28",
+    "inner_q80_end": "2009-09-30",
+    "outer_q80": 0.26734111889430434,
+    "outer_q80_count": 69,
+    "outer_q80_start": "2006-02-28",
+    "outer_q80_end": "2011-10-31",
+    "model_parameter": 60,
+    "candidate_results": {
+      "A": {
+        "sharpe": 1.1123698861286848,
+        "turnover": 15.056590778246905,
+        "end_nav": 118365.31758335247,
+        "max_drawdown": 0.09835678902495304,
+        "cost": 804.9355599184037,
+        "mean_cash": 0.5552902244401784
+      },
+      "B": {
+        "sharpe": 1.1123698861286848,
+        "turnover": 15.056590778246905,
+        "end_nav": 118365.31758335247,
+        "max_drawdown": 0.09835678902495304,
+        "cost": 804.9355599184037,
+        "mean_cash": 0.5552902244401784
+      },
+      "C": {
+        "sharpe": 1.1123698861286848,
+        "turnover": 15.056590778246905,
+        "end_nav": 118365.31758335247,
+        "max_drawdown": 0.09835678902495304,
+        "cost": 804.9355599184037,
+        "mean_cash": 0.5552902244401784
+      }
+    },
+    "chosen": "A",
+    "selection_reason": "ordered_tie"
+  },
+  {
+    "outer_year": 2014,
+    "inner_start": "2010-11-01",
+    "inner_end": "2012-10-31",
+    "inner_train_max_label_end": "2010-11-01",
+    "validation_first_decision": "2010-11-30",
+    "inner_q80": 0.2662283532648156,
+    "inner_q80_count": 56,
+    "inner_q80_start": "2006-02-28",
+    "inner_q80_end": "2010-09-30",
+    "outer_q80": 0.2561374830554203,
+    "outer_q80_count": 81,
+    "outer_q80_start": "2006-02-28",
+    "outer_q80_end": "2012-10-31",
+    "model_parameter": 60,
+    "candidate_results": {
+      "A": {
+        "sharpe": -0.08653356735682216,
+        "turnover": 11.506351898977007,
+        "end_nav": 97927.86347056023,
+        "max_drawdown": 0.15657211746225574,
+        "cost": 585.9806981883048,
+        "mean_cash": 0.7592021628908466
+      },
+      "B": {
+        "sharpe": 0.6593905141939268,
+        "turnover": 22.332569452240595,
+        "end_nav": 113427.68891841118,
+        "max_drawdown": 0.1486239641574253,
+        "cost": 1204.6224635453225,
+        "mean_cash": 0.5249201323084157
+      },
+      "C": {
+        "sharpe": 0.42664462186494734,
+        "turnover": 21.316704972711975,
+        "end_nav": 108015.43232616536,
+        "max_drawdown": 0.15652888556996347,
+        "cost": 1122.2194761753083,
+        "mean_cash": 0.5428885337150962
+      }
+    },
+    "chosen": "B",
+    "selection_reason": "highest_sharpe"
+  },
+  {
+    "outer_year": 2015,
+    "inner_start": "2011-11-01",
+    "inner_end": "2013-10-31",
+    "inner_train_max_label_end": "2011-11-01",
+    "validation_first_decision": "2011-11-30",
+    "inner_q80": 0.26219200518105745,
+    "inner_q80_count": 68,
+    "inner_q80_start": "2006-02-28",
+    "inner_q80_end": "2011-09-30",
+    "outer_q80": 0.2250818258085823,
+    "outer_q80_count": 93,
+    "outer_q80_start": "2006-02-28",
+    "outer_q80_end": "2013-10-31",
+    "model_parameter": 60,
+    "candidate_results": {
+      "A": {
+        "sharpe": 2.152532105185844,
+        "turnover": 25.656476975943093,
+        "end_nav": 139626.49906098138,
+        "max_drawdown": 0.08443382143272571,
+        "cost": 1509.4139509449005,
+        "mean_cash": 0.21254365813808784
+      },
+      "B": {
+        "sharpe": 1.8830579132992373,
+        "turnover": 25.708250762962372,
+        "end_nav": 135005.40411223925,
+        "max_drawdown": 0.08301281415597206,
+        "cost": 1487.0758624219893,
+        "mean_cash": 0.21944847779689575
+      },
+      "C": {
+        "sharpe": 2.152532105185844,
+        "turnover": 25.656476975943093,
+        "end_nav": 139626.49906098138,
+        "max_drawdown": 0.08443382143272571,
+        "cost": 1509.4139509449005,
+        "mean_cash": 0.21254365813808784
+      }
+    },
+    "chosen": "A",
+    "selection_reason": "ordered_tie"
+  },
+  {
+    "outer_year": 2016,
+    "inner_start": "2012-11-01",
+    "inner_end": "2014-10-31",
+    "inner_train_max_label_end": "2012-11-01",
+    "validation_first_decision": "2012-11-30",
+    "inner_q80": 0.2581556570972994,
+    "inner_q80_count": 80,
+    "inner_q80_start": "2006-02-28",
+    "inner_q80_end": "2012-09-28",
+    "outer_q80": 0.20413214247725514,
+    "outer_q80_count": 105,
+    "outer_q80_start": "2006-02-28",
+    "outer_q80_end": "2014-10-31",
+    "model_parameter": 60,
+    "candidate_results": {
+      "A": {
+        "sharpe": 2.708965417173768,
+        "turnover": 24.05275235508443,
+        "end_nav": 142048.2864222405,
+        "max_drawdown": 0.061331186587283426,
+        "cost": 1419.7931640982629,
+        "mean_cash": 0.30959798949771017
+      },
+      "B": {
+        "sharpe": 2.708965417173768,
+        "turnover": 24.05275235508443,
+        "end_nav": 142048.2864222405,
+        "max_drawdown": 0.061331186587283426,
+        "cost": 1419.7931640982629,
+        "mean_cash": 0.30959798949771017
+      },
+      "C": {
+        "sharpe": 2.708965417173768,
+        "turnover": 24.05275235508443,
+        "end_nav": 142048.2864222405,
+        "max_drawdown": 0.061331186587283426,
+        "cost": 1419.7931640982629,
+        "mean_cash": 0.30959798949771017
+      }
+    },
+    "chosen": "A",
+    "selection_reason": "ordered_tie"
+  },
+  {
+    "outer_year": 2017,
+    "inner_start": "2013-11-01",
+    "inner_end": "2015-10-30",
+    "inner_train_max_label_end": "2013-11-01",
+    "validation_first_decision": "2013-11-29",
+    "inner_q80": 0.22520972101204464,
+    "inner_q80_count": 92,
+    "inner_q80_start": "2006-02-28",
+    "inner_q80_end": "2013-09-30",
+    "outer_q80": 0.20262292029103535,
+    "outer_q80_count": 117,
+    "outer_q80_start": "2006-02-28",
+    "outer_q80_end": "2015-10-30",
+    "model_parameter": 20,
+    "candidate_results": {
+      "A": {
+        "sharpe": 1.0681133202103785,
+        "turnover": 29.846844751841864,
+        "end_nav": 120890.42243774801,
+        "max_drawdown": 0.11727713825489783,
+        "cost": 1695.4236859745981,
+        "mean_cash": 0.20643547821544805
+      },
+      "B": {
+        "sharpe": 1.0081285317654234,
+        "turnover": 29.403161420966608,
+        "end_nav": 118067.54239560515,
+        "max_drawdown": 0.11727713825489783,
+        "cost": 1668.9780893235209,
+        "mean_cash": 0.22423153680848878
+      },
+      "C": {
+        "sharpe": 1.0084995693137166,
+        "turnover": 29.399935147643223,
+        "end_nav": 118077.91568585021,
+        "max_drawdown": 0.11727713825489783,
+        "cost": 1668.7987993226052,
+        "mean_cash": 0.2241214650941516
+      }
+    },
+    "chosen": "A",
+    "selection_reason": "highest_sharpe"
+  },
+  {
+    "outer_year": 2018,
+    "inner_start": "2014-11-03",
+    "inner_end": "2016-10-31",
+    "inner_train_max_label_end": "2014-11-03",
+    "validation_first_decision": "2014-11-28",
+    "inner_q80": 0.20472134771071332,
+    "inner_q80_count": 104,
+    "inner_q80_start": "2006-02-28",
+    "inner_q80_end": "2014-09-30",
+    "outer_q80": 0.20017914362582412,
+    "outer_q80_count": 129,
+    "outer_q80_start": "2006-02-28",
+    "outer_q80_end": "2016-10-31",
+    "model_parameter": 60,
+    "candidate_results": {
+      "A": {
+        "sharpe": 0.2266589365392676,
+        "turnover": 31.21880900396798,
+        "end_nav": 103589.19929231313,
+        "max_drawdown": 0.11144536925235182,
+        "cost": 1573.3976620416643,
+        "mean_cash": 0.31969417360349695
+      },
+      "B": {
+        "sharpe": -0.35481362945147515,
+        "turnover": 20.932614466497764,
+        "end_nav": 94089.30396642431,
+        "max_drawdown": 0.12734956985255763,
+        "cost": 1014.9226160554886,
+        "mean_cash": 0.5404782907348505
+      },
+      "C": {
+        "sharpe": 0.02542799925074976,
+        "turnover": 30.27246559921046,
+        "end_nav": 99693.29809093528,
+        "max_drawdown": 0.12069035099874881,
+        "cost": 1505.4511129784585,
+        "mean_cash": 0.33153924779982846
+      }
+    },
+    "chosen": "A",
+    "selection_reason": "highest_sharpe"
+  },
+  {
+    "outer_year": 2019,
+    "inner_start": "2015-11-02",
+    "inner_end": "2017-10-31",
+    "inner_train_max_label_end": "2015-11-02",
+    "validation_first_decision": "2015-11-30",
+    "inner_q80": 0.20354293724379693,
+    "inner_q80_count": 116,
+    "inner_q80_start": "2006-02-28",
+    "inner_q80_end": "2015-09-30",
+    "outer_q80": 0.19648488779963108,
+    "outer_q80_count": 141,
+    "outer_q80_start": "2006-02-28",
+    "outer_q80_end": "2017-10-31",
+    "model_parameter": 60,
+    "candidate_results": {
+      "A": {
+        "sharpe": 1.7170336320389186,
+        "turnover": 28.55650629693727,
+        "end_nav": 130431.0102072336,
+        "max_drawdown": 0.09883277412850822,
+        "cost": 1622.882405913353,
+        "mean_cash": 0.2524435333401826
+      },
+      "B": {
+        "sharpe": 1.3752909317321529,
+        "turnover": 28.529483441209074,
+        "end_nav": 126674.66340999068,
+        "max_drawdown": 0.10003315136093271,
+        "cost": 1579.3794487953187,
+        "mean_cash": 0.2569967219929236
+      },
+      "C": {
+        "sharpe": 1.3998866957192968,
+        "turnover": 28.528694848208083,
+        "end_nav": 126946.01888441214,
+        "max_drawdown": 0.09883277412850822,
+        "cost": 1582.3995478601455,
+        "mean_cash": 0.25605595493127764
+      }
+    },
+    "chosen": "A",
+    "selection_reason": "highest_sharpe"
+  },
+  {
+    "outer_year": 2020,
+    "inner_start": "2016-11-01",
+    "inner_end": "2018-10-31",
+    "inner_train_max_label_end": "2016-11-01",
+    "validation_first_decision": "2016-11-30",
+    "inner_q80": 0.2007972891987418,
+    "inner_q80_count": 128,
+    "inner_q80_start": "2006-02-28",
+    "inner_q80_end": "2016-09-30",
+    "outer_q80": 0.19680321615383872,
+    "outer_q80_count": 153,
+    "outer_q80_start": "2006-02-28",
+    "outer_q80_end": "2018-10-31",
+    "model_parameter": 20,
+    "candidate_results": {
+      "A": {
+        "sharpe": 1.0061999233228642,
+        "turnover": 25.296710760225434,
+        "end_nav": 117016.8841010639,
+        "max_drawdown": 0.08430721939467789,
+        "cost": 1406.5336101665498,
+        "mean_cash": 0.40804577124338487
+      },
+      "B": {
+        "sharpe": 0.9318348492028001,
+        "turnover": 25.68472293560223,
+        "end_nav": 116145.04785673541,
+        "max_drawdown": 0.08430721939467789,
+        "cost": 1428.0494676084518,
+        "mean_cash": 0.41174329332257453
+      },
+      "C": {
+        "sharpe": 1.0061999233228642,
+        "turnover": 25.296710760225434,
+        "end_nav": 117016.8841010639,
+        "max_drawdown": 0.08430721939467789,
+        "cost": 1406.5336101665498,
+        "mean_cash": 0.40804577124338487
+      }
+    },
+    "chosen": "A",
+    "selection_reason": "ordered_tie"
+  },
+  {
+    "outer_year": 2021,
+    "inner_start": "2017-11-01",
+    "inner_end": "2019-10-31",
+    "inner_train_max_label_end": "2017-11-01",
+    "validation_first_decision": "2017-11-30",
+    "inner_q80": 0.19659099725103363,
+    "inner_q80_count": 140,
+    "inner_q80_start": "2006-02-28",
+    "inner_q80_end": "2017-09-29",
+    "outer_q80": 0.19659099725103363,
+    "outer_q80_count": 165,
+    "outer_q80_start": "2006-02-28",
+    "outer_q80_end": "2019-10-31",
+    "model_parameter": 60,
+    "candidate_results": {
+      "A": {
+        "sharpe": 1.227556307821947,
+        "turnover": 25.462354477573694,
+        "end_nav": 122433.83010092874,
+        "max_drawdown": 0.06855313134062924,
+        "cost": 1400.3687744588851,
+        "mean_cash": 0.2662946690254569
+      },
+      "B": {
+        "sharpe": 1.227556307821947,
+        "turnover": 25.462354477573694,
+        "end_nav": 122433.83010092874,
+        "max_drawdown": 0.06855313134062924,
+        "cost": 1400.3687744588851,
+        "mean_cash": 0.2662946690254569
+      },
+      "C": {
+        "sharpe": 1.227556307821947,
+        "turnover": 25.462354477573694,
+        "end_nav": 122433.83010092874,
+        "max_drawdown": 0.06855313134062924,
+        "cost": 1400.3687744588851,
+        "mean_cash": 0.2662946690254569
+      }
+    },
+    "chosen": "A",
+    "selection_reason": "ordered_tie"
+  },
+  {
+    "outer_year": 2022,
+    "inner_start": "2018-11-01",
+    "inner_end": "2020-10-30",
+    "inner_train_max_label_end": "2018-11-01",
+    "validation_first_decision": "2018-11-30",
+    "inner_q80": 0.19521914272745605,
+    "inner_q80_count": 152,
+    "inner_q80_start": "2006-02-28",
+    "inner_q80_end": "2018-09-28",
+    "outer_q80": 0.203241065863953,
+    "outer_q80_count": 177,
+    "outer_q80_start": "2006-02-28",
+    "outer_q80_end": "2020-10-30",
+    "model_parameter": 20,
+    "candidate_results": {
+      "A": {
+        "sharpe": 0.5925411802112254,
+        "turnover": 23.628547996958204,
+        "end_nav": 112765.60610840464,
+        "max_drawdown": 0.14899754167843826,
+        "cost": 1317.9421460785866,
+        "mean_cash": 0.43810146238713216
+      },
+      "B": {
+        "sharpe": 0.22594615651086397,
+        "turnover": 20.703325686958177,
+        "end_nav": 104225.5698161701,
+        "max_drawdown": 0.18115497929734292,
+        "cost": 1130.3410754890442,
+        "mean_cash": 0.512581276982998
+      },
+      "C": {
+        "sharpe": 0.2122379612081434,
+        "turnover": 20.60032700538792,
+        "end_nav": 103859.14398385656,
+        "max_drawdown": 0.18115497929734292,
+        "cost": 1124.1847544822692,
+        "mean_cash": 0.5162327541336602
+      }
+    },
+    "chosen": "A",
+    "selection_reason": "highest_sharpe"
+  },
+  {
+    "outer_year": 2023,
+    "inner_start": "2019-11-01",
+    "inner_end": "2021-10-29",
+    "inner_train_max_label_end": "2019-11-01",
+    "validation_first_decision": "2019-11-29",
+    "inner_q80": 0.19669710670243618,
+    "inner_q80_count": 164,
+    "inner_q80_start": "2006-02-28",
+    "inner_q80_end": "2019-09-30",
+    "outer_q80": 0.19996775712932957,
+    "outer_q80_count": 189,
+    "outer_q80_start": "2006-02-28",
+    "outer_q80_end": "2021-10-29",
+    "model_parameter": 20,
+    "candidate_results": {
+      "A": {
+        "sharpe": 0.8510053562613865,
+        "turnover": 22.124722252036204,
+        "end_nav": 118687.43562548418,
+        "max_drawdown": 0.12157019643520073,
+        "cost": 1125.6268586115839,
+        "mean_cash": 0.350197301683997
+      },
+      "B": {
+        "sharpe": -0.489896360726943,
+        "turnover": 5.722498389272581,
+        "end_nav": 89959.30407251033,
+        "max_drawdown": 0.17771531052248002,
+        "cost": 261.7415140314102,
+        "mean_cash": 0.8593582612305363
+      },
+      "C": {
+        "sharpe": 0.5691382715862878,
+        "turnover": 18.70361941605133,
+        "end_nav": 110853.55579915627,
+        "max_drawdown": 0.14167517053828593,
+        "cost": 919.0952840514183,
+        "mean_cash": 0.4597465582052802
+      }
+    },
+    "chosen": "A",
+    "selection_reason": "highest_sharpe"
+  }
+]

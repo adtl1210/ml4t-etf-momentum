@@ -9,6 +9,7 @@ The group's presentation is scheduled for **8 December**, according to the coord
 - [Development scripts and reproducibility instructions](../../experiments/final_20261202/README.md)
 - [Adaptive risk specification — draft](adaptive_risk_draft_en.md)
 - [Synthetic risk/recovery prototype](../../experiments/final_risk_prototype/RECOVERY_PROTOTYPE_README.md)
+- [M1 recovery decisions and development diagnostics, 2 December](m1_recovery_decisions_20261202.md)
 
 The development baseline uses a fixed latched midterm risk, not the proposed adaptive A/B/C thresholds. The 20 ETFs and their historical inputs are not fully certified PIT; dividend-payable coverage and corporate actions are incomplete; SPY and equal-weight benchmarks use the same restricted-dividend convention but have different exposure. LightGBM differences across environments remain unexplained. No independent M4/M5 final rerun or team freeze is asserted. Holdout 2024–2025 must remain inaccessible until exposure, data, protocol, review, independent checks, freeze and a legitimate one-shot evaluation process are genuinely resolved.
 

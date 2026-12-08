@@ -1,0 +1,34 @@
+{
+  "created_utc": "2026-12-08T08:25:45.838642+00:00",
+  "classification": "POST_OBSERVATION_EXPLORATORY_NOT_FROZEN",
+  "strategy": "Rule_skip21",
+  "holdout_used": false,
+  "selection": "A/B/C on 24 prior validation months by net monthly Sharpe, tie turnover then A/B/C; fallback A",
+  "inner_account": "separate fresh 100k account per candidate; first validation month cash until first month-end signal",
+  "outer_account": "one continuous account 2013-01-31 to 2023-11-30; annual candidate and training q80 switch; no reset",
+  "cash_rate": 0,
+  "fee_bps_per_side": 5,
+  "dividends": "all claims restricted from buying power",
+  "model_validation": "Ridge/LightGBM selected parameter from same inner validation; refit on inner_train to produce risk-calibration signals; outer predictions from recorded prior run",
+  "inputs": {
+    "panel_corrected.parquet": "18a7f9fa4d786edacadd269d5acb4688feb5282a6fd2e7d6bb246de2b71d4cba",
+    "features_monthly_corrected.parquet": "aad5727a2f17243c7e4eb31ad7be8ca112be56622069521aacd186fd67cc9896",
+    "decision_targets.csv": "88c982ff4c53a042194d1dae1e37282c54eab815b579ab87178efe4b2c302b5c",
+    "decision_summary.csv": "31f84de31c085d3946013f27235b0e0d79ea3386813cfc62850b53bd168d39f4",
+    "receipt.json": "89072efa5e8d72128801630430be962463ab52dbfd8ed841c9f2da4e67aadc19"
+  },
+  "code_sha256": {
+    "run_nested_development.py": "aec10c037ef2dffc701c69d0b5e570e113338d0507331a7c3c30a2ba6ed51488",
+    "nested_account.py": "27dc36afa1fa66fd9c293a3814abb2cebc61e75292749f5bf7b0e5b7b2e0ba77",
+    "fit_development_models.py": "9f2c7491232d61124821a195646a70fdca04b89a3cee05cbff0ee4a631b27423"
+  },
+  "limitations": [
+    "All choices follow previously observed development results",
+    "Not a frozen or untouched evaluation",
+    "Yahoo vendor units and PIT not certified; retrospective 20-ETF universe",
+    "Model and risk selection share inner validation",
+    "M3 must review recovery semantics, state transitions, broker settlement and accounting",
+    "Prior LightGBM cross-platform reproducibility unresolved",
+    "No independent rerun or holdout"
+  ]
+}

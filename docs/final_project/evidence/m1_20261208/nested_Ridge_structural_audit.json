@@ -1,0 +1,21 @@
+{
+  "classification": "SAME_OPERATOR_STRUCTURAL_CHECK_NOT_INDEPENDENT",
+  "strategy": "Ridge",
+  "holdout_used": false,
+  "nav_rows": 2728,
+  "trade_rows": 681,
+  "nav_identity_max_error": 4.3655745685100555e-11,
+  "min_cash": 0.352531571391502,
+  "fee_bps_per_side": 5,
+  "folds": 11,
+  "risk_candidate_trials": 33,
+  "no_buy_violations": 0,
+  "no_buy_triggers": 2,
+  "hard_stop_days": 0,
+  "limitations": [
+    "Training/feature PIT and corporate actions unverified",
+    "Same inner validation used to tune model and risk",
+    "Only candidate A/B/C configurations; no proof of model edge",
+    "No independent cross-platform replay or 2024+ run"
+  ]
+}

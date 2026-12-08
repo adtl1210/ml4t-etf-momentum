@@ -1,0 +1,35 @@
+{
+  "created_utc": "2026-12-08T08:11:55.034689+00:00",
+  "classification": "POST_OBSERVATION_EXPLORATORY_NOT_FROZEN",
+  "holdout_used": false,
+  "selected_for_holdout": false,
+  "metrics": {
+    "sessions": 2728,
+    "start_date": "2013-01-31",
+    "end_date": "2023-11-30",
+    "end_nav": 170337.4511292593,
+    "cagr_252": 0.050430587214042255,
+    "daily_sharpe_252_cash0": 0.5413235303425339,
+    "max_drawdown": 0.16726029846934332,
+    "mean_gross": 0.6214660798023166,
+    "total_cost": 3852.45622389698,
+    "trades": 1213,
+    "final_dividend_claim": 16954.08009599999
+  },
+  "limitations": [
+    "Prior development results observed",
+    "User decisions and M3 review not a final freeze",
+    "20-ETF Yahoo snapshot retrospective and not PIT certified",
+    "candidate A fixed, no A/B/C optimization",
+    "prototype implementation not accepted or independently reproduced",
+    "gross distributions held outside buying power",
+    "not directly comparable to other periods or accounting conventions"
+  ],
+  "outputs": {
+    "plan.json": "636b0d20fbb99f5345efb61f8db7fb1a32b3a38d24ae85704ca82351cd85aca8",
+    "nav.csv": "1d870f7bc627793870253e0a0ef83d8565b2a8bed283b70f2570ba5aed5b98d3",
+    "trades.csv": "a48d4758154376c21d85875127165415b35d8fc17e7a277a3e35766faeb8d277",
+    "events.json": "d478c80d69d8c746ffc0e03a8ecaa03aa0da79417ebb3fd88c2be97f5feea034",
+    "thresholds.json": "987fca84a87f2d7ba827c4c97a517bb970e5bfb827a640a93118a4f558de336b"
+  }
+}
