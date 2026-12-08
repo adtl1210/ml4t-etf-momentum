@@ -109,13 +109,22 @@ def simulate(daily, decisions, market, *, candidate='A', fee_bps=5., initial_nav
         value=nav(cl);peak=max(peak,value); dd=1-value/peak
         info=market[day]; high=info['vol']>info['q80']; alert,reduce,nobuy=thresholds(candidate,info['vol'],info['q80'])
         previous_latched=no_buy.trigger_date is not None
+        # Compare NAV against a scaled peak at the hard boundary; computing
+        # 1 - NAV/peak alone can round an exact 20% loss just below 0.20.
+        if value <= peak * .8:
+            no_buy=NoBuyState(no_buy.trigger_date, True)
         no_buy,released=no_buy_step(no_buy,decision_date=day.date().isoformat(),drawdown=dd,no_buy_threshold=nobuy,
                  is_month_end=day in decisions,spy_above_ma200=info['above_ma200'],spy_mom63_positive=info['mom63_positive'])
         latched=no_buy.trigger_date is not None and not released
         signal=info['above_ma200'] and info['mom63_positive']; achieved=None; canceled={}
         held={s:qty(s) for s in names}; marks={s:held[s]*cl[s] for s in names}
         if (day in decisions and ramp.phase in {'ACTIVE','FULL_PENDING'} and signal and not latched and not no_buy.hard_stopped):
-            desired,canceled,achieved=settle_recovery_target(prior_target,marks,desired,held)
+            # An empty new eligible universe cannot advance the ramp, even if
+            # the preceding target was reached. Ordinary sales still apply.
+            if any(w > 0 for w in decisions[day].values()):
+                desired,canceled,achieved=settle_recovery_target(prior_target,marks,desired,held)
+            else:
+                achieved=False
         action=ramp_step(ramp,close_date=day.date(),is_month_end=day in decisions,no_buy_latched=latched,
                          hard_stopped=no_buy.hard_stopped,released_today=released,market_signal=signal,
                          prior_target_achieved=achieved)
@@ -145,3 +154,4 @@ def simulate(daily, decisions, market, *, candidate='A', fee_bps=5., initial_nav
                         'dividend_claim':claims,'position_value':sum(marks.values()),'gross':sum(marks.values())/value,
                         'cost':day_cost,**{f'shares_{s}':held[s] for s in names}})
     return {'nav':pd.DataFrame(history),'trades':pd.DataFrame(trades),'events':events}
+

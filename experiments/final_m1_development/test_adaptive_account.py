@@ -100,3 +100,32 @@ class DynamicThresholdTests(unittest.TestCase):
     days,bars,market,decisions=fixture()
     with self.assertRaisesRegex(ValueError,'missing monthly decision'):
         simulate(bars,{},market,synthetic=True)
+
+
+class ReviewRegressionTests(unittest.TestCase):
+ def test_empty_selection_does_not_advance_ramp(self):
+    days=pd.bdate_range('2020-01-31','2020-09-30')
+    names=['SPY','A','B','C','D']; rows=[]
+    for i,d in enumerate(days):
+        for s in names:
+            p=84. if 1<=i<=5 else 100.
+            rows.append({'date':d,'ticker':s,'open':100. if i==1 else p,
+                         'close':p,'distribution':0.,'adv20_shares':1_000_000.})
+    market={d:{'vol':.1,'q80':.2,'above_ma200':True,'mom63_positive':True} for d in days}
+    ends=pd.Series(days,index=days).groupby(days.to_period('M')).max()
+    dec={d:{s:.2 for s in names} for d in ends}; dec[pd.Timestamp('2020-06-30')]={}
+    result=simulate(pd.DataFrame(rows),dec,market,synthetic=True)
+    event=next(e for e in result['events'] if e['date']==pd.Timestamp('2020-06-30'))
+    self.assertEqual((event['phase'],event['recovery_mult'],event['reason']),('ACTIVE',.25,'hold_until_target_achieved'))
+ def test_exact_nav_boundary_stops_next_session(self):
+    days,bars,market,decisions=fixture()
+    original=simulate(bars,decisions,market,synthetic=True)
+    navrow=original['nav'].iloc[1]; sharecount=sum(int(navrow[f'shares_{s}']) for s in ['SPY','A','B','C','D'])
+    boundary=(80000.-float(navrow.cash))/sharecount
+    bars.loc[bars.date.eq(days[1]),'close']=boundary
+    bars.loc[bars.date.gt(days[1]),['open','close']]=boundary
+    result=simulate(bars,decisions,market,synthetic=True)
+    self.assertAlmostEqual(float(result['nav'].iloc[1].nav),80000.,places=7)
+    self.assertTrue(result['events'][1]['hard_stop'])
+    after=result['trades'][result['trades'].date>days[1]]
+    self.assertTrue((after.side=='SELL').all())
