@@ -1,0 +1,79 @@
+[
+  {
+    "year": 2013,
+    "train_start": "2006-02-28",
+    "train_end": "2011-10-31",
+    "observation_count": 69,
+    "q80": 0.26734111889430434
+  },
+  {
+    "year": 2014,
+    "train_start": "2006-02-28",
+    "train_end": "2012-10-31",
+    "observation_count": 81,
+    "q80": 0.2561374830554203
+  },
+  {
+    "year": 2015,
+    "train_start": "2006-02-28",
+    "train_end": "2013-10-31",
+    "observation_count": 93,
+    "q80": 0.2250818258085823
+  },
+  {
+    "year": 2016,
+    "train_start": "2006-02-28",
+    "train_end": "2014-10-31",
+    "observation_count": 105,
+    "q80": 0.20413214247725514
+  },
+  {
+    "year": 2017,
+    "train_start": "2006-02-28",
+    "train_end": "2015-10-30",
+    "observation_count": 117,
+    "q80": 0.20262292029103535
+  },
+  {
+    "year": 2018,
+    "train_start": "2006-02-28",
+    "train_end": "2016-10-31",
+    "observation_count": 129,
+    "q80": 0.20017914362582412
+  },
+  {
+    "year": 2019,
+    "train_start": "2006-02-28",
+    "train_end": "2017-10-31",
+    "observation_count": 141,
+    "q80": 0.19648488779963108
+  },
+  {
+    "year": 2020,
+    "train_start": "2006-02-28",
+    "train_end": "2018-10-31",
+    "observation_count": 153,
+    "q80": 0.19680321615383872
+  },
+  {
+    "year": 2021,
+    "train_start": "2006-02-28",
+    "train_end": "2019-10-31",
+    "observation_count": 165,
+    "q80": 0.19659099725103363
+  },
+  {
+    "year": 2022,
+    "train_start": "2006-02-28",
+    "train_end": "2020-10-30",
+    "observation_count": 177,
+    "q80": 0.203241065863953
+  },
+  {
+    "year": 2023,
+    "train_start": "2006-02-28",
+    "train_end": "2021-10-29",
+    "observation_count": 189,
+    "q80": 0.19996775712932957
+  }
+]

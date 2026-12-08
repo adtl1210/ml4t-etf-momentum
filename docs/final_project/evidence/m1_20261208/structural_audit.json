@@ -1,0 +1,20 @@
+{
+  "classification": "SAME_OPERATOR_STRUCTURAL_CHECK_NOT_INDEPENDENT",
+  "holdout_used": false,
+  "nav_rows": 2728,
+  "trades": 1213,
+  "max_nav_identity_error": 5.820766091346741e-11,
+  "min_cash": 0.5442047119286144,
+  "risk_block_next_open_violations": 0,
+  "fee_bps_per_side": 5,
+  "q80_years": 11,
+  "no_buy_trigger_count": 2,
+  "hard_stop_day_count": 0,
+  "recovery_start_count": 2,
+  "limitations": [
+    "Does not validate real-world point-in-time data or dividend units",
+    "Does not establish model edge or independent reproducibility",
+    "Does not validate all partial-fill, settlement and regime cases",
+    "No A/B/C selection or ML/benchmark comparison"
+  ]
+}
