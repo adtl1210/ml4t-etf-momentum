@@ -1,0 +1,37 @@
+not re-downloaded by current script: IWS
+not re-downloaded by current script: IWP
+not re-downloaded by current script: VTI
+not re-downloaded by current script: VBR
+not re-downloaded by current script: IWW
+not re-downloaded by current script: IWF
+symbol  byte_identical  rows  dividends_m1  dividends_m2                                 splits_m1                                 splits_m2             set
+   SPY            True  4529            72            72                                        []                                        []           yahoo
+   QQQ            True  4529            75            75                                        []                                        []           yahoo
+   IWM            True  4529            72            72                                        []                                        []           yahoo
+   IWD            True  4529            72            72                                        []                                        []           yahoo
+   IWF            True  4529            73            73                                        []                                        []           yahoo
+   RSP            True  4529            72            72   [{'date': '2006-04-27', 'factor': 4.0}]   [{'date': '2006-04-27', 'factor': 4.0}]           yahoo
+   MDY            True  4529            71            71                                        []                                        []           yahoo
+   IJR            True  4529            72            72   [{'date': '2017-01-19', 'factor': 2.0}]   [{'date': '2017-01-19', 'factor': 2.0}]           yahoo
+   IJH            True  4529            72            72                                        []                                        []           yahoo
+   IJK            True  4529            72            72   [{'date': '2020-10-19', 'factor': 4.0}]   [{'date': '2020-10-19', 'factor': 4.0}]           yahoo
+   IYR            True  4529            72            72                                        []                                        []           yahoo
+   XLE            True  4529            73            73                                        []                                        []           yahoo
+   XLF            True  4529            72            72 [{'date': '2016-09-19', 'factor': 1.231}] [{'date': '2016-09-19', 'factor': 1.231}]           yahoo
+   XLK            True  4529            69            69                                        []                                        []           yahoo
+   XLV            True  4529            73            73                                        []                                        []           yahoo
+   XLI            True  4529            72            72                                        []                                        []           yahoo
+   XLP            True  4529            72            72                                        []                                        []           yahoo
+   XLU            True  4529            72            72                                        []                                        []           yahoo
+   XLY            True  4529            72            72                                        []                                        []           yahoo
+   XLB            True  4529            72            72                                        []                                        []           yahoo
+   IWB            True  4529            73            73                                        []                                        [] yahoo_backups_1
+   IWN            True  4529            72            72                                        []                                        [] yahoo_backups_1
+   VTV            True  4529            72            72                                        []                                        [] yahoo_backups_2
+   VUG            True  4529            72            72                                        []                                        [] yahoo_backups_2
+byte identical: 24 / 24
+QQQ corrected file sha  M1 cb39ae6fa6ae  M2 50432b565f00
+parent candidate receipt M1 6894a114a7d2  M2 12294bc15bff
+universe equal: True
+output panel_corrected.parquet M1 {'sha256': '18a7f9fa4d786edacadd269d5acb4688feb5282a6fd2e7d6bb246de2b71d4cba', ' | M2 {'sha256': 'd09a7ef2a4abe2f125e1a92d0a72a50a25599b70efec9cb94e60f120febc36e5', '
+output features_monthly_corrected.parquet M1 {'sha256': 'aad5727a2f17243c7e4eb31ad7be8ca112be56622069521aacd186fd67cc9896', ' | M2 {'sha256': 'cfd89804501e95ef54c810665ed7104d42534f7741c77c6c7c879a37918db73a', '

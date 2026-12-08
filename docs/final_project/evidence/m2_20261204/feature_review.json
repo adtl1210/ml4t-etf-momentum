@@ -1,0 +1,149 @@
+{
+  "symbols": [
+    "IJH",
+    "IWB",
+    "IWD",
+    "IWF",
+    "IWM",
+    "IWN",
+    "IYR",
+    "MDY",
+    "QQQ",
+    "SPY",
+    "VTV",
+    "VUG",
+    "XLB",
+    "XLE",
+    "XLI",
+    "XLK",
+    "XLP",
+    "XLU",
+    "XLV",
+    "XLY"
+  ],
+  "n_symbols": 20,
+  "panel_rows": 90580,
+  "monthly_rows": 4320,
+  "panel_content_sha256": "18bcdf1d9e604046606ad04c7a7f755c4f3ab08b1368a3bb43f5a5938cc17310",
+  "monthly_content_sha256": "0753c96d9b40642e029f138c8d070b16b55919aff760f749df051689026c8db5",
+  "split_events_in_candidate": [],
+  "missing_by_feature": {
+    "mom_21": 20,
+    "mom_63": 60,
+    "mom_126": 120,
+    "mom_252_skip21": 240,
+    "mom_126_vol": 120,
+    "rev_5": 0,
+    "dist_ma200": 180,
+    "rvol_21": 20,
+    "rvol_63": 60,
+    "rvol_ratio_21_63": 60,
+    "mdd_63": 60,
+    "beta_spy_126": 120,
+    "corr_spy_iwm_63": 60,
+    "spy_rvol_pct": 260,
+    "cs_rank_mom_126": 120,
+    "mom_252_full": 240,
+    "downside_63": 60,
+    "rvol_126": 120,
+    "rel_mom_spy_63": 60,
+    "market_breadth_ma200_all20": 180
+  },
+  "first_month_with_value": {
+    "mom_21": "2006-02-28",
+    "mom_63": "2006-04-28",
+    "mom_126": "2006-07-31",
+    "mom_252_skip21": "2007-01-31",
+    "mom_126_vol": "2006-07-31",
+    "rev_5": "2006-01-31",
+    "dist_ma200": "2006-10-31",
+    "rvol_21": "2006-02-28",
+    "rvol_63": "2006-04-28",
+    "rvol_ratio_21_63": "2006-04-28",
+    "mdd_63": "2006-04-28",
+    "beta_spy_126": "2006-07-31",
+    "corr_spy_iwm_63": "2006-04-28",
+    "spy_rvol_pct": "2007-02-28",
+    "cs_rank_mom_126": "2006-07-31",
+    "mom_252_full": "2007-01-31",
+    "downside_63": "2006-04-28",
+    "rvol_126": "2006-07-31",
+    "rel_mom_spy_63": "2006-04-28",
+    "market_breadth_ma200_all20": "2006-10-31"
+  },
+  "first_month_all_features": "2007-02-28",
+  "complete_rows": 4060,
+  "non_finite_after_warmup": 0,
+  "rows_per_month_after_warmup": [
+    20
+  ],
+  "truncation_checks": [
+    {
+      "cutoff": "2010-06-30",
+      "rows": 22620,
+      "identical_within_1e-12": true
+    },
+    {
+      "cutoff": "2016-03-31",
+      "rows": 51560,
+      "identical_within_1e-12": true
+    },
+    {
+      "cutoff": "2019-12-31",
+      "rows": 70460,
+      "identical_within_1e-12": true
+    }
+  ],
+  "breadth_hand_checks": [
+    {
+      "date": "2008-10-31",
+      "by_hand": 0.0,
+      "pipeline": 0.0,
+      "match": true
+    },
+    {
+      "date": "2015-08-31",
+      "by_hand": 0.05,
+      "pipeline": 0.05,
+      "match": true
+    },
+    {
+      "date": "2021-06-30",
+      "by_hand": 1.0,
+      "pipeline": 1.0,
+      "match": true
+    }
+  ],
+  "pairs_abs_corr_ge_0_9_first_window": [
+    {
+      "a": "mom_126",
+      "b": "mom_126_vol",
+      "rho": 0.905
+    },
+    {
+      "a": "mom_126",
+      "b": "dist_ma200",
+      "rho": 0.954
+    },
+    {
+      "a": "mom_252_skip21",
+      "b": "mom_252_full",
+      "rho": 0.968
+    },
+    {
+      "a": "rvol_63",
+      "b": "downside_63",
+      "rho": 0.99
+    },
+    {
+      "a": "rvol_63",
+      "b": "rvol_126",
+      "rho": 0.909
+    }
+  ],
+  "market_level_features": [
+    "corr_spy_iwm_63",
+    "spy_rvol_pct",
+    "market_breadth_ma200_all20"
+  ]
+}

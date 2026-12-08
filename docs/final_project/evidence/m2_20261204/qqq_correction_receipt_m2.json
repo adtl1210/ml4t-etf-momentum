@@ -1,0 +1,70 @@
+{
+  "status": "NOT_FROZEN",
+  "source_vendor": "Yahoo + one disclosed Nasdaq correction",
+  "correction": {
+    "symbol": "QQQ",
+    "ex_date": "2020-09-21",
+    "old_vendor_amount": 0.0,
+    "new_amount": 0.38824,
+    "record_date": "2020-09-22",
+    "payable_date": "2020-10-30",
+    "source": "Nasdaq dividend API; previously captured in repo 2026-10-31",
+    "source_url": "https://api.nasdaq.com/api/quote/QQQ/dividends?assetclass=etf",
+    "source_reference": "https://github.com/adtl1210/ml4t-etf-momentum/blob/2430f8f84f53b843fb2b156d26afc866607bd73f/results/data_quality/distributions/source_QQQ.csv",
+    "source_file_sha256": "67a443fe963c280d998650d2b6f6ab32f7d9162bbe9c5a111a68b16a21952de1",
+    "old_file_sha256": "8c3371d983d9bbb9980e68ee924de208831d8b6b5f8a59a0ad03a15bc301a1db",
+    "new_file_sha256": "50432b565f001f00692874e10960b863343b494cf6c6199f51c100b757fb3d4a"
+  },
+  "universe": [
+    "SPY",
+    "QQQ",
+    "IWM",
+    "IWD",
+    "IWF",
+    "IWB",
+    "MDY",
+    "IWN",
+    "IJH",
+    "VUG",
+    "IYR",
+    "XLE",
+    "VTV",
+    "XLK",
+    "XLV",
+    "XLI",
+    "XLP",
+    "XLU",
+    "XLY",
+    "XLB"
+  ],
+  "parent_candidate_receipt_sha256": "12294bc15bff78b470736a1abf9b1a33fad6f570839f3b62fb7e848a1a49cb7d",
+  "period": "2006-01-03 through 2023-12-29",
+  "holdout_evaluations": 0,
+  "prefix_checks": [
+    {
+      "cutoff": "2013-12-31",
+      "match": true
+    },
+    {
+      "cutoff": "2020-12-31",
+      "match": true
+    }
+  ],
+  "outputs": {
+    "panel_corrected.parquet": {
+      "sha256": "d09a7ef2a4abe2f125e1a92d0a72a50a25599b70efec9cb94e60f120febc36e5",
+      "rows": 90580
+    },
+    "features_monthly_corrected.parquet": {
+      "sha256": "cfd89804501e95ef54c810665ed7104d42534f7741c77c6c7c879a37918db73a",
+      "rows": 4320
+    }
+  },
+  "limits": [
+    "Other distributions unverified for 18 new ETFs",
+    "No-split in vendor response does not certify corporate actions, price/volume units, or PIT vintage",
+    "Breadth uses all20, not final eligible membership",
+    "No final labels or final account engine",
+    "Source correction pay date 2020-10-30 must be separately incorporated in engine"
+  ]
+}

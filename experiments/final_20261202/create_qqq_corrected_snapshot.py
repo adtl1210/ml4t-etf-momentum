@@ -25,10 +25,17 @@ def main():
         if sha(src)!=rec['sha256']:raise ValueError('Input hash mismatch '+symbol)
         if symbol!='QQQ':shutil.copy2(src,dst)
         else:
+            # Edit the one row as text: rewriting the whole CSV through pandas changes float digits in other rows
+            # depending on the pandas version (1,802 lines with pandas 3.0.3), which made the file hash platform-dependent.
+            lines=src.read_bytes().split(b'\n');head=lines[0].decode().split(',');col=head.index('Dividends')
+            hits=[i for i,l in enumerate(lines) if l.startswith(b'2020-09-21,')]
+            if len(hits)!=1:raise ValueError('QQQ expected missing event not found')
+            cells=lines[hits[0]].decode().split(',')
+            if float(cells[col])!=0:raise ValueError('QQQ expected missing event not found')
+            cells[col]=repr(float(hit.iloc[0]['amount']));lines[hits[0]]=','.join(cells).encode();dst.write_bytes(b'\n'.join(lines))
+            old_lines,new_lines=src.read_bytes().split(b'\n'),dst.read_bytes().split(b'\n')
+            if len(old_lines)!=len(new_lines) or sum(x!=y for x,y in zip(old_lines,new_lines))!=1:raise ValueError('QQQ correction changed more than one row')
             frame=pd.read_csv(src);mask=frame.date.eq('2020-09-21')
-            if mask.sum()!=1 or float(frame.loc[mask,'Dividends'].iloc[0])!=0:raise ValueError('QQQ expected missing event not found')
-            frame.loc[mask,'Dividends']=float(hit.iloc[0]['amount']);frame.to_csv(dst,index=False,lineterminator='\n')
-            # Ensure only the intended value changed numerically, despite possible CSV reserialization.
             before=pd.read_csv(src);after=pd.read_csv(dst)
             pd.testing.assert_frame_equal(before.drop(columns=['Dividends']),after.drop(columns=['Dividends']),check_exact=True)
             pd.testing.assert_series_equal(before.loc[~mask,'Dividends'].reset_index(drop=True),after.loc[~mask,'Dividends'].reset_index(drop=True),check_exact=True)
