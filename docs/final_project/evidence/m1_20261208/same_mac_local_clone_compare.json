@@ -1,0 +1,23 @@
+{
+  "classification": "same_operator_same_mac_local_clone_not_independent",
+  "matches": 4,
+  "files": {
+    "nav.csv": {
+      "reference": "1d870f7bc627793870253e0a0ef83d8565b2a8bed283b70f2570ba5aed5b98d3",
+      "replay": "1d870f7bc627793870253e0a0ef83d8565b2a8bed283b70f2570ba5aed5b98d3"
+    },
+    "trades.csv": {
+      "reference": "a48d4758154376c21d85875127165415b35d8fc17e7a277a3e35766faeb8d277",
+      "replay": "a48d4758154376c21d85875127165415b35d8fc17e7a277a3e35766faeb8d277"
+    },
+    "events.json": {
+      "reference": "d478c80d69d8c746ffc0e03a8ecaa03aa0da79417ebb3fd88c2be97f5feea034",
+      "replay": "d478c80d69d8c746ffc0e03a8ecaa03aa0da79417ebb3fd88c2be97f5feea034"
+    },
+    "thresholds.json": {
+      "reference": "987fca84a87f2d7ba827c4c97a517bb970e5bfb827a640a93118a4f558de336b",
+      "replay": "987fca84a87f2d7ba827c4c97a517bb970e5bfb827a640a93118a4f558de336b"
+    }
+  },
+  "holdout_used": false
+}

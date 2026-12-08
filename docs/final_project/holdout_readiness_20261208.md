@@ -20,6 +20,8 @@ In a separate synthetic working copy of PR #18, the prototype was changed to blo
 
 Later on 8 December, an explicitly post-observation development experiment connected Rule20 candidate A to a separate development-only version of the prototype, restricted all dividends, charged 5 bps per side, and compared it with SPY and monthly equal-weight controls from the earlier cash engine. A first attempt stopped during volatility warm-up before performance output; a second, separately recorded attempt completed. The same-operator structural audit checked NAV/fee identities and next-open buy restrictions. These are exploratory historical results, not a complete nested A/B/C/ML system or a freeze. The candidate account and benchmark engines differ and their implementation parity is not yet certified. See `evidence/m1_20261208/run_log.md`.
 
+A same-operator Mac local-clone replay matched 4/4 account files byte-for-byte. Two additional synthetic checks matched the new and old account engines for calm scenarios including partial fills, rebalancing, fees and restricted dividends. These are narrow checks, not independent M4/M5, cross-platform or full risk-state validation; 17 development tests and 23 risk tests pass locally.
+
 ## Remaining gates
 
 1. **Exposure:** M3's ledger identifies prior M2 raw-data/adjusted-ratio exposure and has pending individual confirmations. On 8 December the coordinator said they are not sure whether all five individually confirmed. Obtain the actual statements; if exposure cannot be reconstructed, disclose uncertainty and ask the professor how to label the evaluation. Do not claim all holdout prices were never accessed.

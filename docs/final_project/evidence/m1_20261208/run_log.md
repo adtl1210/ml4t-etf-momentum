@@ -20,3 +20,9 @@ All distributions remain receivables and cannot be reinvested, including for SPY
 ## Subsequent test update
 
 After adding the separate development-only account wrapper, `python -m unittest discover -s experiments/final_m1_development -q` passed 15 tests, including two wrapper guard/parity tests using the invented-data fixture; `python -m unittest discover -s experiments/final_risk_prototype -q` passed 23 tests. Both exit 0. This is the same Mac and operator, not independent M4/M5 verification. The wrapper explicitly rejects a 2024+ panel, but caller-supplied dates and vendor history still require provenance review.
+
+## Same-operator replay and limited engine-parity checks
+
+The v2 Rule account was replayed in a separate local clone on the same Mac with the identical input snapshot. The four account files NAV, trades, events and thresholds matched byte-for-byte; output `plan.json` and receipt were not expected to match because they contain creation timestamps. See `same_mac_local_clone_compare.json`. This is not a clean clone from GitHub by M4/M5, a different-platform run, or evidence of LightGBM determinism.
+
+Two additional synthetic tests compared the development account against the historical restricted-dividend engine using calm-market scenarios, same close/open timing and fees: one checks equal targets and distributions; another checks volume-limited fills, distributions and a monthly portfolio change. Both matched NAV, cash, receivables and share fills to the stated numerical tolerances. The synthetic development suite now has 17 passing tests. This narrow agreement does not verify parity under actual drawdowns, varied corporate actions, calibration, market gaps or holdout settlement.
