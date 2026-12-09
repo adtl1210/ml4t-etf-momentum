@@ -4,7 +4,7 @@
 
 A model-tuning period of 24 prior decision months precedes a separate risk-selection period. Each risk period starts at its first decision close and ends at its 25th month-end NAV, producing 24 consecutive NAV-to-NAV returns. Model and risk periods do not overlap in calendar time; all training labels must end strictly before the subsequent period. Outer-model final fitting uses only labels ending before the first outer decision.
 
-Sampled 80 monthly execution-aligned labels agree with separate arithmetic on the same source snapshot; all 11 fold chronology checks passed. The data review detects no duplicate date/ticker rows or OHLC range violations in the 20-ETF snapshot; it does not establish source truth, corporate action units, historically available data vintages, or a point-in-time universe.
+Sampled 80 monthly execution-aligned labels agree with separate arithmetic on the same source snapshot; all 11 fold chronology checks passed. Feature recomputation on prefixes through 2013-12-31 and 2020-12-31 exactly matched the stored corrected monthly feature rows for those prefixes. The data review detects no duplicate date/ticker rows or OHLC range violations in the 20-ETF snapshot; it does not establish source truth, corporate action units, historically available data vintages, or a point-in-time universe.
 
 All four model/risk account runs completed and same-operator structural checks passed, including NAV identities, fees and next-open no-buy violations. No hard-stop day occurred in these real-data development runs, so hard-stop behavior rests on synthetic tests. Four Rule replay files matched on the same Mac and operator; this is not an independent or cross-platform rerun.
 
