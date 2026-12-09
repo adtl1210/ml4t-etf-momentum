@@ -1,0 +1,50 @@
+{
+  "created_utc": "2026-12-09T07:20:22.859807+00:00",
+  "classification": "POST_OBSERVATION_EXPLORATORY_NOT_FROZEN",
+  "strategy": "LightGBM",
+  "holdout_used": false,
+  "selected_for_holdout": false,
+  "calibration_trials": 33,
+  "annual_candidates": {
+    "2013": "B",
+    "2014": "A",
+    "2015": "A",
+    "2016": "A",
+    "2017": "A",
+    "2018": "A",
+    "2019": "A",
+    "2020": "A",
+    "2021": "A",
+    "2022": "A",
+    "2023": "B"
+  },
+  "metrics": {
+    "sessions": 2728,
+    "start_date": "2013-01-31",
+    "end_date": "2023-11-30",
+    "end_nav": 251011.89247017002,
+    "cagr_252": 0.08876824732884758,
+    "daily_sharpe_252_cash0": 0.8705237727288048,
+    "return_count": 2727,
+    "max_drawdown": 0.12810913361117449,
+    "mean_gross": 0.6551666544761188,
+    "total_cost": 11148.859761658669,
+    "trades": 1201
+  },
+  "limitations": [
+    "All choices follow previously observed development results",
+    "Not a frozen or untouched evaluation",
+    "Yahoo vendor units and PIT not certified; retrospective 20-ETF universe",
+    "Model and risk selection are sequential on distinct historical windows",
+    "M3 must review recovery semantics, state transitions, broker settlement and accounting",
+    "Prior LightGBM cross-platform reproducibility unresolved",
+    "No independent rerun or holdout"
+  ],
+  "outputs": {
+    "plan.json": "312ca5c097fd18b5a9a3ed2cd90467accfdb39776edc00a5f3e8b5d3a97d7734",
+    "calibration.json": "d6bdf0283594a9ed09a998825a5ee3ee98a7684177071a7291b4c8ab1d594c7b",
+    "nav.csv": "93e10b7dc9fb905c0c18cdf399efaaed939aef2b9523dc372129e29dab311bd9",
+    "trades.csv": "2f25c4902ed9671553b3b77665cb90384993ea85f12160d91cd10814d608e605",
+    "events.json": "7cb698482b0fab11b53ac3fcf86e0bc1e46852bcebb6467713b97d5040232f23"
+  }
+}

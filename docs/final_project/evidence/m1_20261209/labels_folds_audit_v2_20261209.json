@@ -1,0 +1,13 @@
+{
+  "classification": "same-operator static and sampled checks, not independent PIT verification",
+  "holdout_used": false,
+  "label_rows": 4280,
+  "sampled_labels": 80,
+  "max_sample_label_abs_error": 0.0,
+  "folds_checked": 11,
+  "fold_chronology_pass": true,
+  "risk_month_marks_each": 25,
+  "risk_returns_each": 24,
+  "cash_rate_zero": true,
+  "caveat": "Checks arithmetic on same snapshot; do not establish source truth or complete point-in-time availability."
+}

@@ -1,0 +1,10 @@
+{
+  "scope": "same operator and Mac; no cross-platform inference",
+  "holdout_used": false,
+  "matches": {
+    "nav.csv": true,
+    "trades.csv": true,
+    "events.json": true,
+    "calibration.json": true
+  }
+}

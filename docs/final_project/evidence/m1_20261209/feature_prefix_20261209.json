@@ -1,0 +1,17 @@
+{
+  "classification": "same-operator prefix check of corrected snapshot",
+  "holdout_used": false,
+  "results": [
+    {
+      "cutoff": "2013-12-31",
+      "rows": 1920,
+      "stored_comparison": "exact"
+    },
+    {
+      "cutoff": "2020-12-31",
+      "rows": 3600,
+      "stored_comparison": "exact"
+    }
+  ],
+  "limit": "No proof of vendor vintage, fully PIT universe or feature economic validity."
+}

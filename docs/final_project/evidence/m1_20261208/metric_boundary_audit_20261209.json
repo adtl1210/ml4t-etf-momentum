@@ -1,0 +1,67 @@
+{
+  "classification": "SAME_OPERATOR_DIAGNOSTIC_NOT_FROZEN",
+  "holdout_used": false,
+  "method": "Receipt counts initial NAV as a zero return. Comparison recomputes from consecutive NAV pairs only, including synthetic initial NAV for benchmarks. Existing receipts and outputs preserved.",
+  "results": [
+    {
+      "account": "Rule_skip21",
+      "input_nav_sha256": "47e9c673be614d91f6c10d2eee791c8a521d666f2b3c0e48fd5f908f5ae9c1a9",
+      "old_n_returns": 2728,
+      "corrected_n_returns": 2727,
+      "old_cagr": 0.062448047785149896,
+      "corrected_cagr": 0.06247164854604659,
+      "old_sharpe": 0.5856525758031522,
+      "corrected_sharpe": 0.5857600531860987
+    },
+    {
+      "account": "TSMOM_full252",
+      "input_nav_sha256": "64dc2a50f970fad31c657bc6c3b5945df8aeae3ffe93cd3e1d47ed8172b8ff09",
+      "old_n_returns": 2728,
+      "corrected_n_returns": 2727,
+      "old_cagr": 0.04578138134350329,
+      "corrected_cagr": 0.04579854822904328,
+      "old_sharpe": 0.5483377002349342,
+      "corrected_sharpe": 0.5484383128011514
+    },
+    {
+      "account": "Ridge",
+      "input_nav_sha256": "b08883089a9834779f99a90486c024a8aba6fbeb6c1eaf2851369d590af0a699",
+      "old_n_returns": 2728,
+      "corrected_n_returns": 2727,
+      "old_cagr": 0.012058512590146675,
+      "corrected_cagr": 0.012062961050956833,
+      "old_sharpe": 0.2154349641233454,
+      "corrected_sharpe": 0.2154744536543347
+    },
+    {
+      "account": "LightGBM",
+      "input_nav_sha256": "b7eb9d52445b82e5e5ec694ced7c2269a083e60ee496ce4512601b25418a272f",
+      "old_n_returns": 2728,
+      "corrected_n_returns": 2727,
+      "old_cagr": 0.097889698846088,
+      "corrected_cagr": 0.0979272982390822,
+      "old_sharpe": 1.0243790041631748,
+      "corrected_sharpe": 1.0245675221981523
+    },
+    {
+      "account": "SPY_buyhold",
+      "input_nav_sha256": "bd440602fe9f490735350f77188b1463d36b148acc76af2806c3e9d0956b0baf",
+      "old_n_returns": 2728,
+      "corrected_n_returns": 2727,
+      "old_cagr": 0.11919725749954568,
+      "corrected_cagr": 0.1192434757985481,
+      "old_sharpe": 0.7983335107615485,
+      "corrected_sharpe": 0.7984801898445016
+    },
+    {
+      "account": "EqualWeight20_monthly",
+      "input_nav_sha256": "fda2f3581881a0828ea4249b9f785e645aa5efde7d734dc86cc852c7d823c449",
+      "old_n_returns": 2728,
+      "corrected_n_returns": 2727,
+      "old_cagr": 0.10806586941612384,
+      "corrected_cagr": 0.10810756632333063,
+      "old_sharpe": 0.7347323845588614,
+      "corrected_sharpe": 0.734867325953049
+    }
+  ]
+}

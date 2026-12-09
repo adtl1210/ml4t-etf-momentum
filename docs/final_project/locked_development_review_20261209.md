@@ -1,0 +1,9 @@
+# Locked LightGBM development replay — 9 December 2026
+
+The user selected LightGBM after seeing development results. The draft setup, six existing development input artifacts and nine source files were hashed into `development_review_lock_20261209.json`. The wrapper verifies the exact hashes, requires the selected strategy to be LightGBM and requires holdout to remain sealed before invoking the existing 2024-rejecting v2 development runner. This is a fixed-code contract check, not a YAML-driven general strategy implementation, final protocol freeze, or holdout runner.
+
+The 2006–2023 snapshot and already-produced development predictions/decisions were used again on the same Mac. The wrapper completed with exit code 0. NAV, trades, events and calibration files matched the earlier v2 LightGBM run byte for byte. The same-operator structural audit passed NAV identity, cost arithmetic and no-buy checks. No hard-stop day occurred in this data run. This is not independent or cross-platform reproduction, nor does it resolve the earlier Windows/macOS LightGBM mismatch.
+
+Development tests: 27 account, chronology and configuration tests passed; 23 risk/recovery tests previously passed on the same machine. The runner does not download data, accepts no 2024+ data, and does not alter prior result files. Input prices, corporate-action units and historical vintage have not been independently certified; the universe is retrospective. Raw panel, predictions, detailed NAV and trades remain local. The lock does not pin the full OS/native environment and therefore does not prove reproducibility across platforms.
+
+The user self-reported not having viewed their own 2024–2025 strategy performance or NAV. Other possible exposures remain uncertain. Holdout remains sealed: a reviewed holdout-capable implementation, settlement handling, source/exposure decision and honest reporting are still required.

@@ -1,0 +1,8 @@
+{
+  "classification": "EXPLORATORY_DEVELOPMENT_ONLY",
+  "holdout_used": false,
+  "setup_sha256": "677f46d0b6c6dca2c1aad7997dee8c04ea551b59c64114d1769907f99363339f",
+  "lock_sha256": "89d00b513d73faafedb9f0a2a1665f23399045a665f4f109f7a26b3eaa29e85a",
+  "selected_strategy": "LightGBM",
+  "warning": "lock verifies known files; it does not certify PIT or independent reproduction"
+}

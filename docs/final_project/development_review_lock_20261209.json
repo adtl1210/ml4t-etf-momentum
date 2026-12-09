@@ -1,0 +1,24 @@
+{
+  "classification": "POST_OBSERVATION_DEVELOPMENT_REVIEW_LOCK_NOT_FREEZE",
+  "setup_sha256": "677f46d0b6c6dca2c1aad7997dee8c04ea551b59c64114d1769907f99363339f",
+  "inputs": {
+    "panel": "18a7f9fa4d786edacadd269d5acb4688feb5282a6fd2e7d6bb246de2b71d4cba",
+    "features": "aad5727a2f17243c7e4eb31ad7be8ca112be56622069521aacd186fd67cc9896",
+    "targets": "fde12ead00550db01a8925d91d32b834600a755462581a4b7d33c2251207a30e",
+    "summary": "4a0d7dcadbd204a4159de9957d31812ce8f255ad05cfb408e6bd5a108b0831a8",
+    "decision_receipt": "3a8ac5de10573c1d7ef15b1247bcc9e707ff39bc20793547bc151b37762b6f2b",
+    "model_receipt": "4e088b14fed14cdcd8291db3edbf597c27a536a4ef11d9fb5b6046ef0e01b1cd"
+  },
+  "code": {
+    "experiments/final_m1_development/locked_development_run.py": "ffa52c9b312e7ad0dabf0059110f64b74e0190129ad3ea993fe1ed381dac0903",
+    "experiments/final_m1_development/run_nested_development_v2.py": "dbcfa2613a106186f46de8246e473f3ca12ce1ca9ae69f4e93b6a614b8b13cc2",
+    "experiments/final_m1_development/nested_account.py": "27dc36afa1fa66fd9c293a3814abb2cebc61e75292749f5bf7b0e5b7b2e0ba77",
+    "experiments/final_m1_development/cv_time_v2.py": "06e8dd9fd62263dc337bd4b38a78a0197e6704bf3e3735573b8c21d5f1dbbd78",
+    "experiments/final_m1_development/time_metrics_v2.py": "99e02e8ba3f900b6aace5cd312b99e46e033e6a08b3f230858a7a16c78356e9f",
+    "experiments/final_m1_development/fit_development_models_v2.py": "15753372fb86cb370a8a71d88ea7885802d7ec70f591b76f83fc0f87a3a7e2cd",
+    "experiments/final_risk_prototype/recovery_ramp.py": "eba0d5e222626c98b09d6cccce456c8362073df55defc5ed0d0ba24d3dfbf3f7",
+    "experiments/final_risk_prototype/risk_calibration.py": "37887a1814519402b1538ce0fea789501bf7e0e8a1a06362d651ca029d15e4ea",
+    "src/etfmom/labels.py": "41877ebe502467c5be9312fb3c4d091072a67d610428e3956eb005a5f6b93f9b"
+  },
+  "holdout_used": false
+}
