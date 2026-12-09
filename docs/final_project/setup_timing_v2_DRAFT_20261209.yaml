@@ -10,7 +10,7 @@ snapshot:
   retrospective_universe: true
   tickers: [IJH, IWB, IWD, IWF, IWM, IWN, IYR, MDY, QQQ, SPY, VTV, VUG, XLB, XLE, XLI, XLK, XLP, XLU, XLV, XLY]
 selection:
-  final_primary_strategy: null  # pending user decision and review
+  final_primary_strategy: LightGBM  # user choice, after seeing development results; not a freeze
   candidate_strategies: [Rule_skip21, TSMOM_full252, Ridge, LightGBM]
   assets_max: 5
   per_asset_target_max: 0.20
@@ -68,4 +68,4 @@ holdout:
   opening_signal: last_2023_session_close
   opening_account: fresh_100000_cash
   terminal_nav: final_2025_close_no_forced_liquidation
-  blockers: [strategy_selection, exposure_audit, code_review, data_lineage, holdout_runner, reproducibility]
+  blockers: [exposure_audit, code_review, data_lineage, holdout_runner, reproducibility]
