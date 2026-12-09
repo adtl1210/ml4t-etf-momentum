@@ -1,5 +1,6 @@
-# DRAFT / NOT EXECUTABLE / NOT FROZEN / NO HOLDOUT AUTHORIZATION
-# Documents the exploratory development code and proposed chronology.
+# DRAFT / DEVELOPMENT CONTRACT / NOT FROZEN / NO HOLDOUT AUTHORIZATION
+# A hash-checked wrapper validates this exact contract against fixed development code.
+# This YAML is not a general-purpose parameter engine or a holdout authorization.
 project: us_equity_etf_momentum
 snapshot:
   source: Yahoo Finance via yfinance, with documented QQQ correction
