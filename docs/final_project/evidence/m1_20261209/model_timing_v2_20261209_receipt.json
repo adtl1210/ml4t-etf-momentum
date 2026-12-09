@@ -1,0 +1,558 @@
+{
+  "classification": "EXPLORATORY_DEVELOPMENT_ONLY_NOT_FINAL",
+  "holdout_used": false,
+  "objective": "monthly gross total-return prediction; cash0; no backtest or cost netting",
+  "protocol_status": "v2 exploratory after prior development observations; model tuning precedes independent-in-time risk selection",
+  "input_sha256": {
+    "panel_corrected.parquet": "18a7f9fa4d786edacadd269d5acb4688feb5282a6fd2e7d6bb246de2b71d4cba",
+    "features_monthly_corrected.parquet": "aad5727a2f17243c7e4eb31ad7be8ca112be56622069521aacd186fd67cc9896"
+  },
+  "predictions_sha256": "a19b29a030b7f0247f67f5f4b2170aa93bd84453bf31e9ebc75a0736ea4c4cf4",
+  "prediction_rows": 5200,
+  "trials": [
+    {
+      "year": 2013,
+      "model": "Ridge",
+      "candidate_scores": [
+        {
+          "parameter": 0.1,
+          "rmse": 0.09821773300314887
+        },
+        {
+          "parameter": 10.0,
+          "rmse": 0.10077288982364485
+        },
+        {
+          "parameter": 1000.0,
+          "rmse": 0.07941835714781072
+        }
+      ],
+      "selected": 1000.0,
+      "criterion": "inner validation monthly-row RMSE; tie lower parameter",
+      "training_end": "2008-10-01",
+      "validation_start": "2008-10-31",
+      "risk_fit_label_end": "2010-11-01",
+      "risk_first_decision": "2010-11-30",
+      "final_fit_label_end": "2013-01-02",
+      "outer_first_decision": "2013-01-31"
+    },
+    {
+      "year": 2013,
+      "model": "LightGBM",
+      "candidate_scores": [
+        {
+          "parameter": 20,
+          "rmse": 0.08737409794341172
+        },
+        {
+          "parameter": 60,
+          "rmse": 0.08435839279164976
+        }
+      ],
+      "selected": 60,
+      "criterion": "inner validation monthly-row RMSE; tie lower parameter",
+      "training_end": "2008-10-01",
+      "validation_start": "2008-10-31",
+      "risk_fit_label_end": "2010-11-01",
+      "risk_first_decision": "2010-11-30",
+      "final_fit_label_end": "2013-01-02",
+      "outer_first_decision": "2013-01-31"
+    },
+    {
+      "year": 2014,
+      "model": "Ridge",
+      "candidate_scores": [
+        {
+          "parameter": 0.1,
+          "rmse": 0.06124400637421194
+        },
+        {
+          "parameter": 10.0,
+          "rmse": 0.061289269176047996
+        },
+        {
+          "parameter": 1000.0,
+          "rmse": 0.058655107165703976
+        }
+      ],
+      "selected": 1000.0,
+      "criterion": "inner validation monthly-row RMSE; tie lower parameter",
+      "training_end": "2009-10-01",
+      "validation_start": "2009-10-30",
+      "risk_fit_label_end": "2011-11-01",
+      "risk_first_decision": "2011-11-30",
+      "final_fit_label_end": "2014-01-02",
+      "outer_first_decision": "2014-01-31"
+    },
+    {
+      "year": 2014,
+      "model": "LightGBM",
+      "candidate_scores": [
+        {
+          "parameter": 20,
+          "rmse": 0.06135075046144039
+        },
+        {
+          "parameter": 60,
+          "rmse": 0.06280485245579409
+        }
+      ],
+      "selected": 20,
+      "criterion": "inner validation monthly-row RMSE; tie lower parameter",
+      "training_end": "2009-10-01",
+      "validation_start": "2009-10-30",
+      "risk_fit_label_end": "2011-11-01",
+      "risk_first_decision": "2011-11-30",
+      "final_fit_label_end": "2014-01-02",
+      "outer_first_decision": "2014-01-31"
+    },
+    {
+      "year": 2015,
+      "model": "Ridge",
+      "candidate_scores": [
+        {
+          "parameter": 0.1,
+          "rmse": 0.05590492858876257
+        },
+        {
+          "parameter": 10.0,
+          "rmse": 0.05326002105170975
+        },
+        {
+          "parameter": 1000.0,
+          "rmse": 0.04425373690639031
+        }
+      ],
+      "selected": 1000.0,
+      "criterion": "inner validation monthly-row RMSE; tie lower parameter",
+      "training_end": "2010-10-01",
+      "validation_start": "2010-10-29",
+      "risk_fit_label_end": "2012-11-01",
+      "risk_first_decision": "2012-11-30",
+      "final_fit_label_end": "2015-01-02",
+      "outer_first_decision": "2015-01-30"
+    },
+    {
+      "year": 2015,
+      "model": "LightGBM",
+      "candidate_scores": [
+        {
+          "parameter": 20,
+          "rmse": 0.04781819003749929
+        },
+        {
+          "parameter": 60,
+          "rmse": 0.046295276640863754
+        }
+      ],
+      "selected": 60,
+      "criterion": "inner validation monthly-row RMSE; tie lower parameter",
+      "training_end": "2010-10-01",
+      "validation_start": "2010-10-29",
+      "risk_fit_label_end": "2012-11-01",
+      "risk_first_decision": "2012-11-30",
+      "final_fit_label_end": "2015-01-02",
+      "outer_first_decision": "2015-01-30"
+    },
+    {
+      "year": 2016,
+      "model": "Ridge",
+      "candidate_scores": [
+        {
+          "parameter": 0.1,
+          "rmse": 0.04822075193116058
+        },
+        {
+          "parameter": 10.0,
+          "rmse": 0.04552685827238817
+        },
+        {
+          "parameter": 1000.0,
+          "rmse": 0.03543640204140487
+        }
+      ],
+      "selected": 1000.0,
+      "criterion": "inner validation monthly-row RMSE; tie lower parameter",
+      "training_end": "2011-10-03",
+      "validation_start": "2011-10-31",
+      "risk_fit_label_end": "2013-11-01",
+      "risk_first_decision": "2013-11-29",
+      "final_fit_label_end": "2016-01-04",
+      "outer_first_decision": "2016-01-29"
+    },
+    {
+      "year": 2016,
+      "model": "LightGBM",
+      "candidate_scores": [
+        {
+          "parameter": 20,
+          "rmse": 0.037195659950923624
+        },
+        {
+          "parameter": 60,
+          "rmse": 0.03502526677156024
+        }
+      ],
+      "selected": 60,
+      "criterion": "inner validation monthly-row RMSE; tie lower parameter",
+      "training_end": "2011-10-03",
+      "validation_start": "2011-10-31",
+      "risk_fit_label_end": "2013-11-01",
+      "risk_first_decision": "2013-11-29",
+      "final_fit_label_end": "2016-01-04",
+      "outer_first_decision": "2016-01-29"
+    },
+    {
+      "year": 2017,
+      "model": "Ridge",
+      "candidate_scores": [
+        {
+          "parameter": 0.1,
+          "rmse": 0.0500207906452388
+        },
+        {
+          "parameter": 10.0,
+          "rmse": 0.04845696202761272
+        },
+        {
+          "parameter": 1000.0,
+          "rmse": 0.035400026908992535
+        }
+      ],
+      "selected": 1000.0,
+      "criterion": "inner validation monthly-row RMSE; tie lower parameter",
+      "training_end": "2012-10-01",
+      "validation_start": "2012-10-31",
+      "risk_fit_label_end": "2014-11-03",
+      "risk_first_decision": "2014-11-28",
+      "final_fit_label_end": "2017-01-03",
+      "outer_first_decision": "2017-01-31"
+    },
+    {
+      "year": 2017,
+      "model": "LightGBM",
+      "candidate_scores": [
+        {
+          "parameter": 20,
+          "rmse": 0.03371889464083918
+        },
+        {
+          "parameter": 60,
+          "rmse": 0.03037818692209578
+        }
+      ],
+      "selected": 60,
+      "criterion": "inner validation monthly-row RMSE; tie lower parameter",
+      "training_end": "2012-10-01",
+      "validation_start": "2012-10-31",
+      "risk_fit_label_end": "2014-11-03",
+      "risk_first_decision": "2014-11-28",
+      "final_fit_label_end": "2017-01-03",
+      "outer_first_decision": "2017-01-31"
+    },
+    {
+      "year": 2018,
+      "model": "Ridge",
+      "candidate_scores": [
+        {
+          "parameter": 0.1,
+          "rmse": 0.05408479236561061
+        },
+        {
+          "parameter": 10.0,
+          "rmse": 0.053138872895542394
+        },
+        {
+          "parameter": 1000.0,
+          "rmse": 0.04061726955530634
+        }
+      ],
+      "selected": 1000.0,
+      "criterion": "inner validation monthly-row RMSE; tie lower parameter",
+      "training_end": "2013-10-01",
+      "validation_start": "2013-10-31",
+      "risk_fit_label_end": "2015-11-02",
+      "risk_first_decision": "2015-11-30",
+      "final_fit_label_end": "2018-01-02",
+      "outer_first_decision": "2018-01-31"
+    },
+    {
+      "year": 2018,
+      "model": "LightGBM",
+      "candidate_scores": [
+        {
+          "parameter": 20,
+          "rmse": 0.03818401102438378
+        },
+        {
+          "parameter": 60,
+          "rmse": 0.03668378913200371
+        }
+      ],
+      "selected": 60,
+      "criterion": "inner validation monthly-row RMSE; tie lower parameter",
+      "training_end": "2013-10-01",
+      "validation_start": "2013-10-31",
+      "risk_fit_label_end": "2015-11-02",
+      "risk_first_decision": "2015-11-30",
+      "final_fit_label_end": "2018-01-02",
+      "outer_first_decision": "2018-01-31"
+    },
+    {
+      "year": 2019,
+      "model": "Ridge",
+      "candidate_scores": [
+        {
+          "parameter": 0.1,
+          "rmse": 0.0469361738374871
+        },
+        {
+          "parameter": 10.0,
+          "rmse": 0.046085647869317806
+        },
+        {
+          "parameter": 1000.0,
+          "rmse": 0.0407532756142242
+        }
+      ],
+      "selected": 1000.0,
+      "criterion": "inner validation monthly-row RMSE; tie lower parameter",
+      "training_end": "2014-10-01",
+      "validation_start": "2014-10-31",
+      "risk_fit_label_end": "2016-11-01",
+      "risk_first_decision": "2016-11-30",
+      "final_fit_label_end": "2019-01-02",
+      "outer_first_decision": "2019-01-31"
+    },
+    {
+      "year": 2019,
+      "model": "LightGBM",
+      "candidate_scores": [
+        {
+          "parameter": 20,
+          "rmse": 0.041396676151997186
+        },
+        {
+          "parameter": 60,
+          "rmse": 0.041102976338001834
+        }
+      ],
+      "selected": 60,
+      "criterion": "inner validation monthly-row RMSE; tie lower parameter",
+      "training_end": "2014-10-01",
+      "validation_start": "2014-10-31",
+      "risk_fit_label_end": "2016-11-01",
+      "risk_first_decision": "2016-11-30",
+      "final_fit_label_end": "2019-01-02",
+      "outer_first_decision": "2019-01-31"
+    },
+    {
+      "year": 2020,
+      "model": "Ridge",
+      "candidate_scores": [
+        {
+          "parameter": 0.1,
+          "rmse": 0.03707555998716698
+        },
+        {
+          "parameter": 10.0,
+          "rmse": 0.03684026511349092
+        },
+        {
+          "parameter": 1000.0,
+          "rmse": 0.0338166568485502
+        }
+      ],
+      "selected": 1000.0,
+      "criterion": "inner validation monthly-row RMSE; tie lower parameter",
+      "training_end": "2015-10-01",
+      "validation_start": "2015-10-30",
+      "risk_fit_label_end": "2017-11-01",
+      "risk_first_decision": "2017-11-30",
+      "final_fit_label_end": "2020-01-02",
+      "outer_first_decision": "2020-01-31"
+    },
+    {
+      "year": 2020,
+      "model": "LightGBM",
+      "candidate_scores": [
+        {
+          "parameter": 20,
+          "rmse": 0.0326344894897283
+        },
+        {
+          "parameter": 60,
+          "rmse": 0.0329024982072605
+        }
+      ],
+      "selected": 20,
+      "criterion": "inner validation monthly-row RMSE; tie lower parameter",
+      "training_end": "2015-10-01",
+      "validation_start": "2015-10-30",
+      "risk_fit_label_end": "2017-11-01",
+      "risk_first_decision": "2017-11-30",
+      "final_fit_label_end": "2020-01-02",
+      "outer_first_decision": "2020-01-31"
+    },
+    {
+      "year": 2021,
+      "model": "Ridge",
+      "candidate_scores": [
+        {
+          "parameter": 0.1,
+          "rmse": 0.03740852183862617
+        },
+        {
+          "parameter": 10.0,
+          "rmse": 0.03750130049740259
+        },
+        {
+          "parameter": 1000.0,
+          "rmse": 0.03467515282785763
+        }
+      ],
+      "selected": 1000.0,
+      "criterion": "inner validation monthly-row RMSE; tie lower parameter",
+      "training_end": "2016-10-03",
+      "validation_start": "2016-10-31",
+      "risk_fit_label_end": "2018-11-01",
+      "risk_first_decision": "2018-11-30",
+      "final_fit_label_end": "2021-01-04",
+      "outer_first_decision": "2021-01-29"
+    },
+    {
+      "year": 2021,
+      "model": "LightGBM",
+      "candidate_scores": [
+        {
+          "parameter": 20,
+          "rmse": 0.03471304032548476
+        },
+        {
+          "parameter": 60,
+          "rmse": 0.03547269864190024
+        }
+      ],
+      "selected": 20,
+      "criterion": "inner validation monthly-row RMSE; tie lower parameter",
+      "training_end": "2016-10-03",
+      "validation_start": "2016-10-31",
+      "risk_fit_label_end": "2018-11-01",
+      "risk_first_decision": "2018-11-30",
+      "final_fit_label_end": "2021-01-04",
+      "outer_first_decision": "2021-01-29"
+    },
+    {
+      "year": 2022,
+      "model": "Ridge",
+      "candidate_scores": [
+        {
+          "parameter": 0.1,
+          "rmse": 0.05105336515908873
+        },
+        {
+          "parameter": 10.0,
+          "rmse": 0.051200419225877945
+        },
+        {
+          "parameter": 1000.0,
+          "rmse": 0.05137036242123357
+        }
+      ],
+      "selected": 0.1,
+      "criterion": "inner validation monthly-row RMSE; tie lower parameter",
+      "training_end": "2017-10-02",
+      "validation_start": "2017-10-31",
+      "risk_fit_label_end": "2019-11-01",
+      "risk_first_decision": "2019-11-29",
+      "final_fit_label_end": "2022-01-03",
+      "outer_first_decision": "2022-01-31"
+    },
+    {
+      "year": 2022,
+      "model": "LightGBM",
+      "candidate_scores": [
+        {
+          "parameter": 20,
+          "rmse": 0.051249453117084696
+        },
+        {
+          "parameter": 60,
+          "rmse": 0.05012821936573707
+        }
+      ],
+      "selected": 60,
+      "criterion": "inner validation monthly-row RMSE; tie lower parameter",
+      "training_end": "2017-10-02",
+      "validation_start": "2017-10-31",
+      "risk_fit_label_end": "2019-11-01",
+      "risk_first_decision": "2019-11-29",
+      "final_fit_label_end": "2022-01-03",
+      "outer_first_decision": "2022-01-31"
+    },
+    {
+      "year": 2023,
+      "model": "Ridge",
+      "candidate_scores": [
+        {
+          "parameter": 0.1,
+          "rmse": 0.09183032034753522
+        },
+        {
+          "parameter": 10.0,
+          "rmse": 0.09168618709469765
+        },
+        {
+          "parameter": 1000.0,
+          "rmse": 0.08248555370418363
+        }
+      ],
+      "selected": 1000.0,
+      "criterion": "inner validation monthly-row RMSE; tie lower parameter",
+      "training_end": "2018-10-01",
+      "validation_start": "2018-10-31",
+      "risk_fit_label_end": "2020-11-02",
+      "risk_first_decision": "2020-11-30",
+      "final_fit_label_end": "2023-01-03",
+      "outer_first_decision": "2023-01-31"
+    },
+    {
+      "year": 2023,
+      "model": "LightGBM",
+      "candidate_scores": [
+        {
+          "parameter": 20,
+          "rmse": 0.08115706153153245
+        },
+        {
+          "parameter": 60,
+          "rmse": 0.08477513625575872
+        }
+      ],
+      "selected": 20,
+      "criterion": "inner validation monthly-row RMSE; tie lower parameter",
+      "training_end": "2018-10-01",
+      "validation_start": "2018-10-31",
+      "risk_fit_label_end": "2020-11-02",
+      "risk_first_decision": "2020-11-30",
+      "final_fit_label_end": "2023-01-03",
+      "outer_first_decision": "2023-01-31"
+    }
+  ],
+  "environment": {
+    "python": "3.13.13 | packaged by Anaconda, Inc. | (main, Apr 14 2026, 06:14:06) [Clang 20.1.8 ]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "sklearn": "1.8.0",
+    "lightgbm": "4.6.0",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5"
+  },
+  "limits": [
+    "No trading backtest, risk or benchmark comparison",
+    "Inputs not PIT certified or M2 accepted",
+    "Lookback/candidate features not final",
+    "Historical returns already observed; not untouched test",
+    "LightGBM cross-platform reproducibility unresolved",
+    "No participant signoff"
+  ]
+}

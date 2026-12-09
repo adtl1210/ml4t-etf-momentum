@@ -1,0 +1,71 @@
+# DRAFT / NOT EXECUTABLE / NOT FROZEN / NO HOLDOUT AUTHORIZATION
+# Documents the exploratory development code and proposed chronology.
+project: us_equity_etf_momentum
+snapshot:
+  source: Yahoo Finance via yfinance, with documented QQQ correction
+  end_inclusive: '2023-12-29'
+  panel_sha256: 18a7f9fa4d786edacadd269d5acb4688feb5282a6fd2e7d6bb246de2b71d4cba
+  features_sha256: aad5727a2f17243c7e4eb31ad7be8ca112be56622069521aacd186fd67cc9896
+  point_in_time_certified: false
+  retrospective_universe: true
+  tickers: [IJH, IWB, IWD, IWF, IWM, IWN, IYR, MDY, QQQ, SPY, VTV, VUG, XLB, XLE, XLI, XLK, XLP, XLU, XLV, XLY]
+selection:
+  final_primary_strategy: null  # pending user decision and review
+  candidate_strategies: [Rule_skip21, TSMOM_full252, Ridge, LightGBM]
+  assets_max: 5
+  per_asset_target_max: 0.20
+  score_requirement: positive
+  minimum_median_dollar_volume_63d_usd: 5000000
+  remaining_weight: cash
+  decision_time: last_exchange_session_close_each_month
+  execution_time: next_exchange_session_open_subject_to_limits
+labels:
+  convention: entry_next_open_to_following_decision_next_open_gross_distributions
+  interest_on_cash: 0
+  fixed_21_session_target: false
+validation:
+  development_outer_years: [2013, 2023]
+  model_selection: 24_consecutive_earlier_decision_months_rmse
+  risk_calibration: 25_consecutive_close_nav_marks_for_24_monthly_returns
+  partition_purge: label_end_strictly_before_next_partition_first_decision
+  risk_selection: highest_net_monthly_sharpe_cash_zero
+  tie_tolerances: {sharpe_absolute: 0.000001, turnover_absolute: 0.000001}
+  tie_order: [lower_turnover, A, B, C]
+  no_valid_score: A
+  period_not_prospectively_registered: true
+risk:
+  volatility: SPY_21_session_arithmetic_total_returns_annualized
+  high_volatility_cutoff: training_month_end_80th_percentile
+  min_training_months: 24
+  candidates:
+    A: {normal: [0.05, 0.10, 0.15], high_vol: [0.05, 0.10, 0.15]}
+    B: {normal: [0.04, 0.08, 0.12], high_vol: [0.06, 0.12, 0.18]}
+    C: {normal: [0.045, 0.09, 0.135], high_vol: [0.055, 0.11, 0.165]}
+  threshold_meanings: [warning, half_target, no_new_buys]
+  high_vol_multiplier: 0.5
+  drawdown_reduce_multiplier: 0.5
+  hard_stop_drawdown: 0.20
+  hard_stop_behavior: seek_next_open_liquidation_subject_to_capacity_no_restart
+  recovery: wait_3_calendar_months_and_spy_above_ma200_and_63d_return_positive_and_dd_below_no_buy
+  recovery_ramp: [0.25, 0.50, 1.0]
+  target_completion: at_least_95_percent_prior_usd_targets_cancel_remaining_buys
+  lost_recovery_signal: no_new_buys_restart_at_25_when_restored
+execution_assumptions:
+  starting_cash_usd: 100000
+  cost_bps_per_fill_side: 5
+  max_fill_fraction_of_prior_day_adv20: 0.01
+  dividend_primary: claims_in_nav_not_in_buying_power
+  settlement_model: development_engine_session_offsets_not_broker_verified
+  prices_and_distributions_units_verified: false
+  forced_terminal_liquidation: false
+metrics:
+  daily_returns: consecutive_positive_nav_pairs_no_initial_pseudo_return
+  annualization: 252_sessions
+  monthly_risk_sharpe_annualization: sqrt_12
+holdout:
+  dates: ['2024-01-01', '2025-12-31']
+  state: SEALED_NOT_APPROVED
+  opening_signal: last_2023_session_close
+  opening_account: fresh_100000_cash
+  terminal_nav: final_2025_close_no_forced_liquidation
+  blockers: [strategy_selection, exposure_audit, code_review, data_lineage, holdout_runner, reproducibility]

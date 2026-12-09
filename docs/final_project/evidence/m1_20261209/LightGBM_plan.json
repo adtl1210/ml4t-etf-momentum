@@ -1,0 +1,36 @@
+{
+  "created_utc": "2026-12-09T07:20:10.805117+00:00",
+  "classification": "POST_OBSERVATION_EXPLORATORY_NOT_FROZEN",
+  "strategy": "LightGBM",
+  "holdout_used": false,
+  "selection": "A/B/C on 24 prior validation months by net monthly Sharpe, tie turnover then A/B/C; fallback A",
+  "inner_account": "fresh 100k at first decision close; 25 consecutive month-end NAVs form 24 actual monthly returns",
+  "outer_account": "one continuous account 2013-01-31 to 2023-11-30; annual candidate and training q80 switch; no reset",
+  "cash_rate": 0,
+  "fee_bps_per_side": 5,
+  "dividends": "all claims restricted from buying power",
+  "model_validation": "model hyperparameters selected on 24 earlier months; risk selection uses later 24 month-to-month NAV returns; all labels purged",
+  "inputs": {
+    "panel_corrected.parquet": "18a7f9fa4d786edacadd269d5acb4688feb5282a6fd2e7d6bb246de2b71d4cba",
+    "features_monthly_corrected.parquet": "aad5727a2f17243c7e4eb31ad7be8ca112be56622069521aacd186fd67cc9896",
+    "decision_targets.csv": "fde12ead00550db01a8925d91d32b834600a755462581a4b7d33c2251207a30e",
+    "decision_summary.csv": "4a0d7dcadbd204a4159de9957d31812ce8f255ad05cfb408e6bd5a108b0831a8",
+    "receipt.json": "4e088b14fed14cdcd8291db3edbf597c27a536a4ef11d9fb5b6046ef0e01b1cd"
+  },
+  "code_sha256": {
+    "run_nested_development_v2.py": "dbcfa2613a106186f46de8246e473f3ca12ce1ca9ae69f4e93b6a614b8b13cc2",
+    "nested_account.py": "27dc36afa1fa66fd9c293a3814abb2cebc61e75292749f5bf7b0e5b7b2e0ba77",
+    "fit_development_models_v2.py": "15753372fb86cb370a8a71d88ea7885802d7ec70f591b76f83fc0f87a3a7e2cd",
+    "cv_time_v2.py": "06e8dd9fd62263dc337bd4b38a78a0197e6704bf3e3735573b8c21d5f1dbbd78",
+    "time_metrics_v2.py": "99e02e8ba3f900b6aace5cd312b99e46e033e6a08b3f230858a7a16c78356e9f"
+  },
+  "limitations": [
+    "All choices follow previously observed development results",
+    "Not a frozen or untouched evaluation",
+    "Yahoo vendor units and PIT not certified; retrospective 20-ETF universe",
+    "Model and risk selection are sequential on distinct historical windows",
+    "M3 must review recovery semantics, state transitions, broker settlement and accounting",
+    "Prior LightGBM cross-platform reproducibility unresolved",
+    "No independent rerun or holdout"
+  ]
+}

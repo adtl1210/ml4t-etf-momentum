@@ -1,0 +1,11 @@
+{
+  "same_operator_same_machine": true,
+  "independent": false,
+  "holdout_used": false,
+  "files": {
+    "nav.csv": true,
+    "trades.csv": true,
+    "events.json": true,
+    "calibration.json": true
+  }
+}
