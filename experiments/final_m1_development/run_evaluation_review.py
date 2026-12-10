@@ -52,8 +52,18 @@ def main(argv=None):
     check_protocol(record)
     check_development_inputs(record,a.dev_raw_dir)
     download=json.loads(a.download_receipt.read_text())
-    if download.get('freeze_commit')!=record['freeze_commit'] or download.get('freeze_tag')!=record['freeze_tag']:
+    source_commit=record.get('source_download_freeze_commit',record['freeze_commit'])
+    source_tag=record.get('source_download_freeze_tag',record['freeze_tag'])
+    if download.get('freeze_commit')!=source_commit or download.get('freeze_tag')!=source_tag:
         raise ValueError('download receipt is for a different freeze')
+    if record.get('source_download_receipt_sha256') and sha(a.download_receipt)!=record['source_download_receipt_sha256']:
+        raise ValueError('download receipt hash differs from amendment freeze')
+    amendment=None
+    if record.get('split_amendment_path'):
+        path=(ROOT/record['split_amendment_path']).resolve()
+        if not path.is_relative_to(ROOT.resolve()) or not path.is_file() or sha(path)!=record.get('split_amendment_sha256'):
+            raise ValueError('split amendment not bound to freeze')
+        amendment=json.loads(path.read_text())
     if sha(a.selection_manifest)!=record['selected_manifest_sha256']:
         raise ValueError('selected manifest hash mismatch')
     manifest=json.loads(a.selection_manifest.read_text())
@@ -68,7 +78,7 @@ def main(argv=None):
              'independent_review_completed':record.get('independent_review_completed'),
              'freeze_record_sha256':sha(a.freeze_record),'manifest_sha256':sha(a.selection_manifest),
              'download_receipt_sha256':sha(a.download_receipt),'development_panel_sha256':sha(a.dev_panel),
-             'classification':'ADAPTIVE_WALK_FORWARD_NOT_PRISTINE_FIXED_MODEL',
+             'classification':'ADAPTIVE_WALK_FORWARD_EXPLORATORY_AFTER_DATA_REVIEW_NOT_PRISTINE',
              'limits':['Yahoo historical values and universe not certified PIT',
                        'Uncertainty remains about other participants historical raw-data exposure',
                        'Single Mac run; earlier Windows LightGBM discrepancy unresolved',
@@ -80,7 +90,12 @@ def main(argv=None):
     with a.access_record.open('x') as f:json.dump(receipt,f,indent=2);f.write('\n')
     try:
         panel=load_verified_panel(dev_panel=a.dev_panel,selection_manifest=a.selection_manifest,
-                                  access_receipt=a.download_receipt,holdout_dir=a.holdout_dir)
+                                  access_receipt=a.download_receipt,holdout_dir=a.holdout_dir,split_amendment=amendment)
+        if amendment is not None:
+            receipt['split_amendment_sha256']=record['split_amendment_sha256']
+            receipt['share_basis']=panel.attrs['share_basis']
+            receipt['vendor_split_events']=panel.attrs['observed_vendor_splits']
+            receipt['limits'].extend(amendment['limitations'])
         accounts,fits,metrics=evaluate(panel,record['universe'])
         a.output_dir.mkdir(parents=True)
         for name,result in accounts.items():

@@ -1,0 +1,66 @@
+{
+  "classification": "PRE_PERFORMANCE_AMENDMENT_AFTER_HOLDOUT_DATA_ACCESS",
+  "date_utc": "2026-12-10",
+  "reason": "The frozen fail-closed data audit found six actual split events. No strategy or benchmark performance was computed before this amendment.",
+  "share_basis": "yahoo_post_split_equivalent_assumed",
+  "expected_split_events": [
+    {
+      "symbol": "IJH",
+      "date": "2024-02-22",
+      "factor": 5.0
+    },
+    {
+      "symbol": "XLB",
+      "date": "2025-12-05",
+      "factor": 2.0
+    },
+    {
+      "symbol": "XLE",
+      "date": "2025-12-05",
+      "factor": 2.0
+    },
+    {
+      "symbol": "XLK",
+      "date": "2025-12-05",
+      "factor": 2.0
+    },
+    {
+      "symbol": "XLU",
+      "date": "2025-12-05",
+      "factor": 2.0
+    },
+    {
+      "symbol": "XLY",
+      "date": "2025-12-05",
+      "factor": 2.0
+    }
+  ],
+  "treatment": "Use Yahoo split-adjusted OHLC and distribution amounts on a common end-of-vintage equivalent-share basis; do not multiply positions at the event again. Preserve original event factors. Zero split in engine input represents already-normalized units, not absence of an event.",
+  "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1100663/000119312523298660/d611816d497.htm",
+    "https://investors.statestreet.com/investor-news-events/press-releases/news-details/2025/State-Street-Investment-Management-Announces-Share-Splits-for-Five-Select-Sector-SPDR-ETFs/default.aspx",
+    "https://github.com/clojure-finance/clj-yfinance"
+  ],
+  "checks": [
+    "State Street reported 2025-11-18 closing prices for all five sector ETFs; exactly twice the corresponding Yahoo close, rounded to cents",
+    "IJH 2023-12-20 Yahoo close times five was within 0.04 percent of the issuer NAV; NAV and close differ conceptually",
+    "One XLK distribution differs by 0.00007 USD from a rounded split-adjusted secondary listing; the entire distribution series has not been certified",
+    "Across all 480 ticker-month decisions including the December 2023 boundary, each 63-session median dollar volume remained above $5m even divided by five; this does not certify volume units."
+  ],
+  "limitations": [
+    "This assumption is not proof of historical vendor volume or per-share dividend basis",
+    "Equivalent shares can represent fractional pre-split actual shares; rounding and trade capacity are approximate",
+    "Historical post-split basis embeds future corporate-action information and is not PIT-certified",
+    "Event and selected price checks occurred after opening 2024-2025 data, so the evaluation is not a pristine holdout",
+    "An unlisted or mismatched split causes the adapter to stop"
+  ],
+  "unchanged_choices": [
+    "LightGBM fixed parameters and annual refit",
+    "risk candidate C",
+    "top 5 positive scores",
+    "benchmark definitions",
+    "5 bps per side",
+    "cash rate zero",
+    "dividend claims restricted from buying power"
+  ]
+}
