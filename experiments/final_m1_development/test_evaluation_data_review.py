@@ -33,4 +33,15 @@ class DataAdapterTests(unittest.TestCase):
   self.receipt['records'][0]['sha256']=sha(p);self.access.write_text(json.dumps(self.receipt))
   with self.assertRaisesRegex(ValueError,'split-event'):self.load()
 
+ def test_reviewed_equivalent_split_preserves_event_and_does_not_change_price(self):
+  p=self.hold/'S00_2024_2025.csv';x=pd.read_csv(p);x.loc[0,'Stock Splits']=2.;x.to_csv(p,index=False)
+  self.receipt['records'][0]['sha256']=sha(p);self.access.write_text(json.dumps(self.receipt))
+  amendment={'share_basis':'yahoo_post_split_equivalent_assumed',
+             'expected_split_events':[{'symbol':'S00','date':'2024-01-02','factor':2.}]}
+  data=load_verified_panel(dev_panel=self.panel,selection_manifest=self.manifest,access_receipt=self.access,holdout_dir=self.hold,split_amendment=amendment)
+  row=data[(data.symbol=='S00')&(data.date=='2024-01-02')].iloc[0]
+  self.assertEqual(row.vendor_split,2.);self.assertEqual(row['split'],0.);self.assertEqual(row.open,100.)
+  amendment['expected_split_events'][0]['factor']=5.
+  with self.assertRaisesRegex(ValueError,'differ from'):load_verified_panel(dev_panel=self.panel,selection_manifest=self.manifest,access_receipt=self.access,holdout_dir=self.hold,split_amendment=amendment)
+
 if __name__=='__main__':unittest.main()
