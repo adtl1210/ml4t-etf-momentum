@@ -1,0 +1,19 @@
+{
+  "classification": "METADATA_REVIEW_ONLY",
+  "candidate_checks": "PASS",
+  "candidate_receipt_sha256": "759a92525a9eb9aa249c2c10a5dd3b004701d25d58342a1ba6d7a973b6982679",
+  "selected_model": "LightGBM",
+  "holdout_status": "SEALED_NOT_READY",
+  "open_authorized": false,
+  "market_data_read": false,
+  "unresolved": [
+    "no reviewed holdout-capable account runner",
+    "2024\u20132025 source and corporate actions not verified",
+    "settlement and exchange calendars not verified on actual evaluation inputs",
+    "full point-in-time data vintage and historical universe not certified",
+    "exposure status for others and raw data not fully reconstructed",
+    "final protocol and artifacts not frozen",
+    "LightGBM cross-platform discrepancy unresolved"
+  ],
+  "warning": "Candidate hashes and this metadata check do not certify source truth or authorize a holdout run."
+}
