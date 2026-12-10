@@ -1,0 +1,53 @@
+{
+  "classification": "SAME_MAC_RECONSTRUCTION_NOT_M2_RERUN",
+  "holdout_used": false,
+  "qqq_exact_byte_hash_reconstructed": "50432b565f001f00692874e10960b863343b494cf6c6199f51c100b757fb3d4a",
+  "panel_byte_identical_to_m1": true,
+  "features_byte_identical_to_m1": true,
+  "qqq_numeric_differences_using_local_parser": [
+    {
+      "column": "Open",
+      "different_rows": 0,
+      "max_absolute_difference": 0.0
+    },
+    {
+      "column": "High",
+      "different_rows": 0,
+      "max_absolute_difference": 0.0
+    },
+    {
+      "column": "Low",
+      "different_rows": 0,
+      "max_absolute_difference": 0.0
+    },
+    {
+      "column": "Close",
+      "different_rows": 0,
+      "max_absolute_difference": 0.0
+    },
+    {
+      "column": "Volume",
+      "different_rows": 0,
+      "max_absolute_difference": 0.0
+    },
+    {
+      "column": "Dividends",
+      "different_rows": 0,
+      "max_absolute_difference": 0.0
+    },
+    {
+      "column": "Stock Splits",
+      "different_rows": 0,
+      "max_absolute_difference": 0.0
+    },
+    {
+      "column": "Capital Gains",
+      "different_rows": 0,
+      "max_absolute_difference": 0.0
+    }
+  ],
+  "caveats": [
+    "M2 Windows panel/features unavailable for direct cell-level comparison",
+    "Identical reconstruction on one Mac does not reproduce Windows or establish PIT"
+  ]
+}

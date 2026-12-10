@@ -1,0 +1,69 @@
+{
+  "first": {
+    "python": "3.14.6",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "pandas": "3.0.3",
+    "numpy": "2.4.6",
+    "pyarrow": "23.0.1"
+  },
+  "second": {
+    "python": "3.14.8",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "pandas": "3.0.6",
+    "numpy": "2.5.4",
+    "pyarrow": "26.0.0"
+  },
+  "tables": [
+    {
+      "file": "panel_corrected.parquet",
+      "status": "DIFFERENT",
+      "file_bytes_identical": false,
+      "rows": [
+        90580,
+        90580
+      ],
+      "columns_differing_at_12_digits": [
+        "dollar_volume",
+        "ret_cc",
+        "ret_oo"
+      ]
+    },
+    {
+      "file": "features_monthly_corrected.parquet",
+      "status": "DIFFERENT",
+      "file_bytes_identical": false,
+      "rows": [
+        4320,
+        4320
+      ],
+      "columns_differing_at_12_digits": [
+        "beta_spy_126",
+        "dist_ma200",
+        "downside_63",
+        "mdd_63",
+        "mom_126",
+        "mom_126_vol",
+        "mom_21",
+        "mom_252_full",
+        "mom_252_skip21",
+        "mom_63",
+        "rel_mom_spy_63",
+        "rev_5",
+        "rvol_126",
+        "rvol_21",
+        "rvol_63",
+        "rvol_ratio_21_63"
+      ]
+    },
+    {
+      "file": "QQQ_2006_2023.csv",
+      "status": "EQUAL_TO_12_SIGNIFICANT_DIGITS",
+      "file_bytes_identical": false,
+      "rows": [
+        4529,
+        4529
+      ],
+      "columns_differing_at_12_digits": []
+    }
+  ]
+}
