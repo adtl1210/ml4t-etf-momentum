@@ -1,0 +1,9 @@
+{
+  "classification": "SAME_OPERATOR_SAME_MAC_NOT_INDEPENDENT",
+  "holdout_used": false,
+  "matches": {
+    "candidate_signal_20231229.csv": true,
+    "lightgbm_candidate.txt": true
+  },
+  "note": "Repeated after metadata-only code change; prior runs preserved."
+}

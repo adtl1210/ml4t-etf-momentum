@@ -1,0 +1,25 @@
+{
+  "created_utc": "2026-12-10T02:06:10.088797+00:00",
+  "classification": "POST_OBSERVATION_CANDIDATE_NOT_FROZEN",
+  "holdout_used": false,
+  "decision_date": "2023-12-29",
+  "objective": "review-only LightGBM preparation; no 2024+ data or trades",
+  "setup_sha256": "677f46d0b6c6dca2c1aad7997dee8c04ea551b59c64114d1769907f99363339f",
+  "lock_sha256": "89d00b513d73faafedb9f0a2a1665f23399045a665f4f109f7a26b3eaa29e85a",
+  "script_sha256": "1157d3c1d37a6589b78addd2bc3c67096785e820d8cd0c60394dd1bc7eaaf2b0",
+  "environment": {
+    "python": "3.13.13 | packaged by Anaconda, Inc. | (main, Apr 14 2026, 06:14:06) [Clang 20.1.8 ]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "lightgbm": "4.6.0",
+    "scikit_learn": "1.8.0",
+    "exchange_calendars": "4.13.1"
+  },
+  "known_limits": [
+    "Retrospective Yahoo snapshot not PIT certified",
+    "Selection after prior development outcomes",
+    "Cross-platform LightGBM discrepancy unresolved",
+    "No approved holdout engine or freeze"
+  ]
+}

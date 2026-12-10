@@ -1,0 +1,88 @@
+{
+  "classification": "POST_OBSERVATION_CANDIDATE_NOT_FROZEN",
+  "holdout_used": false,
+  "decision_date": "2023-12-29",
+  "training_last_decision": "2023-10-31",
+  "training_last_label_end": "2023-12-01",
+  "model_tune_first": "2019-09-30",
+  "model_tune_last": "2021-08-31",
+  "model_train_last_label_end": "2019-09-03",
+  "model_trials": [
+    {
+      "parameter": 20,
+      "rmse": 0.07544218798156782
+    },
+    {
+      "parameter": 60,
+      "rmse": 0.0816945512882806
+    }
+  ],
+  "selected_parameter": 20,
+  "risk_fit_last_label_end": "2021-10-01",
+  "risk_first_mark": "2021-10-29",
+  "risk_last_mark": "2023-10-31",
+  "risk_return_months": 24,
+  "risk_results": {
+    "A": {
+      "sharpe": -0.7991142740348032,
+      "turnover": 7.871369426441017
+    },
+    "B": {
+      "sharpe": -1.0648246580932879,
+      "turnover": 5.484015190711546
+    },
+    "C": {
+      "sharpe": -0.6769401419680394,
+      "turnover": 6.582405966862921
+    }
+  },
+  "risk_candidate": "C",
+  "risk_selection_reason": "highest_sharpe",
+  "final_training_q80": 0.20531055294417155,
+  "risk_training_q80": 0.2009926617786704,
+  "selected_etfs": [
+    "IWN",
+    "IYR",
+    "IWM",
+    "XLK",
+    "QQQ"
+  ],
+  "decision_spy_vol21": 0.09257518841550177,
+  "opening_vol_multiplier": 1.0,
+  "unscaled_target_cash_weight": 0.0,
+  "initial_target_cash_weight_after_vol_gate": 0.0,
+  "target_note": "target at decision only; actual execution, fills and fees unknown",
+  "features": [
+    "mom_21",
+    "mom_63",
+    "mom_126",
+    "mom_252_skip21",
+    "mom_126_vol",
+    "rev_5",
+    "dist_ma200",
+    "rvol_21",
+    "rvol_63",
+    "rvol_ratio_21_63",
+    "mdd_63",
+    "beta_spy_126",
+    "corr_spy_iwm_63",
+    "spy_rvol_pct",
+    "cs_rank_mom_126",
+    "mom_252_full",
+    "downside_63",
+    "rvol_126",
+    "rel_mom_spy_63",
+    "market_breadth_ma200_all20"
+  ],
+  "outputs": {
+    "plan.json": "b21458a975dae069e432e50480824ad84a3499966084cad6d8c28385309ba5c8",
+    "candidate_signal_20231229.csv": "f2ff8e717a0b933e4a9636403f772752ed037264431b2f5f00b954c2cb01672e",
+    "lightgbm_candidate.txt": "3d8c0ea4d9425e67198998762786f62497d8f47654c2a1fea05e8b675d3aaf1c"
+  },
+  "limitations": [
+    "Retrospective Yahoo snapshot not PIT certified",
+    "Selection after prior development outcomes",
+    "Cross-platform LightGBM discrepancy unresolved",
+    "No approved holdout engine or freeze"
+  ]
+}
