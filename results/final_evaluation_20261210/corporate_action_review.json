@@ -1,0 +1,63 @@
+{
+  "recorded_utc": "2026-12-10T06:32:04.587471+00:00",
+  "classification": "DATA_REVIEW_AFTER_HOLDOUT_ACCESS_BEFORE_PERFORMANCE",
+  "download_receipt_sha256": "8152e5e8570fb106bf44c27e8e9c17365ef7f727d0f2da60c56df5a355a17990",
+  "success": 20,
+  "all_ohlcv_bad_rows": 0,
+  "zero_volume_rows": 0,
+  "combined_rows": 100620,
+  "exchange_sessions": 5031,
+  "events": [
+    {
+      "symbol": "IJH",
+      "date": "2024-02-22",
+      "factor": 5.0
+    },
+    {
+      "symbol": "XLB",
+      "date": "2025-12-05",
+      "factor": 2.0
+    },
+    {
+      "symbol": "XLE",
+      "date": "2025-12-05",
+      "factor": 2.0
+    },
+    {
+      "symbol": "XLK",
+      "date": "2025-12-05",
+      "factor": 2.0
+    },
+    {
+      "symbol": "XLU",
+      "date": "2025-12-05",
+      "factor": 2.0
+    },
+    {
+      "symbol": "XLY",
+      "date": "2025-12-05",
+      "factor": 2.0
+    }
+  ],
+  "issuer_price_sample": {
+    "date": "2025-11-18",
+    "symbols": [
+      "XLK",
+      "XLY",
+      "XLE",
+      "XLU",
+      "XLB"
+    ],
+    "test": "twice Yahoo split-adjusted close matched issuer prices to cent",
+    "source": "https://investors.statestreet.com/investor-news-events/press-releases/news-details/2025/State-Street-Investment-Management-Announces-Share-Splits-for-Five-Select-Sector-SPDR-ETFs/default.aspx"
+  },
+  "ijh_split_source": "https://www.sec.gov/Archives/edgar/data/1100663/000119312523298660/d611816d497.htm",
+  "minimum_monthly_median_dollar_volume_over_threshold": 22.27,
+  "monthly_ticker_observations_above_threshold_even_divided_by_five": 480,
+  "monthly_ticker_observations_total": 480,
+  "limitations": [
+    "These are targeted checks, not complete validation of prices, volume, distributions, or PIT",
+    "Prices and metadata were inspected before model performance; no pristine holdout claim",
+    "Split-equivalent share and volume basis remains an assumption"
+  ]
+}

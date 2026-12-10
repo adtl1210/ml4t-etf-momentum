@@ -1,0 +1,195 @@
+{
+  "status": "COMPLETE",
+  "created_utc": "2026-12-10T06:34:59.699787+00:00",
+  "freeze_commit": "12202ef006de416a7a332a36b633b71bc14cedfa",
+  "freeze_tag": "holdout-split-amendment-20261210",
+  "review_mode": "USER_AUTHORIZED_SOLE_OPERATOR",
+  "approved_by": [
+    "M1"
+  ],
+  "independent_review_completed": false,
+  "freeze_record_sha256": "1daa0e8a1ca8ac87e6edbdbeddf9687c1b47ffbd9e048e28b3002e6a84bc6754",
+  "manifest_sha256": "7cce01e36be28c5bc8d2b1ee9f3c7a62766c528a9f7142a4d27e4f1bf9fc650c",
+  "download_receipt_sha256": "8152e5e8570fb106bf44c27e8e9c17365ef7f727d0f2da60c56df5a355a17990",
+  "development_panel_sha256": "18a7f9fa4d786edacadd269d5acb4688feb5282a6fd2e7d6bb246de2b71d4cba",
+  "classification": "ADAPTIVE_WALK_FORWARD_EXPLORATORY_AFTER_DATA_REVIEW_NOT_PRISTINE",
+  "limits": [
+    "Yahoo historical values and universe not certified PIT",
+    "Uncertainty remains about other participants historical raw-data exposure",
+    "Single Mac run; earlier Windows LightGBM discrepancy unresolved",
+    "All distributions restricted from buying power",
+    "Share/price basis and dividend completeness not independently certified",
+    "2024 labels are used for the precommitted 2025 annual refit",
+    "No independent M3 review; sole-user authorization recorded",
+    "This assumption is not proof of historical vendor volume or per-share dividend basis",
+    "Equivalent shares can represent fractional pre-split actual shares; rounding and trade capacity are approximate",
+    "Historical post-split basis embeds future corporate-action information and is not PIT-certified",
+    "Event and selected price checks occurred after opening 2024-2025 data, so the evaluation is not a pristine holdout",
+    "An unlisted or mismatched split causes the adapter to stop"
+  ],
+  "split_amendment_sha256": "11d3456a45589039a360fa7ca30bff7abf79960a7522903f8a407eed5745edaf",
+  "share_basis": "yahoo_post_split_equivalent_assumed",
+  "vendor_split_events": [
+    {
+      "symbol": "IJH",
+      "date": "2024-02-22",
+      "factor": 5.0
+    },
+    {
+      "symbol": "XLB",
+      "date": "2025-12-05",
+      "factor": 2.0
+    },
+    {
+      "symbol": "XLE",
+      "date": "2025-12-05",
+      "factor": 2.0
+    },
+    {
+      "symbol": "XLK",
+      "date": "2025-12-05",
+      "factor": 2.0
+    },
+    {
+      "symbol": "XLU",
+      "date": "2025-12-05",
+      "factor": 2.0
+    },
+    {
+      "symbol": "XLY",
+      "date": "2025-12-05",
+      "factor": 2.0
+    }
+  ],
+  "completed_utc": "2026-12-10T06:35:02.631046+00:00",
+  "model_fits": {
+    "2024": {
+      "decision_date": "2023-12-29",
+      "row_count": 4280,
+      "model_sha256": "3d8c0ea4d9425e67198998762786f62497d8f47654c2a1fea05e8b675d3aaf1c",
+      "training_values_sha256": "b76be2cd6b02fcdda2736bce352ce1e8d3f5c2dc686d33a890189ba5c4f43dd6",
+      "last_label_end": "2023-12-01",
+      "last_training_decision": "2023-10-31",
+      "training_q80": 0.20531055294417155,
+      "min_child_samples": 20,
+      "risk_candidate": "C",
+      "feature_order": [
+        "mom_21",
+        "mom_63",
+        "mom_126",
+        "mom_252_skip21",
+        "mom_126_vol",
+        "rev_5",
+        "dist_ma200",
+        "rvol_21",
+        "rvol_63",
+        "rvol_ratio_21_63",
+        "mdd_63",
+        "beta_spy_126",
+        "corr_spy_iwm_63",
+        "spy_rvol_pct",
+        "cs_rank_mom_126",
+        "mom_252_full",
+        "downside_63",
+        "rvol_126",
+        "rel_mom_spy_63",
+        "market_breadth_ma200_all20"
+      ]
+    },
+    "2025": {
+      "decision_date": "2024-12-31",
+      "row_count": 4520,
+      "model_sha256": "024a4d0280ecc4ce2516858d0fd0a7943bc1cbe9af3dac1af50edd45858cd75b",
+      "training_values_sha256": "a4659125ea2aa0a4bd2a1ce12b6ce605a7c20e44dff2b79f4f99390f6a286eac",
+      "last_label_end": "2024-12-02",
+      "last_training_decision": "2024-10-31",
+      "training_q80": 0.201707255275459,
+      "min_child_samples": 20,
+      "risk_candidate": "C",
+      "feature_order": [
+        "mom_21",
+        "mom_63",
+        "mom_126",
+        "mom_252_skip21",
+        "mom_126_vol",
+        "rev_5",
+        "dist_ma200",
+        "rvol_21",
+        "rvol_63",
+        "rvol_ratio_21_63",
+        "mdd_63",
+        "beta_spy_126",
+        "corr_spy_iwm_63",
+        "spy_rvol_pct",
+        "cs_rank_mom_126",
+        "mom_252_full",
+        "downside_63",
+        "rvol_126",
+        "rel_mom_spy_63",
+        "market_breadth_ma200_all20"
+      ]
+    }
+  },
+  "metrics": {
+    "LightGBM_risk_C": {
+      "initial_nav": 100000.0,
+      "end_nav": 129757.10541171872,
+      "total_return": 0.2975710541171872,
+      "cagr_calendar_365_25": 0.13860385411905862,
+      "sharpe_daily_annualized_cash0": 1.0928577246996227,
+      "max_drawdown": 0.11182353377995602,
+      "mean_gross": 0.880147919467416,
+      "total_cost": 1675.1464797973633,
+      "traded_notional": 3350292.9595947266,
+      "turnover_notional_over_mean_daily_nav": 28.371786295598937,
+      "trades": 215,
+      "return_sessions": 502
+    },
+    "SPY_buyhold": {
+      "initial_nav": 100000.0,
+      "end_nav": 147012.88884170534,
+      "total_return": 0.47012888841705336,
+      "cagr_calendar_365_25": 0.21169219715290932,
+      "sharpe_daily_annualized_cash0": 1.2857795069624895,
+      "max_drawdown": 0.1839624085456758,
+      "mean_gross": 0.9813765925428873,
+      "total_cost": 49.57680038452148,
+      "traded_notional": 99153.60076904297,
+      "turnover_notional_over_mean_daily_nav": 0.7996837977715718,
+      "trades": 1,
+      "return_sessions": 502
+    },
+    "EqualWeight20_monthly": {
+      "initial_nav": 100000.0,
+      "end_nav": 132767.7571035757,
+      "total_return": 0.3276775710357571,
+      "cagr_calendar_365_25": 0.15169212416621636,
+      "sharpe_daily_annualized_cash0": 1.044532752663877,
+      "max_drawdown": 0.1793236292135043,
+      "mean_gross": 0.9789739315042069,
+      "total_cost": 75.87604576683044,
+      "traded_notional": 151752.0915336609,
+      "turnover_notional_over_mean_daily_nav": 1.3007237927393542,
+      "trades": 311,
+      "return_sessions": 502
+    }
+  },
+  "output_sha256": {
+    "EqualWeight20_monthly_events.json": "7dcbee2d78a8e327afecd16bcb6cfd5482cd2b2dfd1790142edddf01d045beef",
+    "EqualWeight20_monthly_nav.csv": "8ec175d27cb293411491a7381840d977030ca820ec813f8fc60bf99831fc601e",
+    "EqualWeight20_monthly_trades.csv": "ee96be21eabb6f424071e2aa1926d01a2783b54f772af6f73b8d5918d084279e",
+    "LightGBM_risk_C_events.json": "fdc6ce43f3b33d967597c06ff6afffeadc588ed66908f7d8c55367b91b38e35d",
+    "LightGBM_risk_C_nav.csv": "795d3f641c68150bc1625d187c3308c25ec8d1bf8753de2e21dc3267f09ee9a7",
+    "LightGBM_risk_C_trades.csv": "e30a189e6bf8b40c6f2ec5d99cf73bd587281e417dac9aab234a4d0a8518066c",
+    "SPY_buyhold_events.json": "d2c634e3ddc74ad9d7a951c30e8a0020a1a73cfbf7e81d8dcc0959c22cfcb593",
+    "SPY_buyhold_nav.csv": "ee14fc94e20c428a0055401f820737e085ea70c5098f8ab7c0b3039fc7c6daa2",
+    "SPY_buyhold_trades.csv": "92096aa01eb4ac95190cbb9e09da083e2ef47fab72675698bf00e1e50483e813"
+  },
+  "environment": {
+    "python": "3.13.13",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "lightgbm": "4.6.0",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5"
+  }
+}

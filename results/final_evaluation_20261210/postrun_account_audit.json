@@ -1,0 +1,50 @@
+{
+  "classification": "ADAPTIVE_WALK_FORWARD_EXPLORATORY_AFTER_DATA_REVIEW_NOT_PRISTINE",
+  "checked_output_hash_count": 9,
+  "accounts": {
+    "LightGBM_risk_C": {
+      "nav_rows": 503,
+      "trades": 215,
+      "accounting_max_abs_error_usd": 5.820766091346741e-11,
+      "fee_max_abs_error_usd": 3.552713678800501e-15,
+      "minimum_cash": 0.4078076629375573,
+      "dividend_claim_final_usd": 3331.024650000001,
+      "sale_receivables_final_usd": 0.0,
+      "no_buy_days": 0,
+      "hard_stop_days": 0,
+      "recovery_phase_days": 0,
+      "trade_before_first_evaluation_open": 0
+    },
+    "SPY_buyhold": {
+      "nav_rows": 503,
+      "trades": 1,
+      "accounting_max_abs_error_usd": 2.9103830456733704e-11,
+      "fee_max_abs_error_usd": 7.105427357601002e-15,
+      "minimum_cash": 796.8224305725162,
+      "dividend_claim_final_usd": 3012.8700000000003,
+      "sale_receivables_final_usd": 0.0,
+      "no_buy_days": 0,
+      "hard_stop_days": 0,
+      "recovery_phase_days": 0,
+      "trade_before_first_evaluation_open": 0
+    },
+    "EqualWeight20_monthly": {
+      "nav_rows": 503,
+      "trades": 311,
+      "accounting_max_abs_error_usd": 4.3655745685100555e-11,
+      "fee_max_abs_error_usd": 4.440892098500626e-16,
+      "minimum_cash": 0.1493334140861719,
+      "dividend_claim_final_usd": 3643.832967,
+      "sale_receivables_final_usd": 0.0,
+      "no_buy_days": 0,
+      "hard_stop_days": 0,
+      "recovery_phase_days": 0,
+      "trade_before_first_evaluation_open": 0
+    }
+  },
+  "limits": [
+    "Same-machine review, not an independent rerun",
+    "Selected split-adjusted share and volume basis remains an assumption",
+    "Does not certify dividend completeness or source PIT"
+  ]
+}

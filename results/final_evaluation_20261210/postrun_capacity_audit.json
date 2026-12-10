@@ -1,0 +1,18 @@
+{
+  "LightGBM_risk_C": {
+    "max_fraction_of_1pct_prior_adv": 0.022500904756659796,
+    "fills_exceeding_one_fifth_of_recorded_capacity": 0,
+    "trade_ticker_days": 215
+  },
+  "SPY_buyhold": {
+    "max_fraction_of_1pct_prior_adv": 0.00025553284896067795,
+    "fills_exceeding_one_fifth_of_recorded_capacity": 0,
+    "trade_ticker_days": 1
+  },
+  "EqualWeight20_monthly": {
+    "max_fraction_of_1pct_prior_adv": 0.0019457263943865794,
+    "fills_exceeding_one_fifth_of_recorded_capacity": 0,
+    "trade_ticker_days": 311
+  },
+  "limits": "Recorded share-volume basis is assumed, not independently certified; the one-fifth calculation is a robustness check, not a corrected fill simulation."
+}
