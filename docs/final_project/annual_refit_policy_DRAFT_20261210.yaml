@@ -1,0 +1,31 @@
+# USER DECISION RECORDED; DRAFT, NOT EXECUTABLE, NOT FROZEN, HOLDOUT SEALED.
+# Supplements (does not replace or modify) setup_timing_v2_DRAFT_20261209.yaml.
+strategy: LightGBM
+retraining:
+  frequency: annual
+  first_model_decision_close: '2023-12-29'
+  second_model_decision_close: '2024-12-31'
+  second_model_first_open: '2025-01-02'
+  training_labels: label_end_strictly_before_decision_date
+  training_window: expanding_history_with_fully_observed_labels
+  fixed_hyperparameter_min_child_samples: 20
+  all_other_model_parameters: same_as_2023_candidate
+  retune_hyperparameters: false
+  frozen_feature_list: same_20_as_2023_candidate
+risk:
+  candidate: C
+  reselect_candidate: false
+  vol_q80: reestimate_from_eligible_training_month_end_volatilities_at_each_annual_refit
+  min_valid_training_months: 24
+  state_continuity: retain_cash_positions_receivables_peak_no_buy_and_recovery_state
+evaluation:
+  classification: precommitted_adaptive_walk_forward_not_one_fixed_model
+  test_period: ['2024-01-01', '2025-12-31']
+  final_nav: '2025-12-31_close_no_forced_liquidation'
+  holdout_state: SEALED_NOT_READY
+  note: no_2024_2025_market_data_read_or_backtest_run_for_this_policy
+limitations:
+  - final_selection_after_observed_development_results
+  - Yahoo_historical_vintage_not_certified_PIT
+  - 2024_labels_used_for_2025_refit_not_for_discretionary_retuning
+  - actual_holdout_engine_and_data_not_reviewed

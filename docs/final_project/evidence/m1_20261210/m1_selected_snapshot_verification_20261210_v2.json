@@ -1,0 +1,28 @@
+{
+  "classification": "SAME_OPERATOR_DEVELOPMENT_VERIFICATION_NOT_PIT",
+  "holdout_used": false,
+  "manifest_sha256": "7cce01e36be28c5bc8d2b1ee9f3c7a62766c528a9f7142a4d27e4f1bf9fc650c",
+  "verification_script_sha256": "d9e234b97c792e53705d81abcb98a60ac558c9886eb8bfdc945124c98f82a3de",
+  "source_files_verified": 20,
+  "derived_files_verified": 2,
+  "rebuild": {
+    "panel_rows": 90580,
+    "monthly_feature_rows": 4320,
+    "panel_values_exact": true,
+    "feature_values_exact": true
+  },
+  "environment": {
+    "python": "3.14.8",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "pandas": "3.0.6",
+    "numpy": "2.5.4"
+  },
+  "limitations": [
+    "Windows M2 panel and feature values unavailable; rounded12 hashes DIFFERENT",
+    "QQQ raw vendor file explicitly changed for 2020-09-21",
+    "Current vendor history and retrospectively selected universe are not certified PIT",
+    "Certain historical ETF price/share units and cash distributions not independently certified",
+    "All dividends remain restricted outside buying power in primary simulation",
+    "Selection is not a protocol freeze or holdout approval"
+  ]
+}

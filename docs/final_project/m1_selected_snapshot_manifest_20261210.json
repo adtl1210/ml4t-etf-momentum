@@ -1,0 +1,71 @@
+{
+  "classification": "USER_SELECTED_M1_DEVELOPMENT_SNAPSHOT_NOT_FROZEN",
+  "selected_date": "2026-12-10",
+  "selection_basis": "Only M1 local files available; user accepts documenting the missing Windows inputs; no equivalence claim",
+  "holdout_used": false,
+  "period_start": "2006-01-03",
+  "period_end": "2023-12-29",
+  "vendor": "Yahoo Finance via yfinance 1.4.0; QQQ single Nasdaq correction",
+  "universe": [
+    "IJH",
+    "IWB",
+    "IWD",
+    "IWF",
+    "IWM",
+    "IWN",
+    "IYR",
+    "MDY",
+    "QQQ",
+    "SPY",
+    "VTV",
+    "VUG",
+    "XLB",
+    "XLE",
+    "XLI",
+    "XLK",
+    "XLP",
+    "XLU",
+    "XLV",
+    "XLY"
+  ],
+  "data_file_sha256": {
+    "panel_corrected.parquet": "18a7f9fa4d786edacadd269d5acb4688feb5282a6fd2e7d6bb246de2b71d4cba",
+    "features_monthly_corrected.parquet": "aad5727a2f17243c7e4eb31ad7be8ca112be56622069521aacd186fd67cc9896"
+  },
+  "vendor_csv_sha256": {
+    "SPY_2006_2023.csv": "c44373f5e7bf35d62f113a3fb34e7f379703c157cf8b6e48819365184e46ebc3",
+    "QQQ_2006_2023.csv": "cb39ae6fa6aeb07051d6067c6cdbb3a25978ef9922974d15ec69a5af6bfa3c36",
+    "IWM_2006_2023.csv": "15ca8a45074dc46c7da7905f0ea9aee8d5aaf094c1ba2bf07717654624e5f671",
+    "IWD_2006_2023.csv": "70e9af8e1ca2c0b27d2d7119acbef36bbeb5d6586c3d92ba950b9e55fcc19e6c",
+    "IWF_2006_2023.csv": "23b5a1b64ddc902d36ada952a0add91d3105f8ea5821b66ebe36b1298cbb40fe",
+    "IWB_2006_2023.csv": "6076b5793564b730f2661b9a509b3c590e387d5c67bc0b8464549e07d25ec65f",
+    "MDY_2006_2023.csv": "bf82f4a286487b09d0097f25ae6cb8d5b7caf917945ab6cb422842cbe8155e0c",
+    "IWN_2006_2023.csv": "072edb116a31c3716a661cf90740ad0644990dd74e8a6e11332d49a61209507c",
+    "IJH_2006_2023.csv": "e6167f1fe13a63b5574c0c41f3eb9b8a8557cded18ba521436d703ec19a80fef",
+    "VUG_2006_2023.csv": "6af769314fe1cb30b4ff9e7874c1b51172a84515071d6b4795703095a25af212",
+    "IYR_2006_2023.csv": "f24b603250f9ce5e2b7051336486a5dcb80d228836954a8f2fbfd76a5d682574",
+    "XLE_2006_2023.csv": "13425fa1ef0e138cc00a12d2a256cfbd640b900e1af71c4205429a4b7293588c",
+    "VTV_2006_2023.csv": "629c6057f0e12e2412b52df9f1404d61d6a5e39876e71a479615eabce9fce309",
+    "XLK_2006_2023.csv": "225705268bc0b4e6d0a8b0c0dba6fce8289e77ab478d02c6ce157d6640cb0864",
+    "XLV_2006_2023.csv": "b9cd23b93c736e190d5206c15ca7eb55244763a800e11b7371ddec115ad69b71",
+    "XLI_2006_2023.csv": "cc3284bd6af59ef7154ba18924be475177c0e851bac152cf5d3d460e0d2cbee4",
+    "XLP_2006_2023.csv": "f57b97cac934eb413a9fb2c52e5abd7931cde8d551dc567ba2919b314e496c9b",
+    "XLU_2006_2023.csv": "0daea4559ab6515f4e6bda33c1480aa579967b80eb86cd3bbc7e4400dd907443",
+    "XLY_2006_2023.csv": "c6e958ddf7107fb7e919463581f34b6bf31c431d52e5dbee5d38687b41897152",
+    "XLB_2006_2023.csv": "95e2b5e609b59d5962c8f30beaebc19b389157e1dbf97519dce0db59ff5b9662"
+  },
+  "metadata_sha256": {
+    "access_audit.json": "5496bb23b54bf0d365800d94da6c3122b524d253cf865a0644b84e0fc7cd433a",
+    "correction_receipt.json": "ba402ebc0361d33762e5eedc307b28a4cf6b1692701a0f0cc8322fbd0a2a4a1a"
+  },
+  "builder_sha256": "310b343925d1926828b222b6c16837eb7420ce46a4838af4c8fa02970b2ab034",
+  "qqq_source_sha256": "4cbbfd5fbb957b0946b38538a697f3ad1ff046f5dcf06b74d1e6b0ff2309c96a",
+  "limitations": [
+    "Windows M2 panel and feature values unavailable; rounded12 hashes DIFFERENT",
+    "QQQ raw vendor file explicitly changed for 2020-09-21",
+    "Current vendor history and retrospectively selected universe are not certified PIT",
+    "Certain historical ETF price/share units and cash distributions not independently certified",
+    "All dividends remain restricted outside buying power in primary simulation",
+    "Selection is not a protocol freeze or holdout approval"
+  ]
+}
