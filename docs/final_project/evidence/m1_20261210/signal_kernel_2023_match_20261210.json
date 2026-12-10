@@ -1,0 +1,13 @@
+{
+  "classification": "SAME_OPERATOR_DEVELOPMENT_ONLY",
+  "holdout_used": false,
+  "decision_date": "2023-12-29",
+  "target_match": true,
+  "symbols_count": 5,
+  "timestamp_note": "21:00 UTC is a modeling assumption, not evidence of vendor publication time",
+  "limitations": [
+    "Same model and snapshot, not independent verification",
+    "Does not validate 2024\u20132025 or execution",
+    "Vendor point-in-time and feature timestamp not certified"
+  ]
+}

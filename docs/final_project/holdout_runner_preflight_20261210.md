@@ -1,0 +1,15 @@
+# Holdout preparation: signal kernel and metadata preflight
+
+**Status: development preparation only; holdout remains sealed and no holdout-capable account runner is delivered.**
+
+`holdout_metadata_preflight.py` takes only the draft setup, development review lock, candidate preparation source and local 2023 candidate artifacts. It verifies the setup/lock/source and candidate output hashes and rejects inconsistent timing. It does not accept or read evaluation-price inputs and cannot authorize or perform a holdout evaluation. The current metadata check passes for the 2023 candidate while explicitly returning `SEALED_NOT_READY`.
+
+`prospective_signal_kernel.py` is an input/output-free selection function: for an as-of cross section it validates a 20-symbol/20-feature contract, timezone-aware declared availability, finite values, model feature order when exposed, positive scores, USD 5 million liquidity and top-five/20% targets. It does not construct features, prove publication timestamps, apply the volatility/risk overlay, produce fills or handle account state. A caller must validate exchange-month-end timing, source provenance, corporate actions and data vintage. Passing fabricated timestamps to this function is not point-in-time evidence.
+
+As a development-only smoke check, the locally stored 2023 model and 2023-12-29 cross section produced the same five unscaled targets as the existing 2023 candidate. Input/model hashes matched the review lock and receipt. The assumed 21:00 UTC availability was supplied for that test; no provider timestamp was verified. Neither the model nor signal score files are published in this evidence package. This was done by the same operator on the same Mac and is not independent reproducibility.
+
+An additional integration test joins the selection function to the existing continuous-account fixture. Its predictor, all 20 symbols' features, timestamps and five traded assets' bars are invented; the resulting targets match the built-in fixture and account state continues through its synthetic year boundary. This is not an integration test with 20 real ETF price histories, a real LightGBM model, corporate actions, or a holdout data reader.
+
+Tests: 47 development/fixture and 23 risk/recovery tests passed on the same machine. Tests include a future availability rejection, feature-order rejection, deterministic ranking, metadata tamper checks, and the requirement that a passing metadata check never opens the holdout. Synthetic 2024–2025 boundary tests remain separate from real market data. Cross-platform LightGBM differences are unresolved.
+
+Still required are an end-to-end account runner that has been reviewed for the proposed 2024–2025 data contract, real settlement and corporate-action treatment, benchmark/engine consistency, a data source and hashes, an explicit freeze and a truthful exposure/limitation record. The user reported personally not viewing 2024–2025 strategy NAV/performance; this does not establish that raw data or other people were unexposed. The decision to open cannot be derived from these metadata tests alone.
