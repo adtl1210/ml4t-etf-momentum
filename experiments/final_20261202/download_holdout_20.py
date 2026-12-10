@@ -9,7 +9,8 @@ Gates, all required:
 1. ``--freeze-record`` points to the team's freeze record (JSON) with:
    ``freeze_tag``, ``freeze_commit``, ``setup_version``, ``universe`` (20 unique
    tickers), ``development_raw_sha256`` ({file name: sha256}) and
-   ``approved_by`` (list naming at least M1 and M3).
+   ``approved_by`` (list naming at least M1 and M3), or the explicitly
+   documented user-authorized sole-operator mode with no M3 signoff claimed.
 2. The git tag ``freeze_tag`` exists and points to ``freeze_commit``; the
    checkout is exactly that commit with no uncommitted changes to tracked files.
 3. The development raw files named in the record exist under ``--dev-raw-dir``
@@ -81,9 +82,17 @@ def load_freeze_record(path: Path) -> dict:
     universe = record["universe"]
     if len(universe) != 20 or len(set(universe)) != 20 or not all(isinstance(s, str) and s.isupper() for s in universe):
         raise GateError("HOLDOUT LOCKED: universe must be 20 unique upper-case tickers")
-    approvers = " ".join(record["approved_by"])
-    if "M1" not in approvers or "M3" not in approvers:
-        raise GateError("HOLDOUT LOCKED: freeze record must be approved by at least M1 and M3")
+    approvers = record["approved_by"]
+    if not isinstance(approvers, list) or not all(isinstance(a, str) for a in approvers):
+        raise GateError("HOLDOUT LOCKED: invalid approver list")
+    if record.get("review_mode") == "USER_AUTHORIZED_SOLE_OPERATOR":
+        required_limits = {"no_independent_M3_review", "other_participant_exposure_unknown"}
+        if (approvers != ["M1"] or record.get("independent_review_completed") is not False or
+            not required_limits.issubset(set(record.get("limitations_acknowledged", []))) or
+            not record.get("solo_review_decision_reference")):
+            raise GateError("HOLDOUT LOCKED: incomplete sole-operator disclosure")
+    elif not {"M1", "M3"}.issubset(set(approvers)):
+        raise GateError("HOLDOUT LOCKED: freeze record must be approved by M1 and M3")
     return record
 
 
@@ -104,6 +113,9 @@ def check_frozen_code(record: dict, git: Callable[..., str] = run_git) -> None:
 
 def check_development_inputs(record: dict, dev_raw_dir: Path) -> None:
     expected = record["development_raw_sha256"]
+    required_names = {symbol + "_2006_2023.csv" for symbol in record["universe"]}
+    if not isinstance(expected, dict) or set(expected) != required_names:
+        raise GateError("HOLDOUT LOCKED: frozen hashes must cover exactly 20 universe files")
     for name, digest in expected.items():
         path = dev_raw_dir / name
         if not path.is_file():
@@ -124,6 +136,10 @@ def reserve(access_record: Path, out_dir: Path, record: dict) -> dict:
         "freeze_tag": record["freeze_tag"],
         "freeze_commit": record["freeze_commit"],
         "setup_version": record["setup_version"],
+        "review_mode": record.get("review_mode", "TEAM_M1_M3"),
+        "approved_by": record["approved_by"],
+        "independent_review_completed": record.get("independent_review_completed"),
+        "limitations_acknowledged": record.get("limitations_acknowledged", []),
         "requested_start": START,
         "requested_end_exclusive": END_EXCLUSIVE,
         "excludes_adjusted_close": True,

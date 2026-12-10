@@ -3,7 +3,9 @@
 Caller must construct as-of monthly labels and source-vintage-safe features, and
 integrate this kernel with the continuous account. No filesystem or network I/O.
 """
+import hashlib
 import numpy as np
+import pandas as pd
 from annual_refit_contract import training_rows, training_q80
 from fit_development_models_v2 import make_model
 
@@ -28,7 +30,11 @@ def fit_fixed_candidate(frame, monthly_vol, *, decision_date, symbols, features)
     q80 = training_q80(monthly_vol, train, decision_date)
     model = make_model('LightGBM', 20)
     model.fit(train[features], train.target)
+    model_digest = hashlib.sha256(model.booster_.model_to_string().encode()).hexdigest()
+    training_digest = hashlib.sha256(pd.util.hash_pandas_object(
+        train[['date','symbol','label_end','target',*features]], index=False).values.tobytes()).hexdigest()
     return model, {'decision_date': str(decision_date), 'row_count': len(train),
+                   'model_sha256': model_digest, 'training_values_sha256': training_digest,
                    'last_label_end': str(train.label_end.max().date()),
                    'last_training_decision': str(train.date.max().date()),
                    'training_q80': q80, 'min_child_samples': 20,

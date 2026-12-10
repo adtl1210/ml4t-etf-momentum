@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 12132)
+Total output lines: 353
+
 # RESEARCH LEDGER & NARRATIVE EXPERIMENT LOG
 
 **Project:** ETF Momentum Top-N + Ridge + LightGBM with Volatility Gate
@@ -223,7 +226,7 @@ M3 checked the locally available v3 artifacts without printing holdout prices: d
 
 The coordinator chose to keep the frozen development snapshot for the current round and disclose the M2-reported missing QQQ 2020-09-21 and TLT 2012-11-01 distributions. No input or historical result was changed. This is the coordinator's decision; M2/M3 source review, data-vintage/pay-date limitations and team acceptance are still required. The coordinator reports that, according to the information available, nobody used 2024–2025 data; this does not substitute for individual attestations or the outstanding early notebook/cell and temporary-file investigation. The prior exposure details above remain applicable.
 
-Six dependent fold-2014 diagnostics were recorded before execution between 03:56 and 04:07 UTC on 6 November, each repeating 17 Ridge and four LightGBM inner fits plus two final fits, after development results were observed. See `docs/audits/numeric_probe_log_20261106.md` and `docs/audits/numeric_probe_2014_20261106.json`; none was used to select a model. On the same Mac and with the same saved M1 development monthly CSV, pandas high versus round_trip float parsing changed trial 1's early-stopping iteration from 20 to 23 and selected trial from 0 to 1. Differences in the 2014 inner-training data were at most about 2.22e-16 across features and 9.72e-17 in target. This demonstrates numerical sensitivity, not the unique cause of the original M4 run, which used an in-memory panel. Re-reading raw development files with either parser in the same Mac environment retained trial 1. No holdout data were read for these diagnostics.
+Six dependent fold-2014 diagnostics were…132 tokens truncated…es in the 2014 inner-training data were at most about 2.22e-16 across features and 9.72e-17 in target. This demonstrates numerical sensitivity, not the unique cause of the original M4 run, which used an in-memory panel. Re-reading raw development files with either parser in the same Mac environment retained trial 1. No holdout data were read for these diagnostics.
 
 Five synthetic-only contract tests were added and passed; the local suite passed 35 tests. These tests do not implement an actual holdout runner or certify an independent reproduction. M4 run02 remains NOT PASS; the numerical-value comparison remains diagnostic and has not been ratified. No freeze or holdout evaluation is recorded. See `docs/audits/HOLDOUT_READINESS_20261106_EN.md` and its Vietnamese companion for outstanding gates.
 
@@ -343,3 +346,11 @@ M2 does not know what this file contained. It was seen in a directory listing on
 - `docs/final_project/m2_final_data_status_20261208.md`: snapshot reconciliation, open data issues with bias direction, and the holdout download procedure. README and a draft of report Sections 3 and 4 (`docs/report/section3_4_draft.md`) were updated accordingly.
 
 Limits: same machine and operator as the earlier M2 work, not an independent review; the snapshot is not yet accepted by M1 or frozen; no holdout evaluation exists (`holdout_evaluations: 0`).
+
+---
+
+## Sole-operator process and evaluation-runner review — recorded 2026-12-10 06:14 UTC or later
+
+The user requested completion without relying on the other inexperienced team members and authorized work toward the 2024–2025 evaluation. The proposed change from team M1+M3 approval to an explicitly disclosed user-authorized sole-operator mode is documented in `docs/final_project/evaluation_runner_review_20261210.md`. This does not assert that M3 signed off, that M4/M5 reran the work independently, or that all participant exposure has been established. The user's own statement is that they did not view 2024–2025 strategy NAV/performance. Earlier raw-data exposure and uncertainty remain in prior entries.
+
+Review-stage data, model, account, benchmark and one-shot components have been tested using fabricated evaluation-period observations. The selected 2006–2023 snapshot and invented later observations were also used to check the December 2023 signal. No real 2024–2025 data or strategy outcomes were accessed during this entry. This is not a freeze or an authorization record. See the linked review for split-basis limitations and remaining gates.
