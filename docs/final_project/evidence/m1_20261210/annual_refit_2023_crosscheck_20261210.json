@@ -1,0 +1,11 @@
+{
+  "classification": "SAME_OPERATOR_2023_DEVELOPMENT_CROSSCHECK",
+  "holdout_used": false,
+  "input_sha256": "18a7f9fa4d786edacadd269d5acb4688feb5282a6fd2e7d6bb246de2b71d4cba",
+  "rows": 4280,
+  "last_decision": "2023-10-31",
+  "last_label_end": "2023-12-01",
+  "q80_equal_to_2023_candidate": true,
+  "q80": 0.20531055294417155,
+  "limitation": "Validates chronology and arithmetic on same snapshot, not vendor PIT or a 2025 refit."
+}
