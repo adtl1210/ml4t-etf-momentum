@@ -1,0 +1,10 @@
+{
+  "classification": "LOCAL_DEVELOPMENT_SNAPSHOT_NOT_FROZEN",
+  "holdout_used": false,
+  "archive_sha256": "0e8e1905e12624ba6578588c072c02fd8ad6e8afac7381a1391ca238a1b3feb1",
+  "bytes": 6512162,
+  "entries": 27,
+  "verified_sources": 20,
+  "verified_derived": 2,
+  "note": "Single-user local package; not a Windows comparison or a PIT certification."
+}
