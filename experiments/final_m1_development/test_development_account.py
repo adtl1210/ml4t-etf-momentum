@@ -1,5 +1,20 @@
 import unittest
+import importlib.util
+import sys
+from pathlib import Path
 import pandas as pd
+
+
+def paydate_engine_class():
+ # Use a distinct package name: another test may already import src/etfmom.
+ root = Path(__file__).resolve().parents[1]/'final_20261202'/'paydate_engine'/'etfmom'
+ name = '_test_paydate_etfmom'
+ if name not in sys.modules:
+  spec = importlib.util.spec_from_file_location(name, root/'__init__.py', submodule_search_locations=[str(root)])
+  module = importlib.util.module_from_spec(spec)
+  sys.modules[name] = module
+  spec.loader.exec_module(module)
+ return importlib.import_module(name + '.backtest').MonthlyCashEngine
 from adaptive_account import simulate as synthetic_simulate
 from development_account import simulate as development_simulate
 from test_adaptive_account import fixture
@@ -19,10 +34,7 @@ class DevelopmentAccountGuardTests(unittest.TestCase):
 
 class RestrictedEngineParityTests(unittest.TestCase):
  def test_equal_weights_fees_and_restricted_dividends_in_calm_fixture(self):
-  from pathlib import Path
-  import sys
-  sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'final_20261202'/'paydate_engine'))
-  from etfmom.backtest import MonthlyCashEngine
+  MonthlyCashEngine = paydate_engine_class()
   days,bars,market,decisions=fixture()
   bars.loc[bars.date.eq(days[3]),'distribution']=1.
   new=development_simulate(bars,decisions,market,development=True)
@@ -38,10 +50,7 @@ class RestrictedEngineParityTests(unittest.TestCase):
                    baseline['trades'][['date','ticker','side','shares']].to_dict('records'))
 
  def test_partial_fills_and_rebalancing_parity_in_calm_fixture(self):
-  from pathlib import Path
-  import sys
-  sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'final_20261202'/'paydate_engine'))
-  from etfmom.backtest import MonthlyCashEngine
+  MonthlyCashEngine = paydate_engine_class()
   days=pd.bdate_range('2019-01-31','2019-03-08');names=['SPY','A','B','C','D'];rows=[]
   for i,d in enumerate(days):
    for j,s in enumerate(names):
