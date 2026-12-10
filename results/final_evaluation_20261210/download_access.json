@@ -1,0 +1,341 @@
+{
+  "status": "COMPLETE",
+  "reserved_utc": "2026-12-10T06:25:54.250645+00:00",
+  "freeze_tag": "holdout-freeze-20261210",
+  "freeze_commit": "ae439b8e12c9b16bb2158e1e980f8cc155210169",
+  "setup_version": "final_evaluation_protocol_20261210",
+  "review_mode": "USER_AUTHORIZED_SOLE_OPERATOR",
+  "approved_by": [
+    "M1"
+  ],
+  "independent_review_completed": false,
+  "limitations_acknowledged": [
+    "no_independent_M3_review",
+    "other_participant_exposure_unknown"
+  ],
+  "requested_start": "2024-01-01",
+  "requested_end_exclusive": "2026-01-01",
+  "excludes_adjusted_close": true,
+  "prices_printed_or_summarised": false,
+  "records": [
+    {
+      "symbol": "IJH",
+      "status": "SUCCESS",
+      "retrieval_started_utc": "2026-12-10T06:25:54.260849+00:00",
+      "rows": 502,
+      "first_date": "2024-01-02",
+      "last_date": "2025-12-31",
+      "bad_ohlcv_rows": 0,
+      "zero_volume_rows": 0,
+      "dividend_events": 8,
+      "split_events": [
+        {
+          "date": "2024-02-22",
+          "factor": 5.0
+        }
+      ],
+      "sha256": "07385bb1443dad958d560454ccb3cf1b56b242f613dd980e1c955d0e0e9c2051",
+      "completed_utc": "2026-12-10T06:26:01.102820+00:00"
+    },
+    {
+      "symbol": "IWB",
+      "status": "SUCCESS",
+      "retrieval_started_utc": "2026-12-10T06:26:01.102968+00:00",
+      "rows": 502,
+      "first_date": "2024-01-02",
+      "last_date": "2025-12-31",
+      "bad_ohlcv_rows": 0,
+      "zero_volume_rows": 0,
+      "dividend_events": 8,
+      "split_events": [],
+      "sha256": "ccbbdeb92dd0c5c8ac14301ed7f409d4ff54ee6d8a40d661a8cbf9073927f44d",
+      "completed_utc": "2026-12-10T06:26:01.399967+00:00"
+    },
+    {
+      "symbol": "IWD",
+      "status": "SUCCESS",
+      "retrieval_started_utc": "2026-12-10T06:26:01.400278+00:00",
+      "rows": 502,
+      "first_date": "2024-01-02",
+      "last_date": "2025-12-31",
+      "bad_ohlcv_rows": 0,
+      "zero_volume_rows": 0,
+      "dividend_events": 8,
+      "split_events": [],
+      "sha256": "006fe905d6db70e35944fa89d09f5d8b2ec4203bd54f9c747c5e504f89ec1771",
+      "completed_utc": "2026-12-10T06:26:01.777555+00:00"
+    },
+    {
+      "symbol": "IWF",
+      "status": "SUCCESS",
+      "retrieval_started_utc": "2026-12-10T06:26:01.777836+00:00",
+      "rows": 502,
+      "first_date": "2024-01-02",
+      "last_date": "2025-12-31",
+      "bad_ohlcv_rows": 0,
+      "zero_volume_rows": 0,
+      "dividend_events": 8,
+      "split_events": [],
+      "sha256": "48d0c1636066c78305c513555bd9ba00ca4480aa5721eafae183fb9b140dca92",
+      "completed_utc": "2026-12-10T06:26:02.068858+00:00"
+    },
+    {
+      "symbol": "IWM",
+      "status": "SUCCESS",
+      "retrieval_started_utc": "2026-12-10T06:26:02.069223+00:00",
+      "rows": 502,
+      "first_date": "2024-01-02",
+      "last_date": "2025-12-31",
+      "bad_ohlcv_rows": 0,
+      "zero_volume_rows": 0,
+      "dividend_events": 8,
+      "split_events": [],
+      "sha256": "e102e319ea847c2b8413f06ade6d78d27e0268d95e4c6ad4ea38af763871db44",
+      "completed_utc": "2026-12-10T06:26:02.451318+00:00"
+    },
+    {
+      "symbol": "IWN",
+      "status": "SUCCESS",
+      "retrieval_started_utc": "2026-12-10T06:26:02.451558+00:00",
+      "rows": 502,
+      "first_date": "2024-01-02",
+      "last_date": "2025-12-31",
+      "bad_ohlcv_rows": 0,
+      "zero_volume_rows": 0,
+      "dividend_events": 8,
+      "split_events": [],
+      "sha256": "cdbe6216a631f710b0a98ec74db1110bd73e12fa431c3f8757d448986fd37e72",
+      "completed_utc": "2026-12-10T06:26:02.717108+00:00"
+    },
+    {
+      "symbol": "IYR",
+      "status": "SUCCESS",
+      "retrieval_started_utc": "2026-12-10T06:26:02.717435+00:00",
+      "rows": 502,
+      "first_date": "2024-01-02",
+      "last_date": "2025-12-31",
+      "bad_ohlcv_rows": 0,
+      "zero_volume_rows": 0,
+      "dividend_events": 8,
+      "split_events": [],
+      "sha256": "6d283e60323cdecb2d93c46880a82e7c65a02857d94ca2a032b1a5c98e80e3cc",
+      "completed_utc": "2026-12-10T06:26:02.988480+00:00"
+    },
+    {
+      "symbol": "MDY",
+      "status": "SUCCESS",
+      "retrieval_started_utc": "2026-12-10T06:26:02.988847+00:00",
+      "rows": 502,
+      "first_date": "2024-01-02",
+      "last_date": "2025-12-31",
+      "bad_ohlcv_rows": 0,
+      "zero_volume_rows": 0,
+      "dividend_events": 8,
+      "split_events": [],
+      "sha256": "9b2e492a2ecca4618a8e59c13ddab07c7d363a323e251f436582e142b72daae1",
+      "completed_utc": "2026-12-10T06:26:03.227148+00:00"
+    },
+    {
+      "symbol": "QQQ",
+      "status": "SUCCESS",
+      "retrieval_started_utc": "2026-12-10T06:26:03.227423+00:00",
+      "rows": 502,
+      "first_date": "2024-01-02",
+      "last_date": "2025-12-31",
+      "bad_ohlcv_rows": 0,
+      "zero_volume_rows": 0,
+      "dividend_events": 8,
+      "split_events": [],
+      "sha256": "98938b348fc9065d9db91637cbd8a723484a41d86116bffdffdf5f688e508142",
+      "completed_utc": "2026-12-10T06:26:03.500069+00:00"
+    },
+    {
+      "symbol": "SPY",
+      "status": "SUCCESS",
+      "retrieval_started_utc": "2026-12-10T06:26:03.500423+00:00",
+      "rows": 502,
+      "first_date": "2024-01-02",
+      "last_date": "2025-12-31",
+      "bad_ohlcv_rows": 0,
+      "zero_volume_rows": 0,
+      "dividend_events": 8,
+      "split_events": [],
+      "sha256": "deb16193d79722d722cd0c37ea1d22b984042cb8c7b4db0f3699d797967ec987",
+      "completed_utc": "2026-12-10T06:26:03.797100+00:00"
+    },
+    {
+      "symbol": "VTV",
+      "status": "SUCCESS",
+      "retrieval_started_utc": "2026-12-10T06:26:03.797311+00:00",
+      "rows": 502,
+      "first_date": "2024-01-02",
+      "last_date": "2025-12-31",
+      "bad_ohlcv_rows": 0,
+      "zero_volume_rows": 0,
+      "dividend_events": 8,
+      "split_events": [],
+      "sha256": "e5fd82846cedf7d767ccb55ada799a328b852b8639a6ba5bafb719a29e0aabe1",
+      "completed_utc": "2026-12-10T06:26:04.131256+00:00"
+    },
+    {
+      "symbol": "VUG",
+      "status": "SUCCESS",
+      "retrieval_started_utc": "2026-12-10T06:26:04.131811+00:00",
+      "rows": 502,
+      "first_date": "2024-01-02",
+      "last_date": "2025-12-31",
+      "bad_ohlcv_rows": 0,
+      "zero_volume_rows": 0,
+      "dividend_events": 8,
+      "split_events": [],
+      "sha256": "aac70bc833a15ba57e42866c0ae90d453346d179db757a96afb908d44d4b9b5e",
+      "completed_utc": "2026-12-10T06:26:04.371326+00:00"
+    },
+    {
+      "symbol": "XLB",
+      "status": "SUCCESS",
+      "retrieval_started_utc": "2026-12-10T06:26:04.371552+00:00",
+      "rows": 502,
+      "first_date": "2024-01-02",
+      "last_date": "2025-12-31",
+      "bad_ohlcv_rows": 0,
+      "zero_volume_rows": 0,
+      "dividend_events": 8,
+      "split_events": [
+        {
+          "date": "2025-12-05",
+          "factor": 2.0
+        }
+      ],
+      "sha256": "f4dfd3e309594fd5955eb1ca0878a9aca05eb5126027a25d378c2f5d4ab1fe27",
+      "completed_utc": "2026-12-10T06:26:04.617074+00:00"
+    },
+    {
+      "symbol": "XLE",
+      "status": "SUCCESS",
+      "retrieval_started_utc": "2026-12-10T06:26:04.617338+00:00",
+      "rows": 502,
+      "first_date": "2024-01-02",
+      "last_date": "2025-12-31",
+      "bad_ohlcv_rows": 0,
+      "zero_volume_rows": 0,
+      "dividend_events": 8,
+      "split_events": [
+        {
+          "date": "2025-12-05",
+          "factor": 2.0
+        }
+      ],
+      "sha256": "bfbabfcbb52fcaab5fdfa24d4f831e0db46bd79a608a34eeff1ca8da4bef655b",
+      "completed_utc": "2026-12-10T06:26:04.897505+00:00"
+    },
+    {
+      "symbol": "XLI",
+      "status": "SUCCESS",
+      "retrieval_started_utc": "2026-12-10T06:26:04.897843+00:00",
+      "rows": 502,
+      "first_date": "2024-01-02",
+      "last_date": "2025-12-31",
+      "bad_ohlcv_rows": 0,
+      "zero_volume_rows": 0,
+      "dividend_events": 8,
+      "split_events": [],
+      "sha256": "0de15364d5f0e59e8cebc308144b37102c5fd4b47e5c7af526f6cf844508364b",
+      "completed_utc": "2026-12-10T06:26:05.181384+00:00"
+    },
+    {
+      "symbol": "XLK",
+      "status": "SUCCESS",
+      "retrieval_started_utc": "2026-12-10T06:26:05.181546+00:00",
+      "rows": 502,
+      "first_date": "2024-01-02",
+      "last_date": "2025-12-31",
+      "bad_ohlcv_rows": 0,
+      "zero_volume_rows": 0,
+      "dividend_events": 8,
+      "split_events": [
+        {
+          "date": "2025-12-05",
+          "factor": 2.0
+        }
+      ],
+      "sha256": "b51183058587e2d03bffb6de9c758b9d219e0834ccb7533ba97a954f55a9f789",
+      "completed_utc": "2026-12-10T06:26:05.428209+00:00"
+    },
+    {
+      "symbol": "XLP",
+      "status": "SUCCESS",
+      "retrieval_started_utc": "2026-12-10T06:26:05.428534+00:00",
+      "rows": 502,
+      "first_date": "2024-01-02",
+      "last_date": "2025-12-31",
+      "bad_ohlcv_rows": 0,
+      "zero_volume_rows": 0,
+      "dividend_events": 8,
+      "split_events": [],
+      "sha256": "b1e0edbbb68eb07c0aa692a9f98f0087d8aac0d182098b565fd072164d5d0804",
+      "completed_utc": "2026-12-10T06:26:05.747628+00:00"
+    },
+    {
+      "symbol": "XLU",
+      "status": "SUCCESS",
+      "retrieval_started_utc": "2026-12-10T06:26:05.747913+00:00",
+      "rows": 502,
+      "first_date": "2024-01-02",
+      "last_date": "2025-12-31",
+      "bad_ohlcv_rows": 0,
+      "zero_volume_rows": 0,
+      "dividend_events": 8,
+      "split_events": [
+        {
+          "date": "2025-12-05",
+          "factor": 2.0
+        }
+      ],
+      "sha256": "d9af5b3b897d91ea5720e690c859b048a1afef23832b8df801a73beb8a5e8cc7",
+      "completed_utc": "2026-12-10T06:26:06.160296+00:00"
+    },
+    {
+      "symbol": "XLV",
+      "status": "SUCCESS",
+      "retrieval_started_utc": "2026-12-10T06:26:06.160733+00:00",
+      "rows": 502,
+      "first_date": "2024-01-02",
+      "last_date": "2025-12-31",
+      "bad_ohlcv_rows": 0,
+      "zero_volume_rows": 0,
+      "dividend_events": 8,
+      "split_events": [],
+      "sha256": "e53426f9f9c659077d4bce8ae581bf2f361009f6a7e7044db16a2307f07d8988",
+      "completed_utc": "2026-12-10T06:26:06.400375+00:00"
+    },
+    {
+      "symbol": "XLY",
+      "status": "SUCCESS",
+      "retrieval_started_utc": "2026-12-10T06:26:06.400620+00:00",
+      "rows": 502,
+      "first_date": "2024-01-02",
+      "last_date": "2025-12-31",
+      "bad_ohlcv_rows": 0,
+      "zero_volume_rows": 0,
+      "dividend_events": 8,
+      "split_events": [
+        {
+          "date": "2025-12-05",
+          "factor": 2.0
+        }
+      ],
+      "sha256": "d290d620dd40f2214aadf9db9de5f8813b06e66358bd845fb7e89ef8123bc052",
+      "completed_utc": "2026-12-10T06:26:06.880414+00:00"
+    }
+  ],
+  "started_utc": "2026-12-10T06:25:54.250905+00:00",
+  "environment": {
+    "python": "3.14.8",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "pandas": "3.0.6",
+    "numpy": "2.5.4"
+  },
+  "success_count": 20,
+  "completed_utc": "2026-12-10T06:26:06.880639+00:00"
+}
