@@ -1,0 +1,13 @@
+{
+  "status": "PRECOMMIT_AWAITING_TAGGED_FREEZE",
+  "classification": "adaptive_walk_forward_exploratory_not_clean_fixed_model",
+  "universe_snapshot": "docs/final_project/m1_selected_snapshot_manifest_20261210.json",
+  "model": {"name": "LightGBM", "objective": "regression_l1", "n_estimators": 120, "learning_rate": 0.03, "max_depth": 3, "num_leaves": 7, "min_child_samples": 20, "random_state": 17, "n_jobs": 1, "deterministic": true, "force_col_wise": true, "retune": false},
+  "refit": {"schedule": ["2023-12-29", "2024-12-31"], "labels_end": "strictly_before_decision_close", "use_2024_labels_for_2025": true},
+  "selection": {"max_assets": 5, "target_weight": 0.2, "score_positive": true, "median_dollar_volume_63_minimum": 5000000, "decision": "last_exchange_session_close_monthly", "execution": "next_exchange_open"},
+  "risk": {"candidate": "C", "normal_drawdowns": [0.045, 0.09, 0.135], "high_vol_drawdowns": [0.055, 0.11, 0.165], "spy_vol_sessions": 21, "high_vol_quantile_training": 0.8, "high_vol_multiplier": 0.5, "drawdown_multiplier": 0.5, "hard_stop_drawdown": 0.2, "reentry_wait_calendar_months": 3, "reentry_market_conditions": ["SPY_above_200_session_total_return_average", "SPY_63_session_total_return_positive", "portfolio_drawdown_below_no_buy_threshold"], "recovery_ramp": [0.25, 0.5, 1.0], "target_completion_fraction": 0.95},
+  "account": {"starting_cash": 100000, "cash_rate": 0, "fee_bps_per_filled_side": 5, "max_prior_session_adv20_fraction": 0.01, "dividends": "receivable_in_nav_not_in_buying_power", "settlement": "conservative_one_session_after_standard_settlement", "terminal": "2025-12-31_close_no_forced_sale", "split_events": "fail_closed_pending_review"},
+  "benchmarks": {"SPY_buyhold": "initial_open_order_only_then_hold", "EqualWeight20": "rebalance_monthly_5_percent_per_asset", "same_fees_and_dividend_convention": true, "risk_overlay": false},
+  "evaluation": {"first_signal": "2023-12-29_close", "start": "2024-01-02_open", "end": "2025-12-31_close", "initial_account": "fresh", "max_successful_evaluations": 1},
+  "limits": ["retrospective_yahoo_and_survivor_selected_universe_not_pit_certified", "other_participant_prior_exposure_uncertain", "same_operator_and_no_independent_m3_review_when_sole_mode_used", "cross_platform_lightgbm_discrepancy_unresolved", "volume_share_basis_and_dividend_completeness_not_fully_verified", "historical_data_may_include_future_split_adjustments"]
+}

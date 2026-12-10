@@ -343,3 +343,11 @@ M2 does not know what this file contained. It was seen in a directory listing on
 - `docs/final_project/m2_final_data_status_20261208.md`: snapshot reconciliation, open data issues with bias direction, and the holdout download procedure. README and a draft of report Sections 3 and 4 (`docs/report/section3_4_draft.md`) were updated accordingly.
 
 Limits: same machine and operator as the earlier M2 work, not an independent review; the snapshot is not yet accepted by M1 or frozen; no holdout evaluation exists (`holdout_evaluations: 0`).
+
+---
+
+## Sole-operator process and evaluation-runner review — recorded 2026-12-10 06:14 UTC or later
+
+The user requested completion without relying on the other inexperienced team members and authorized work toward the 2024–2025 evaluation. The proposed change from team M1+M3 approval to an explicitly disclosed user-authorized sole-operator mode is documented in `docs/final_project/evaluation_runner_review_20261210.md`. This does not assert that M3 signed off, that M4/M5 reran the work independently, or that all participant exposure has been established. The user's own statement is that they did not view 2024–2025 strategy NAV/performance. Earlier raw-data exposure and uncertainty remain in prior entries.
+
+Review-stage data, model, account, benchmark and one-shot components have been tested using fabricated evaluation-period observations. The selected 2006–2023 snapshot and invented later observations were also used to check the December 2023 signal. No real 2024–2025 data or strategy outcomes were accessed during this entry. This is not a freeze or an authorization record. See the linked review for split-basis limitations and remaining gates.

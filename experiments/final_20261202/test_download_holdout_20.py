@@ -30,10 +30,14 @@ class HoldoutGateTests(unittest.TestCase):
         base = Path(self.tmp.name)
         self.dev = base / "dev"
         self.dev.mkdir()
-        (self.dev / "TAA_2006_2023.csv").write_text("date,Close\n2006-01-03,1\n")
+        for ticker in TICKERS:
+            (self.dev / f"{ticker}_2006_2023.csv").write_text("date,Close\n2006-01-03,1\n")
         self.record = {"freeze_tag": "final-freeze-test", "freeze_commit": COMMIT, "setup_version": "v4-test",
                        "universe": TICKERS, "approved_by": ["M1", "M3"],
-                       "development_raw_sha256": {"TAA_2006_2023.csv": hashlib.sha256((self.dev / "TAA_2006_2023.csv").read_bytes()).hexdigest()}}
+                       "protocol_path": "docs/final_project/final_evaluation_protocol_20261210.json",
+                       "protocol_sha256": dh.sha(dh.ROOT / "docs/final_project/final_evaluation_protocol_20261210.json"),
+                       "selected_manifest_sha256": "b" * 64,
+                       "development_raw_sha256": {f"{s}_2006_2023.csv": hashlib.sha256((self.dev / f"{s}_2006_2023.csv").read_bytes()).hexdigest() for s in TICKERS}}
         self.freeze = base / "freeze_record.json"
         self.freeze.write_text(json.dumps(self.record))
         self.access = base / "access.json"
@@ -66,6 +70,12 @@ class HoldoutGateTests(unittest.TestCase):
             dh.main(self.args(), fetch=self.no_network, git=git_dirty)
         self.assertFalse(self.access.exists())
 
+    def test_changed_protocol_blocks_before_network(self):
+        self.record["protocol_sha256"] = "f" * 64
+        self.freeze.write_text(json.dumps(self.record))
+        with self.assertRaises(dh.GateError):dh.main(self.args(), fetch=self.no_network, git=git_ok)
+        self.assertFalse(self.access.exists())
+
     def test_changed_development_data_blocks(self):
         (self.dev / "TAA_2006_2023.csv").write_text("date,Close\n2006-01-03,2\n")
         with self.assertRaises(dh.GateError):
@@ -76,6 +86,22 @@ class HoldoutGateTests(unittest.TestCase):
         self.freeze.write_text(json.dumps(self.record))
         with self.assertRaises(dh.GateError):
             dh.main(self.args(), fetch=self.no_network, git=git_ok)
+
+    def test_sole_operator_requires_explicit_honest_limitations(self):
+        self.record.update(approved_by=["M1"], review_mode="USER_AUTHORIZED_SOLE_OPERATOR",
+                           independent_review_completed=False,
+                           limitations_acknowledged=["no_independent_M3_review", "other_participant_exposure_unknown"],
+                           solo_review_decision_reference="user decision, synthetic test")
+        self.freeze.write_text(json.dumps(self.record))
+        self.assertEqual(dh.load_freeze_record(self.freeze)["approved_by"], ["M1"])
+        self.record["independent_review_completed"] = True
+        self.freeze.write_text(json.dumps(self.record))
+        with self.assertRaises(dh.GateError):dh.load_freeze_record(self.freeze)
+
+    def test_approver_substrings_do_not_count(self):
+        self.record["approved_by"] = ["M1-impostor", "M3-impostor"]
+        self.freeze.write_text(json.dumps(self.record))
+        with self.assertRaises(dh.GateError):dh.load_freeze_record(self.freeze)
 
     def test_single_use_and_adj_close_dropped(self):
         self.assertEqual(dh.main(self.args(), fetch=fake_fetch, git=git_ok), 0)
