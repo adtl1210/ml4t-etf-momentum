@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'experiments'/'final_20261202'))
-from download_holdout_20 import load_freeze_record, check_frozen_code, check_development_inputs
+from download_holdout_20 import load_freeze_record, check_frozen_code, check_protocol, check_development_inputs
 from evaluation_data_review import load_verified_panel, sha
 from signal_pipeline_review import prepare
 from evaluation_account_review import simulate
@@ -49,10 +49,13 @@ def main(argv=None):
     if a.confirm!=CONFIRM:raise ValueError('explicit one-shot authorization required')
     record=load_freeze_record(a.freeze_record)
     check_frozen_code(record)
+    check_protocol(record)
     check_development_inputs(record,a.dev_raw_dir)
     download=json.loads(a.download_receipt.read_text())
     if download.get('freeze_commit')!=record['freeze_commit'] or download.get('freeze_tag')!=record['freeze_tag']:
         raise ValueError('download receipt is for a different freeze')
+    if sha(a.selection_manifest)!=record['selected_manifest_sha256']:
+        raise ValueError('selected manifest hash mismatch')
     manifest=json.loads(a.selection_manifest.read_text())
     if set(record['universe'])!=set(manifest['universe']):raise ValueError('freeze and snapshot universes differ')
     if record['development_raw_sha256']!=manifest['vendor_csv_sha256']:

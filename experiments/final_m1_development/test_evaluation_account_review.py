@@ -29,6 +29,16 @@ class EvaluationAccountTests(unittest.TestCase):
   self.assertGreater(out['nav'].iloc[-1]['shares_SPY'],0.)
   self.assertGreater(out['nav'].iloc[-1]['dividend_claim'],0.)
 
+ def test_spy_unfilled_initial_order_does_not_buy_on_later_drop(self):
+  bars,decisions,market=self.inputs()
+  days=sorted(bars.date.unique())
+  mask=bars.ticker.eq('SPY') & bars.date.ge(days[4])
+  bars.loc[mask,['open','close']]=40.
+  result=simulate(bars,{d:{'SPY':1.} for d in decisions},market,benchmark='SPY_buyhold')
+  buys=result['trades'][result['trades'].side.eq('BUY')]
+  self.assertEqual(len(buys),1)
+  self.assertEqual(buys.date.iloc[0],days[1])
+
  def test_spy_benchmark_matches_previous_cash_engine(self):
   bars,decisions,market=self.inputs()
   days=sorted(bars.date.unique())

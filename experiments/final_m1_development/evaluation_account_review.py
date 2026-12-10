@@ -116,6 +116,10 @@ def simulate(daily, decisions, market, *, candidate='C', fee_bps=5., initial_nav
                     receivables.append((idx+settlement_lag(day),notional-cost))
                 trades.append({'date':day,'ticker':symbol,'side':side,'shares':amount,'notional':notional,'cost':cost})
         if abs(nav(op)-(open_nav-day_cost))>1e-6 or cash < -1e-7: raise AssertionError('accounting identity')
+        # Buy-and-hold places an initial opening order only. Do not let a
+        # residual target buy additional shares after a later price decline.
+        if benchmark == 'SPY_buyhold' and idx == 1:
+            desired={s:qty(s) for s in names}
         value=nav(cl);peak=max(peak,value); dd=1-value/peak
         info=market[day]; high=info['vol']>info['q80']; chosen=candidate.get(day.year) if isinstance(candidate,dict) else candidate
         alert,reduce,nobuy=thresholds(chosen,info['vol'],info['q80'])

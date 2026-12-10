@@ -34,6 +34,9 @@ class HoldoutGateTests(unittest.TestCase):
             (self.dev / f"{ticker}_2006_2023.csv").write_text("date,Close\n2006-01-03,1\n")
         self.record = {"freeze_tag": "final-freeze-test", "freeze_commit": COMMIT, "setup_version": "v4-test",
                        "universe": TICKERS, "approved_by": ["M1", "M3"],
+                       "protocol_path": "docs/final_project/final_evaluation_protocol_20261210.json",
+                       "protocol_sha256": dh.sha(dh.ROOT / "docs/final_project/final_evaluation_protocol_20261210.json"),
+                       "selected_manifest_sha256": "b" * 64,
                        "development_raw_sha256": {f"{s}_2006_2023.csv": hashlib.sha256((self.dev / f"{s}_2006_2023.csv").read_bytes()).hexdigest() for s in TICKERS}}
         self.freeze = base / "freeze_record.json"
         self.freeze.write_text(json.dumps(self.record))
@@ -65,6 +68,12 @@ class HoldoutGateTests(unittest.TestCase):
             return " M setup.yaml" if args[0] == "status" else COMMIT
         with self.assertRaises(dh.GateError):
             dh.main(self.args(), fetch=self.no_network, git=git_dirty)
+        self.assertFalse(self.access.exists())
+
+    def test_changed_protocol_blocks_before_network(self):
+        self.record["protocol_sha256"] = "f" * 64
+        self.freeze.write_text(json.dumps(self.record))
+        with self.assertRaises(dh.GateError):dh.main(self.args(), fetch=self.no_network, git=git_ok)
         self.assertFalse(self.access.exists())
 
     def test_changed_development_data_blocks(self):

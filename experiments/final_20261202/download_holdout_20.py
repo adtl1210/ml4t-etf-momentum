@@ -51,7 +51,7 @@ END_EXCLUSIVE = "2026-01-01"
 CONFIRM_TEXT = "I confirm the team freeze is recorded and this is the single holdout download"
 DEFAULT_ACCESS = ROOT / "results/data_quality/holdout_access_20.json"
 DEFAULT_OUT = ROOT / "outputs/holdout_20"
-REQUIRED_FIELDS = ("freeze_tag", "freeze_commit", "setup_version", "universe", "development_raw_sha256", "approved_by")
+REQUIRED_FIELDS = ("freeze_tag", "freeze_commit", "setup_version", "universe", "development_raw_sha256", "approved_by", "protocol_path", "protocol_sha256", "selected_manifest_sha256")
 REQUIRED_COLUMNS = ["Open", "High", "Low", "Close", "Volume", "Dividends", "Stock Splits"]
 
 
@@ -109,6 +109,14 @@ def check_frozen_code(record: dict, git: Callable[..., str] = run_git) -> None:
         raise GateError("HOLDOUT LOCKED: checkout is not the frozen commit")
     if dirty:
         raise GateError("HOLDOUT LOCKED: tracked files have uncommitted changes")
+
+
+def check_protocol(record: dict) -> None:
+    protocol = (ROOT / record["protocol_path"]).resolve()
+    if not protocol.is_relative_to(ROOT.resolve()) or not protocol.is_file():
+        raise GateError("HOLDOUT LOCKED: invalid protocol path")
+    if sha(protocol) != record["protocol_sha256"]:
+        raise GateError("HOLDOUT LOCKED: protocol hash mismatch")
 
 
 def check_development_inputs(record: dict, dev_raw_dir: Path) -> None:
@@ -229,6 +237,7 @@ def main(argv: list[str] | None = None, fetch: Callable[[str], pd.DataFrame] = y
         raise GateError("HOLDOUT LOCKED: --confirm must be the exact sentence in CONFIRM_TEXT")
     record = load_freeze_record(args.freeze_record)
     check_frozen_code(record, git)
+    check_protocol(record)
     check_development_inputs(record, args.dev_raw_dir)
     receipt = reserve(args.access_record, args.output_dir, record)
     receipt = download(record, receipt, args.access_record, args.output_dir, fetch)

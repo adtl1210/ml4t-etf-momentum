@@ -29,7 +29,10 @@ class EndToEndTests(unittest.TestCase):
    manifest={'universe':names,'vendor_csv_sha256':hashes,'data_file_sha256':{'panel_corrected.parquet':sha(dev)}}
    manifest_path=root/'manifest.json';manifest_path.write_text(json.dumps(manifest))
    freeze={'freeze_tag':'invented','freeze_commit':'a'*40,'setup_version':'synthetic',
-           'universe':names,'development_raw_sha256':hashes,'approved_by':['M1','M3']}
+           'universe':names,'development_raw_sha256':hashes,'approved_by':['M1','M3'],
+           'protocol_path':'docs/final_project/final_evaluation_protocol_20261210.json',
+           'protocol_sha256':sha(Path(__file__).resolve().parents[2]/'docs/final_project/final_evaluation_protocol_20261210.json'),
+           'selected_manifest_sha256':sha(manifest_path)}
    freeze_path=root/'freeze.json';freeze_path.write_text(json.dumps(freeze))
    download={'status':'COMPLETE','success_count':20,'records':records,'freeze_tag':'invented','freeze_commit':'a'*40}
    download_path=root/'download.json';download_path.write_text(json.dumps(download))
