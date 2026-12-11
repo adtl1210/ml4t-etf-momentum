@@ -1,0 +1,2 @@
+# Preserve the exact receipt-bound LightGBM model bytes on Windows checkouts.
+results/final_posthoc_20261211/reconstructed_*_lightgbm.txt -text
