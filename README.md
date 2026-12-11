@@ -98,3 +98,7 @@ Other possible sources of differences: Yahoo revising history after 10/11/2026 (
 ## Limitations
 
 Fixed five-ETF menu chosen with hindsight (point-in-time universe = FAIL, disclosed); no historical data vintages; dividends withheld from buying power in the cash engine (payable dates now available in `results/data_quality/distributions/pay_dates.csv`); the kill-switch ladder is latched (no reset), which halves exposure from 2015 onwards in the `_kill` variants. Model selection is an operational rule, not a significance claim. Independent reruns by team members other than M1 and the freeze are still required before the single holdout evaluation.
+
+## Final report and post-observation diagnostics
+
+The updated 11 December report and 12-slide deck are in [`deliverables/final_20261211/`](deliverables/final_20261211/). The additional non-ML baselines, reconstructed monthly IC, cost simulations, methodology and limitations are in [`docs/final_project/posthoc_diagnostics_20261211.md`](docs/final_project/posthoc_diagnostics_20261211.md); the partial trial inventory is in [`docs/final_project/trial_inventory_limitations_20261211.md`](docs/final_project/trial_inventory_limitations_20261211.md). The 2024–2025 sample was already observed and these additional analyses are post-hoc, not a sealed holdout. Data vintage, DSR and independent cross-platform verification remain open.

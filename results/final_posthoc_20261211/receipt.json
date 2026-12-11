@@ -1,0 +1,747 @@
+{
+  "classification": "POST_OBSERVATION_EXPLORATORY_NOT_PRISTINE_HOLDOUT",
+  "limitations": [
+    "All models, thresholds, and diagnostics are evaluated after observing this sample; selection-adjusted inference is unavailable.",
+    "Yahoo historical data and selected universe are not certified PIT; split-basis assumption applies.",
+    "Baselines and cost reruns were added after the original evaluation and do not meet the sealed baseline requirement.",
+    "2025 model reconstructed; its hash matches the original receipt, not an independently saved original artifact.",
+    "Full cost simulations use the same reconstructed monthly predictions, not refitting at each fee; costs can alter fills, cash and risk."
+  ],
+  "model_hashes_match": true,
+  "training_hashes_match": true,
+  "original_model_5bps_nav_match_atol": 1e-07,
+  "original_model_5bps_trade_sequence_match": true,
+  "model_sha256": {
+    "2024": "3d8c0ea4d9425e67198998762786f62497d8f47654c2a1fea05e8b675d3aaf1c",
+    "2025": "024a4d0280ecc4ce2516858d0fd0a7943bc1cbe9af3dac1af50edd45858cd75b"
+  },
+  "period": "2023-12-29 through 2025-12-31",
+  "metrics": {
+    "LightGBM_risk_C": {
+      "initial_nav": 100000.0,
+      "end_nav": 129757.10541171872,
+      "total_return": 0.2975710541171872,
+      "cagr_calendar_365_25": 0.13860385411905862,
+      "sharpe_daily_annualized_cash0": 1.0928577246996227,
+      "max_drawdown": 0.11182353377995602,
+      "mean_gross": 0.880147919467416,
+      "total_cost": 1675.1464797973633,
+      "traded_notional": 3350292.9595947266,
+      "turnover_notional_over_mean_daily_nav": 28.371786295598937,
+      "trades": 215,
+      "return_sessions": 502
+    },
+    "Rule_skip21_risk_C": {
+      "initial_nav": 100000.0,
+      "end_nav": 109318.5124371287,
+      "total_return": 0.0931851243712869,
+      "cagr_calendar_365_25": 0.04539609018773905,
+      "sharpe_daily_annualized_cash0": 0.5197781207792944,
+      "max_drawdown": 0.13848797402152146,
+      "mean_gross": 0.3704006420986999,
+      "total_cost": 289.5775268287659,
+      "traded_notional": 579155.0536575317,
+      "turnover_notional_over_mean_daily_nav": 5.331975894209476,
+      "trades": 140,
+      "return_sessions": 502
+    },
+    "TSMOM_full252_risk_C": {
+      "initial_nav": 100000.0,
+      "end_nav": 108470.53787001615,
+      "total_return": 0.08470537870016148,
+      "cagr_calendar_365_25": 0.04134750041525459,
+      "sharpe_daily_annualized_cash0": 0.44074234180932037,
+      "max_drawdown": 0.13900366087522953,
+      "mean_gross": 0.4547899101188666,
+      "total_cost": 383.1463465003967,
+      "traded_notional": 766292.6930007935,
+      "turnover_notional_over_mean_daily_nav": 7.089508668157289,
+      "trades": 174,
+      "return_sessions": 502
+    }
+  },
+  "cost_sweep": {
+    "0": {
+      "LightGBM_risk_C": {
+        "initial_nav": 100000.0,
+        "end_nav": 131544.02059223803,
+        "total_return": 0.3154402059223802,
+        "cagr_calendar_365_25": 0.14639029676390725,
+        "sharpe_daily_annualized_cash0": 1.1479070848772577,
+        "max_drawdown": 0.11074190173971854,
+        "mean_gross": 0.879959348539436,
+        "total_cost": 0.0,
+        "traded_notional": 3372826.711315155,
+        "turnover_notional_over_mean_daily_nav": 28.37693844857638,
+        "trades": 213,
+        "return_sessions": 502
+      },
+      "Rule_skip21_risk_C": {
+        "initial_nav": 100000.0,
+        "end_nav": 109609.68648516723,
+        "total_return": 0.09609686485167224,
+        "cagr_calendar_365_25": 0.04678264226421702,
+        "sharpe_daily_annualized_cash0": 0.5340220527619597,
+        "max_drawdown": 0.13831174272389868,
+        "mean_gross": 0.37034150463466065,
+        "total_cost": 0.0,
+        "traded_notional": 581680.2661781311,
+        "turnover_notional_over_mean_daily_nav": 5.3446499183746505,
+        "trades": 149,
+        "return_sessions": 502
+      },
+      "SPY_buyhold": {
+        "initial_nav": 100000.0,
+        "end_nav": 147062.46564208984,
+        "total_return": 0.47062465642089846,
+        "cagr_calendar_365_25": 0.21189579112235823,
+        "sharpe_daily_annualized_cash0": 1.287312539231877,
+        "max_drawdown": 0.18389281238562816,
+        "mean_gross": 0.9809801124396186,
+        "total_cost": 0.0,
+        "traded_notional": 99153.60076904297,
+        "turnover_notional_over_mean_daily_nav": 0.7993648136531092,
+        "trades": 1,
+        "return_sessions": 502
+      },
+      "EqualWeight20_monthly": {
+        "initial_nav": 100000.0,
+        "end_nav": 132855.7927301836,
+        "total_return": 0.328557927301836,
+        "cagr_calendar_365_25": 0.15207259052973843,
+        "sharpe_daily_annualized_cash0": 1.0468144055001203,
+        "max_drawdown": 0.17934863027787096,
+        "mean_gross": 0.9791182572942927,
+        "total_cost": 0.0,
+        "traded_notional": 151534.3731956482,
+        "turnover_notional_over_mean_daily_nav": 1.298052314829369,
+        "trades": 305,
+        "return_sessions": 502
+      }
+    },
+    "5": {
+      "LightGBM_risk_C": {
+        "initial_nav": 100000.0,
+        "end_nav": 129757.10541171872,
+        "total_return": 0.2975710541171872,
+        "cagr_calendar_365_25": 0.13860385411905862,
+        "sharpe_daily_annualized_cash0": 1.0928577246996227,
+        "max_drawdown": 0.11182353377995602,
+        "mean_gross": 0.880147919467416,
+        "total_cost": 1675.1464797973633,
+        "traded_notional": 3350292.9595947266,
+        "turnover_notional_over_mean_daily_nav": 28.371786295598937,
+        "trades": 215,
+        "return_sessions": 502
+      },
+      "Rule_skip21_risk_C": {
+        "initial_nav": 100000.0,
+        "end_nav": 109318.5124371287,
+        "total_return": 0.0931851243712869,
+        "cagr_calendar_365_25": 0.04539609018773905,
+        "sharpe_daily_annualized_cash0": 0.5197781207792944,
+        "max_drawdown": 0.13848797402152146,
+        "mean_gross": 0.3704006420986999,
+        "total_cost": 289.5775268287659,
+        "traded_notional": 579155.0536575317,
+        "turnover_notional_over_mean_daily_nav": 5.331975894209476,
+        "trades": 140,
+        "return_sessions": 502
+      },
+      "SPY_buyhold": {
+        "initial_nav": 100000.0,
+        "end_nav": 147012.88884170534,
+        "total_return": 0.47012888841705336,
+        "cagr_calendar_365_25": 0.21169219715290932,
+        "sharpe_daily_annualized_cash0": 1.2857795069624895,
+        "max_drawdown": 0.1839624085456758,
+        "mean_gross": 0.9813765925428873,
+        "total_cost": 49.57680038452148,
+        "traded_notional": 99153.60076904297,
+        "turnover_notional_over_mean_daily_nav": 0.7996837977715718,
+        "trades": 1,
+        "return_sessions": 502
+      },
+      "EqualWeight20_monthly": {
+        "initial_nav": 100000.0,
+        "end_nav": 132767.7571035757,
+        "total_return": 0.3276775710357571,
+        "cagr_calendar_365_25": 0.15169212416621636,
+        "sharpe_daily_annualized_cash0": 1.044532752663877,
+        "max_drawdown": 0.1793236292135043,
+        "mean_gross": 0.9789739315042069,
+        "total_cost": 75.87604576683044,
+        "traded_notional": 151752.0915336609,
+        "turnover_notional_over_mean_daily_nav": 1.3007237927393542,
+        "trades": 311,
+        "return_sessions": 502
+      }
+    },
+    "10": {
+      "LightGBM_risk_C": {
+        "initial_nav": 100000.0,
+        "end_nav": 126020.91900121022,
+        "total_return": 0.2602091900121022,
+        "cagr_calendar_365_25": 0.1221477274438647,
+        "sharpe_daily_annualized_cash0": 0.9748237438201244,
+        "max_drawdown": 0.12384976073886167,
+        "mean_gross": 0.8794223128924107,
+        "total_cost": 3304.3785634078977,
+        "traded_notional": 3304378.563407898,
+        "turnover_notional_over_mean_daily_nav": 28.336682395609532,
+        "trades": 226,
+        "return_sessions": 502
+      },
+      "Rule_skip21_risk_C": {
+        "initial_nav": 100000.0,
+        "end_nav": 109056.94215414686,
+        "total_return": 0.09056942154146852,
+        "cagr_calendar_365_25": 0.044148928621833505,
+        "sharpe_daily_annualized_cash0": 0.5069666586147842,
+        "max_drawdown": 0.1385134351848455,
+        "mean_gross": 0.37055111553614,
+        "total_cost": 578.3567378196717,
+        "traded_notional": 578356.7378196716,
+        "turnover_notional_over_mean_daily_nav": 5.334573846148108,
+        "trades": 138,
+        "return_sessions": 502
+      },
+      "SPY_buyhold": {
+        "initial_nav": 100000.0,
+        "end_nav": 146963.3120413208,
+        "total_return": 0.46963312041320804,
+        "cagr_calendar_365_25": 0.2114885687347119,
+        "sharpe_daily_annualized_cash0": 1.2842416436488813,
+        "max_drawdown": 0.1840320574044586,
+        "mean_gross": 0.9817733966863478,
+        "total_cost": 99.15360076904297,
+        "traded_notional": 99153.60076904297,
+        "turnover_notional_over_mean_daily_nav": 0.8000030365709655,
+        "trades": 1,
+        "return_sessions": 502
+      },
+      "EqualWeight20_monthly": {
+        "initial_nav": 100000.0,
+        "end_nav": 132661.68849336717,
+        "total_return": 0.3266168849336717,
+        "cagr_calendar_365_25": 0.15123355593058063,
+        "sharpe_daily_annualized_cash0": 1.042067315787616,
+        "max_drawdown": 0.17952013724691618,
+        "mean_gross": 0.9788454196386899,
+        "total_cost": 151.92349566650392,
+        "traded_notional": 151923.4956665039,
+        "turnover_notional_over_mean_daily_nav": 1.3029787520576082,
+        "trades": 306,
+        "return_sessions": 502
+      }
+    },
+    "15": {
+      "LightGBM_risk_C": {
+        "initial_nav": 100000.0,
+        "end_nav": 124363.23850458782,
+        "total_return": 0.24363238504587814,
+        "cagr_calendar_365_25": 0.11476809650495601,
+        "sharpe_daily_annualized_cash0": 0.9225244384765157,
+        "max_drawdown": 0.1242303576126742,
+        "mean_gross": 0.8795561292806107,
+        "total_cost": 4919.368747484207,
+        "traded_notional": 3279579.1649894714,
+        "turnover_notional_over_mean_daily_nav": 28.30710644023842,
+        "trades": 220,
+        "return_sessions": 502
+      },
+      "Rule_skip21_risk_C": {
+        "initial_nav": 100000.0,
+        "end_nav": 108877.24480769056,
+        "total_return": 0.08877244807690565,
+        "cagr_calendar_365_25": 0.0432912656371518,
+        "sharpe_daily_annualized_cash0": 0.4982458694735069,
+        "max_drawdown": 0.1386884348422064,
+        "mean_gross": 0.3702990805647415,
+        "total_cost": 867.6280554141999,
+        "traded_notional": 578418.7036094666,
+        "turnover_notional_over_mean_daily_nav": 5.34434116085211,
+        "trades": 140,
+        "return_sessions": 502
+      },
+      "SPY_buyhold": {
+        "initial_nav": 100000.0,
+        "end_nav": 146913.73524093628,
+        "total_return": 0.4691373524093627,
+        "cagr_calendar_365_25": 0.21128490585031323,
+        "sharpe_daily_annualized_cash0": 1.282698987214657,
+        "max_drawdown": 0.184101759021855,
+        "mean_gross": 0.9821705252716024,
+        "total_cost": 148.73040115356446,
+        "traded_notional": 99153.60076904297,
+        "turnover_notional_over_mean_daily_nav": 0.8003225303564224,
+        "trades": 1,
+        "return_sessions": 502
+      },
+      "EqualWeight20_monthly": {
+        "initial_nav": 100000.0,
+        "end_nav": 132615.0829609787,
+        "total_return": 0.32615082960978703,
+        "cagr_calendar_365_25": 0.15103200726789767,
+        "sharpe_daily_annualized_cash0": 1.0406628021427144,
+        "max_drawdown": 0.1795379444934343,
+        "mean_gross": 0.9789960745936593,
+        "total_cost": 229.1126059741974,
+        "traded_notional": 152741.7373161316,
+        "turnover_notional_over_mean_daily_nav": 1.310558769612821,
+        "trades": 306,
+        "return_sessions": 502
+      }
+    },
+    "25": {
+      "LightGBM_risk_C": {
+        "initial_nav": 100000.0,
+        "end_nav": 120920.51334770616,
+        "total_return": 0.2092051334770617,
+        "cagr_calendar_365_25": 0.09928246940609697,
+        "sharpe_daily_annualized_cash0": 0.8102545214090073,
+        "max_drawdown": 0.12740224178132542,
+        "mean_gross": 0.8797130293396567,
+        "total_cost": 8083.305058250427,
+        "traded_notional": 3233322.023300171,
+        "turnover_notional_over_mean_daily_nav": 28.278846315977585,
+        "trades": 220,
+        "return_sessions": 502
+      },
+      "Rule_skip21_risk_C": {
+        "initial_nav": 100000.0,
+        "end_nav": 108164.59201462757,
+        "total_return": 0.08164592014627581,
+        "cagr_calendar_365_25": 0.039882889332460314,
+        "sharpe_daily_annualized_cash0": 0.42982174256984795,
+        "max_drawdown": 0.1390126352496981,
+        "mean_gross": 0.4505700072629586,
+        "total_cost": 2167.3686632537842,
+        "traded_notional": 866947.4653015137,
+        "turnover_notional_over_mean_daily_nav": 8.026484977717267,
+        "trades": 177,
+        "return_sessions": 502
+      },
+      "SPY_buyhold": {
+        "initial_nav": 100000.0,
+        "end_nav": 146814.58164016725,
+        "total_return": 0.4681458164016725,
+        "cagr_calendar_365_25": 0.21087747661302725,
+        "sharpe_daily_annualized_cash0": 1.279599447354439,
+        "max_drawdown": 0.18424132077245658,
+        "mean_gross": 0.9829657573772604,
+        "total_cost": 247.88400192260744,
+        "traded_notional": 99153.60076904297,
+        "turnover_notional_over_mean_daily_nav": 0.8009622841084952,
+        "trades": 1,
+        "return_sessions": 502
+      },
+      "EqualWeight20_monthly": {
+        "initial_nav": 100000.0,
+        "end_nav": 132453.65213502996,
+        "total_return": 0.32453652135029953,
+        "cagr_calendar_365_25": 0.15033361427288305,
+        "sharpe_daily_annualized_cash0": 1.0367205660506458,
+        "max_drawdown": 0.17934602345755324,
+        "mean_gross": 0.9787841677413436,
+        "total_cost": 382.7171931838989,
+        "traded_notional": 153086.87727355957,
+        "turnover_notional_over_mean_daily_nav": 1.315080753191358,
+        "trades": 314,
+        "return_sessions": 502
+      }
+    },
+    "50": {
+      "LightGBM_risk_C": {
+        "initial_nav": 100000.0,
+        "end_nav": 109152.64203235964,
+        "total_return": 0.09152642032359637,
+        "cagr_calendar_365_25": 0.04460539752499226,
+        "sharpe_daily_annualized_cash0": 0.43333122419574965,
+        "max_drawdown": 0.14439602838674803,
+        "mean_gross": 0.75625170446958,
+        "total_cost": 13594.182671184539,
+        "traded_notional": 2718836.534236908,
+        "turnover_notional_over_mean_daily_nav": 24.83458898691829,
+        "trades": 263,
+        "return_sessions": 502
+      },
+      "Rule_skip21_risk_C": {
+        "initial_nav": 100000.0,
+        "end_nav": 107264.26505418529,
+        "total_return": 0.07264265054185293,
+        "cagr_calendar_365_25": 0.03556078267689822,
+        "sharpe_daily_annualized_cash0": 0.3915476729574603,
+        "max_drawdown": 0.1395551165676403,
+        "mean_gross": 0.44753708221080196,
+        "total_cost": 4318.837352008819,
+        "traded_notional": 863767.4704017639,
+        "turnover_notional_over_mean_daily_nav": 8.072635832986098,
+        "trades": 182,
+        "return_sessions": 502
+      },
+      "SPY_buyhold": {
+        "initial_nav": 100000.0,
+        "end_nav": 146566.69763824463,
+        "total_return": 0.46566697638244636,
+        "cagr_calendar_365_25": 0.2098582991367539,
+        "sharpe_daily_annualized_cash0": 1.2717693979994622,
+        "max_drawdown": 0.18459115263370562,
+        "mean_gross": 0.9849595436144654,
+        "total_cost": 495.7680038452149,
+        "traded_notional": 99153.60076904297,
+        "turnover_notional_over_mean_daily_nav": 0.8025661521981733,
+        "trades": 1,
+        "return_sessions": 502
+      },
+      "EqualWeight20_monthly": {
+        "initial_nav": 100000.0,
+        "end_nav": 131943.34604878156,
+        "total_return": 0.3194334604878155,
+        "cagr_calendar_365_25": 0.14812308022341325,
+        "sharpe_daily_annualized_cash0": 1.023527279103969,
+        "max_drawdown": 0.17972971859036002,
+        "mean_gross": 0.9786885944311255,
+        "total_cost": 764.1896820354461,
+        "traded_notional": 152837.93640708923,
+        "turnover_notional_over_mean_daily_nav": 1.3170266505083272,
+        "trades": 304,
+        "return_sessions": 502
+      }
+    },
+    "100": {
+      "LightGBM_risk_C": {
+        "initial_nav": 100000.0,
+        "end_nav": 101156.77888647508,
+        "total_return": 0.011567788864750739,
+        "cagr_calendar_365_25": 0.005747537280230031,
+        "sharpe_daily_annualized_cash0": 0.10770784123758581,
+        "max_drawdown": 0.14494571673057988,
+        "mean_gross": 0.7234049204835147,
+        "total_cost": 24220.592023925783,
+        "traded_notional": 2422059.202392578,
+        "turnover_notional_over_mean_daily_nav": 23.213507169843847,
+        "trades": 268,
+        "return_sessions": 502
+      },
+      "Rule_skip21_risk_C": {
+        "initial_nav": 100000.0,
+        "end_nav": 103794.9196985481,
+        "total_return": 0.03794919698548105,
+        "cagr_calendar_365_25": 0.018733207887459358,
+        "sharpe_daily_annualized_cash0": 0.24251430502616542,
+        "max_drawdown": 0.14118942087788822,
+        "mean_gross": 0.38015443217736256,
+        "total_cost": 5855.527178115845,
+        "traded_notional": 585552.7178115845,
+        "turnover_notional_over_mean_daily_nav": 5.59456822166499,
+        "trades": 159,
+        "return_sessions": 502
+      },
+      "SPY_buyhold": {
+        "initial_nav": 100000.0,
+        "end_nav": 145851.54425518797,
+        "total_return": 0.4585154425518796,
+        "cagr_calendar_365_25": 0.20691308276324216,
+        "sharpe_daily_annualized_cash0": 1.2556011899577444,
+        "max_drawdown": 0.184615615980665,
+        "mean_gross": 0.9850989893706871,
+        "total_cost": 986.8144076538086,
+        "traded_notional": 98681.44076538086,
+        "turnover_notional_over_mean_daily_nav": 0.802672140322927,
+        "trades": 1,
+        "return_sessions": 502
+      },
+      "EqualWeight20_monthly": {
+        "initial_nav": 100000.0,
+        "end_nav": 130925.64275171373,
+        "total_return": 0.30925642751713744,
+        "cagr_calendar_365_25": 0.14370176853938754,
+        "sharpe_daily_annualized_cash0": 0.9958603776207728,
+        "max_drawdown": 0.18040415729098436,
+        "mean_gross": 0.9790194664554063,
+        "total_cost": 1509.8586658477784,
+        "traded_notional": 150985.86658477783,
+        "turnover_notional_over_mean_daily_nav": 1.3094466269626799,
+        "trades": 307,
+        "return_sessions": 502
+      }
+    },
+    "200": {
+      "LightGBM_risk_C": {
+        "initial_nav": 100000.0,
+        "end_nav": 90321.81472687014,
+        "total_return": -0.09678185273129858,
+        "cagr_calendar_365_25": -0.04945711574034306,
+        "sharpe_daily_annualized_cash0": -0.41889309610272707,
+        "max_drawdown": 0.15880709974680307,
+        "mean_gross": 0.525377899486513,
+        "total_cost": 30258.217243957522,
+        "traded_notional": 1512910.862197876,
+        "turnover_notional_over_mean_daily_nav": 15.884096481890921,
+        "trades": 166,
+        "return_sessions": 502
+      },
+      "Rule_skip21_risk_C": {
+        "initial_nav": 100000.0,
+        "end_nav": 98791.38028168592,
+        "total_return": -0.012086197183140746,
+        "cagr_calendar_365_25": -0.006040858368834834,
+        "sharpe_daily_annualized_cash0": -0.011741725832738246,
+        "max_drawdown": 0.14584559684538378,
+        "mean_gross": 0.3862593109357481,
+        "total_cost": 11453.228604660033,
+        "traded_notional": 572661.4302330017,
+        "turnover_notional_over_mean_daily_nav": 5.69932673622971,
+        "trades": 165,
+        "return_sessions": 502
+      },
+      "SPY_buyhold": {
+        "initial_nav": 100000.0,
+        "end_nav": 144435.40228918457,
+        "total_return": 0.44435402289184567,
+        "cagr_calendar_365_25": 0.20105952823523277,
+        "sharpe_daily_annualized_cash0": 1.2221350162651818,
+        "max_drawdown": 0.18464493899085932,
+        "mean_gross": 0.9852661400205592,
+        "total_cost": 1954.7424151611328,
+        "traded_notional": 97737.12075805664,
+        "turnover_notional_over_mean_daily_nav": 0.8027940469534909,
+        "trades": 1,
+        "return_sessions": 502
+      },
+      "EqualWeight20_monthly": {
+        "initial_nav": 100000.0,
+        "end_nav": 129129.47506947079,
+        "total_return": 0.2912947506947079,
+        "cagr_calendar_365_25": 0.1358562155867129,
+        "sharpe_daily_annualized_cash0": 0.946715218557799,
+        "max_drawdown": 0.18111474853727905,
+        "mean_gross": 0.9786133212551088,
+        "total_cost": 3038.8789122390745,
+        "traded_notional": 151943.94561195374,
+        "turnover_notional_over_mean_daily_nav": 1.333710558167583,
+        "trades": 315,
+        "return_sessions": 502
+      }
+    },
+    "150": {
+      "LightGBM_risk_C": {
+        "initial_nav": 100000.0,
+        "end_nav": 94365.44098739607,
+        "total_return": -0.05634559012603935,
+        "cagr_calendar_365_25": -0.028485160082937,
+        "sharpe_daily_annualized_cash0": -0.19213064056164303,
+        "max_drawdown": 0.15150486689761178,
+        "mean_gross": 0.7052573422636014,
+        "total_cost": 33144.49918232918,
+        "traded_notional": 2209633.278821945,
+        "turnover_notional_over_mean_daily_nav": 22.17352626883804,
+        "trades": 280,
+        "return_sessions": 502
+      }
+    },
+    "125": {
+      "LightGBM_risk_C": {
+        "initial_nav": 100000.0,
+        "end_nav": 98317.76466936692,
+        "total_return": -0.01682235330633075,
+        "cagr_calendar_365_25": -0.008418163725037009,
+        "sharpe_daily_annualized_cash0": -0.01726125095351701,
+        "max_drawdown": 0.14650096918203748,
+        "mean_gross": 0.7068881978279608,
+        "total_cost": 28274.72707080841,
+        "traded_notional": 2261978.165664673,
+        "turnover_notional_over_mean_daily_nav": 22.155394689630427,
+        "trades": 268,
+        "return_sessions": 502
+      }
+    },
+    "112.5": {
+      "LightGBM_risk_C": {
+        "initial_nav": 100000.0,
+        "end_nav": 99554.19708067003,
+        "total_return": -0.00445802919329974,
+        "cagr_calendar_365_25": -0.0022239020109402485,
+        "sharpe_daily_annualized_cash0": 0.03810179769035227,
+        "max_drawdown": 0.15156322802663813,
+        "mean_gross": 0.7086703552072514,
+        "total_cost": 25685.618198704717,
+        "traded_notional": 2283166.062107086,
+        "turnover_notional_over_mean_daily_nav": 22.17254017204655,
+        "trades": 279,
+        "return_sessions": 502
+      }
+    },
+    "106.25": {
+      "LightGBM_risk_C": {
+        "initial_nav": 100000.0,
+        "end_nav": 100382.98227608466,
+        "total_return": 0.003829822760846646,
+        "cagr_calendar_365_25": 0.001906550389738415,
+        "sharpe_daily_annualized_cash0": 0.07428364650344559,
+        "max_drawdown": 0.14819037433940585,
+        "mean_gross": 0.7230977544191198,
+        "total_cost": 25341.67649473667,
+        "traded_notional": 2385098.9642105103,
+        "turnover_notional_over_mean_daily_nav": 23.003583991210558,
+        "trades": 286,
+        "return_sessions": 502
+      }
+    },
+    "109.375": {
+      "LightGBM_risk_C": {
+        "initial_nav": 100000.0,
+        "end_nav": 100055.77552722541,
+        "total_return": 0.0005577552722542123,
+        "cagr_calendar_365_25": 0.0002778876095088645,
+        "sharpe_daily_annualized_cash0": 0.060247727797773064,
+        "max_drawdown": 0.14996923022181152,
+        "mean_gross": 0.7300474789566871,
+        "total_cost": 25564.59412891865,
+        "traded_notional": 2337334.3203582764,
+        "turnover_notional_over_mean_daily_nav": 22.61662936132566,
+        "trades": 279,
+        "return_sessions": 502
+      }
+    },
+    "110.938": {
+      "LightGBM_risk_C": {
+        "initial_nav": 100000.0,
+        "end_nav": 99883.13330808701,
+        "total_return": -0.0011686669191298682,
+        "cagr_calendar_365_25": -0.0005825113285472527,
+        "sharpe_daily_annualized_cash0": 0.05242191456682918,
+        "max_drawdown": 0.15078440440296204,
+        "mean_gross": 0.708675235487997,
+        "total_cost": 25369.821660305857,
+        "traded_notional": 2286857.16374588,
+        "turnover_notional_over_mean_daily_nav": 22.167923868035547,
+        "trades": 270,
+        "return_sessions": 502
+      }
+    }
+  },
+  "zero_profit_cost_bracket_bps": [
+    109.375,
+    110.9375
+  ],
+  "training_feature_gain": {
+    "2024": {
+      "mom_21": 628.8260846138,
+      "mom_63": 787.8146314620972,
+      "mom_126": 492.869095236063,
+      "mom_252_skip21": 296.15816020965576,
+      "mom_126_vol": 815.1358976364136,
+      "rev_5": 1160.069535434246,
+      "dist_ma200": 78.52400016784668,
+      "rvol_21": 1029.7848148345947,
+      "rvol_63": 0.0,
+      "rvol_ratio_21_63": 1462.0736861228943,
+      "mdd_63": 347.96687936782837,
+      "beta_spy_126": 17.41949987411499,
+      "corr_spy_iwm_63": 4088.2923159599304,
+      "spy_rvol_pct": 3828.6708908081055,
+      "cs_rank_mom_126": 2.4644699096679688,
+      "mom_252_full": 29.05340003967285,
+      "downside_63": 65.47739791870117,
+      "rvol_126": 212.93450355529785,
+      "rel_mom_spy_63": 92.75580024719238,
+      "market_breadth_ma200_all20": 2127.919895172119
+    },
+    "2025": {
+      "mom_21": 538.1219003796577,
+      "mom_63": 864.1282200813293,
+      "mom_126": 544.7396020889282,
+      "mom_252_skip21": 212.03874921798706,
+      "mom_126_vol": 901.3906993865967,
+      "rev_5": 668.1616949737072,
+      "dist_ma200": 226.28310012817383,
+      "rvol_21": 644.1791009902954,
+      "rvol_63": 8.851059913635254,
+      "rvol_ratio_21_63": 1423.0613956451416,
+      "mdd_63": 619.9216148853302,
+      "beta_spy_126": 64.1297003030777,
+      "corr_spy_iwm_63": 4606.34129524231,
+      "spy_rvol_pct": 4650.409830093384,
+      "cs_rank_mom_126": 7.539070129394531,
+      "mom_252_full": 73.20450019836426,
+      "downside_63": 60.893798828125,
+      "rvol_126": 224.2299041748047,
+      "rel_mom_spy_63": 0.0,
+      "market_breadth_ma200_all20": 2016.0810985565186
+    }
+  },
+  "signal_ic": {
+    "lightgbm_score": {
+      "n_months": 23,
+      "mean": 0.06386802992756745,
+      "ci95": [
+        -0.03381012922538293,
+        0.16154618908051782
+      ],
+      "nw_lag": 3
+    },
+    "rule_score": {
+      "n_months": 23,
+      "mean": 0.028636809414841445,
+      "ci95": [
+        -0.08961740756527808,
+        0.14689102639496096
+      ],
+      "nw_lag": 3
+    },
+    "tsmom_score": {
+      "n_months": 23,
+      "mean": 0.0370055573716901,
+      "ci95": [
+        -0.08354498895287293,
+        0.1575561036962531
+      ],
+      "nw_lag": 3
+    }
+  },
+  "labeled_decision_start": "2023-12-29",
+  "labeled_decision_end": "2025-10-31",
+  "input_hashes": {
+    "dev_panel": "18a7f9fa4d786edacadd269d5acb4688feb5282a6fd2e7d6bb246de2b71d4cba",
+    "manifest": "7cce01e36be28c5bc8d2b1ee9f3c7a62766c528a9f7142a4d27e4f1bf9fc650c",
+    "amendment": "11d3456a45589039a360fa7ca30bff7abf79960a7522903f8a407eed5745edaf",
+    "download_receipt": "8152e5e8570fb106bf44c27e8e9c17365ef7f727d0f2da60c56df5a355a17990",
+    "evaluation_receipt": "f16c70fe5d22696f4a839ab679d3e771c70eed694e1627102ff954ff8fd68dd1"
+  },
+  "environment": {
+    "python": "3.13.13 | packaged by Anaconda, Inc. | (main, Apr 14 2026, 06:14:06) [Clang 20.1.8 ]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  },
+  "output_sha256": {
+    "LightGBM_cost_0bps_nav.csv": "df3194d852f64fac36d35a7bfcfd390f3c9fe73e485ae101e0c89c62e065b9df",
+    "LightGBM_cost_0bps_trades.csv": "b3eb295c5863c45d80d6af2d647acd62564d62bc716c528f6a40741dbac0420a",
+    "LightGBM_cost_100bps_nav.csv": "bbc82752ed67680412f946b8c7c9dc633043c95a767100ae6bd9d5b569b50aa1",
+    "LightGBM_cost_100bps_trades.csv": "d11c3a9223b06c37ce2431b1d9f6b6a39d4d9c301ac6c514a46768d767876abc",
+    "LightGBM_cost_10bps_nav.csv": "879e36e3825f7fce40512553a205f4239575c55f5e70966a2a4f1739730a5860",
+    "LightGBM_cost_10bps_trades.csv": "8b73a163d7b948208745b1fd587dfdcd0b044a04e7f2e3854f9b829489acb44a",
+    "LightGBM_cost_15bps_nav.csv": "cc387998e01a42de10823c1b074b1006e6c76f4a8efbed7276cffc730f0d4385",
+    "LightGBM_cost_15bps_trades.csv": "671cd3cabe79bf00ce15ef41c155a63104b8222c290b4766290e877dc75504fa",
+    "LightGBM_cost_200bps_nav.csv": "6695191373cfe1b369aa277af2bb79b835148505f24b3045f87cc1543ebaf69e",
+    "LightGBM_cost_200bps_trades.csv": "938e1336493ceab94f4670d8a787787a52e6a116337a7409a659fc3eb9fc935d",
+    "LightGBM_cost_25bps_nav.csv": "2232f642a8792890b4f390481094e6272dd38d2c697c8517182fc88e8a8e8616",
+    "LightGBM_cost_25bps_trades.csv": "0cc857f2215be5127a5342c679bb51061986e42adf94b0569f5829c4482314fb",
+    "LightGBM_cost_50bps_nav.csv": "0b5a87ae9cd1f4f56912a03cb72d39cdb03ac37dfde6738f17841b9c965ec0d0",
+    "LightGBM_cost_50bps_trades.csv": "63e4bae915240c5421117adb8bfed1393895ee67627b72352c22eac1b940f2e3",
+    "LightGBM_cost_5bps_nav.csv": "795d3f641c68150bc1625d187c3308c25ec8d1bf8753de2e21dc3267f09ee9a7",
+    "LightGBM_cost_5bps_trades.csv": "e30a189e6bf8b40c6f2ec5d99cf73bd587281e417dac9aab234a4d0a8518066c",
+    "LightGBM_risk_C_nav.csv": "795d3f641c68150bc1625d187c3308c25ec8d1bf8753de2e21dc3267f09ee9a7",
+    "LightGBM_risk_C_trades.csv": "e30a189e6bf8b40c6f2ec5d99cf73bd587281e417dac9aab234a4d0a8518066c",
+    "Rule_skip21_risk_C_nav.csv": "de0cf90a4ca4c49f1c361032714d4aa82e97265353895df3fd2cfa69b059659b",
+    "Rule_skip21_risk_C_trades.csv": "18a85f06279071df3f9e44e111f06503bc99d5a60ba331d5efccad7fa8e38490",
+    "TSMOM_full252_risk_C_nav.csv": "e74a7f8ff0a7d562c860fc5ef722973061a072bf6d77811492787f603b9ea3f0",
+    "TSMOM_full252_risk_C_trades.csv": "1d0a347124d3521d2be252b06d50c627f785b1ae4fa21ce17bcf306b49cd14c7",
+    "reconstructed_2024_lightgbm.txt": "3d8c0ea4d9425e67198998762786f62497d8f47654c2a1fea05e8b675d3aaf1c",
+    "reconstructed_2025_lightgbm.txt": "024a4d0280ecc4ce2516858d0fd0a7943bc1cbe9af3dac1af50edd45858cd75b",
+    "reconstructed_completed_monthly_labels.csv": "cfaa10c8c827c792b093f61fc2d4cc1bbdf3c9d0785383f2b57bd0ba0a99ef45",
+    "reconstructed_monthly_predictions.csv": "09956a40a1214ad8d025cfa3c0eca28f4682d569589c8138d2a9e6eee3694c02"
+  }
+}
