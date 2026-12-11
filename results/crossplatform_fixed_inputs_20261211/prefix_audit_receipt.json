@@ -1,0 +1,68 @@
+{
+  "classification": "SAME_SNAPSHOT_PREFIX_INVARIANCE_NOT_PIT_CERTIFICATION",
+  "prefix_tests": [
+    {
+      "decision_close": "2010-12-31",
+      "etfs": 20,
+      "features_each": 20,
+      "exact_same_vintage_match": true
+    },
+    {
+      "decision_close": "2013-12-31",
+      "etfs": 20,
+      "features_each": 20,
+      "exact_same_vintage_match": true
+    },
+    {
+      "decision_close": "2016-12-30",
+      "etfs": 20,
+      "features_each": 20,
+      "exact_same_vintage_match": true
+    },
+    {
+      "decision_close": "2020-12-31",
+      "etfs": 20,
+      "features_each": 20,
+      "exact_same_vintage_match": true
+    },
+    {
+      "decision_close": "2023-12-29",
+      "etfs": 20,
+      "features_each": 20,
+      "exact_same_vintage_match": true
+    },
+    {
+      "decision_close": "2024-06-28",
+      "etfs": 20,
+      "features_each": 20,
+      "exact_same_vintage_match": true
+    },
+    {
+      "decision_close": "2024-12-31",
+      "etfs": 20,
+      "features_each": 20,
+      "exact_same_vintage_match": true
+    },
+    {
+      "decision_close": "2025-06-30",
+      "etfs": 20,
+      "features_each": 20,
+      "exact_same_vintage_match": true
+    },
+    {
+      "decision_close": "2025-11-28",
+      "etfs": 20,
+      "features_each": 20,
+      "exact_same_vintage_match": true
+    }
+  ],
+  "feature_rows_for_crossplatform": 480,
+  "models_match_original_training_and_model_hashes": true,
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "fixed_input_sha256": "9f8cc1a0f08eda3a0a9dcc59415791b94579e43bb2d1ec948b2f351b996d3c75",
+  "limitations": [
+    "Feature prefix invariance under the current snapshot is not proof of historical vendor vintages, publication timestamps, corporate-action completeness, point-in-time constituent membership, or volume/share units.",
+    "Evaluation period has already been observed; this is not a fresh holdout.",
+    "Fixed-input inference omits cross-platform retraining and data ingestion."
+  ]
+}

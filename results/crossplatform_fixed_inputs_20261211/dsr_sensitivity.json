@@ -1,0 +1,79 @@
+{
+  "classification": "POST_OBSERVATION_ASSUMPTION_SENSITIVITY_NOT_OFFICIAL_DSR",
+  "source": "Bailey and Lopez de Prado (2014), https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf",
+  "returns": "daily NAV percent changes, zero cash, net of simulated fees, sample standard deviation ddof=1",
+  "range": {
+    "first_nav": "2013-01-31",
+    "last_nav": "2023-11-30",
+    "daily_returns": 2727
+  },
+  "candidate_sharpe_per_day": {
+    "Rule_skip21": 0.03922907311833083,
+    "TSMOM_full252": 0.029756916763960993,
+    "Ridge": 0.016546498070964217,
+    "LightGBM": 0.05483784316690775
+  },
+  "candidate_sharpe_annualized_sqrt252": {
+    "Rule_skip21": 0.6227422298080348,
+    "TSMOM_full252": 0.47237640924893814,
+    "Ridge": 0.2626675137886878,
+    "LightGBM": 0.8705237727288035
+  },
+  "sample_trial_sharpe_sd_per_day": 0.01611844130114465,
+  "selected": "LightGBM",
+  "selected_skew_unbiased": -0.6032882913879775,
+  "selected_kurtosis_pearson_unbiased": 6.823705387524813,
+  "selected_daily_lag1_autocorrelation": -0.015973212834677307,
+  "scenarios": [
+    {
+      "assumed_effective_n": 1,
+      "null_max_sharpe_per_day": 0.0,
+      "null_max_sharpe_annualized_sqrt252": 0.0,
+      "illustrative_psr_or_dsr": 0.9975304367317337
+    },
+    {
+      "assumed_effective_n": 3,
+      "null_max_sharpe_per_day": 0.013745879212557217,
+      "null_max_sharpe_annualized_sqrt252": 0.21820906769015258,
+      "illustrative_psr_or_dsr": 0.9824137224606608
+    },
+    {
+      "assumed_effective_n": 4,
+      "null_max_sharpe_per_day": 0.01695857998328977,
+      "null_max_sharpe_annualized_sqrt252": 0.2692091113474958,
+      "illustrative_psr_or_dsr": 0.9739123028098904
+    },
+    {
+      "assumed_effective_n": 10,
+      "null_max_sharpe_per_day": 0.02538007029312355,
+      "null_max_sharpe_annualized_sqrt252": 0.40289612551765863,
+      "illustrative_psr_or_dsr": 0.934478261495079
+    },
+    {
+      "assumed_effective_n": 33,
+      "null_max_sharpe_per_day": 0.03404861523244228,
+      "null_max_sharpe_annualized_sqrt252": 0.5405050103470077,
+      "illustrative_psr_or_dsr": 0.8567094722075004
+    },
+    {
+      "assumed_effective_n": 100,
+      "null_max_sharpe_per_day": 0.04078937419057818,
+      "null_max_sharpe_annualized_sqrt252": 0.6475112414533584,
+      "illustrative_psr_or_dsr": 0.7642750054253487
+    }
+  ],
+  "limitations": [
+    "The four displayed candidate Sharpe ratios are dependent and only a partial, post-observation search inventory.",
+    "Each effective N is hypothetical, not an estimate of the real number of independent trials.",
+    "Expected maximum uses an iid zero-mean normal Sharpe approximation, particularly approximate at low N.",
+    "The conventional PSR formula does not correct serial dependence; daily returns need not be iid.",
+    "Historical data and universe are not point-in-time certified; the development study was repeatedly observed.",
+    "A probability from this assumption grid is not an official project DSR or a guarantee of future performance."
+  ],
+  "input_sha256": {
+    "Rule_skip21": "a158ecb5f525e67464314b7bd62be26505f7a9e54753afa315ff9aa07ef435ca",
+    "TSMOM_full252": "4f2da3b8a0bbdaa3aa7dd062b2cc2e9efe60e42ac0e96259f7c0902b7dae0f51",
+    "Ridge": "e61dd29ff17b95a1c4baad2ce1e3946f61901a98d5ea5eab1c0eec31f1c01f64",
+    "LightGBM": "93e10b7dc9fb905c0c18cdf399efaaed939aef2b9523dc372129e29dab311bd9"
+  }
+}

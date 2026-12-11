@@ -1,0 +1,33 @@
+name: Windows fixed-input audit (post-observation)
+on:
+  push:
+    branches:
+      - 'audit/dsr-pit-windows-20261211'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixed-input-audit:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install bounded audit dependencies
+        run: python -m pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 lightgbm==4.6.0 scikit-learn==1.8.0 pyarrow==26.0.0 exchange-calendars==4.13.1 PyYAML==6.0.3
+      - name: Record installed versions
+        run: python -m pip freeze
+      - name: Compare fixed model inference and rankings
+        run: python experiments/final_m1_development/verify_crossplatform_fixed_inputs.py --fixture results/crossplatform_fixed_inputs_20261211/fixed_input_features.json --models results/final_posthoc_20261211 --output windows_fixed_input_comparison.json
+      - name: Run synthetic accounting and DSR formula tests
+        working-directory: experiments/final_m1_development
+        run: python -m unittest -v test_evaluation_account_review test_evaluation_data_review test_run_evaluation_end_to_end test_dsr_sensitivity
+      - name: Preserve comparison receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-fixed-input-comparison
+          path: windows_fixed_input_comparison.json
+          if-no-files-found: warn
