@@ -1,0 +1,486 @@
+{
+  "classification": "FIXED_INPUT_MODEL_INFERENCE_ONLY_NOT_END_TO_END_REPRODUCIBILITY",
+  "status": "PASS",
+  "platform": "Windows-2025Server-10.0.26100-SP0",
+  "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "lightgbm": "4.6.0",
+  "input_sha256": "558fa7e2dc0af39999dadfa6d9a234a09b4dbb28386f42ba0ef4325966957bcf",
+  "model_sha256": {
+    "2024": "3d8c0ea4d9425e67198998762786f62497d8f47654c2a1fea05e8b675d3aaf1c",
+    "2025": "024a4d0280ecc4ce2516858d0fd0a7943bc1cbe9af3dac1af50edd45858cd75b"
+  },
+  "tolerances": {
+    "absolute": 1e-10,
+    "relative": 1e-9
+  },
+  "rows": 480,
+  "decision_months": 24,
+  "max_abs_score_difference": 0,
+  "failures": [],
+  "months": [
+    {
+      "date": "2023-12-29",
+      "max_abs_score_difference": 0,
+      "selected_symbols": [
+        "IWN",
+        "IYR",
+        "IWM",
+        "XLK",
+        "QQQ"
+      ],
+      "reference_selected_symbols": [
+        "IWM",
+        "IWN",
+        "IYR",
+        "QQQ",
+        "XLK"
+      ],
+      "selection_match": true
+    },
+    {
+      "date": "2024-01-31",
+      "max_abs_score_difference": 0,
+      "selected_symbols": [
+        "XLK",
+        "IWM",
+        "IWN",
+        "IYR",
+        "QQQ"
+      ],
+      "reference_selected_symbols": [
+        "IWM",
+        "IWN",
+        "IYR",
+        "QQQ",
+        "XLK"
+      ],
+      "selection_match": true
+    },
+    {
+      "date": "2024-02-29",
+      "max_abs_score_difference": 0,
+      "selected_symbols": [
+        "QQQ",
+        "IWM",
+        "XLK",
+        "IJH",
+        "MDY"
+      ],
+      "reference_selected_symbols": [
+        "IJH",
+        "IWM",
+        "MDY",
+        "QQQ",
+        "XLK"
+      ],
+      "selection_match": true
+    },
+    {
+      "date": "2024-03-28",
+      "max_abs_score_difference": 0,
+      "selected_symbols": [
+        "XLU",
+        "XLE",
+        "IWN",
+        "IYR",
+        "IWM"
+      ],
+      "reference_selected_symbols": [
+        "IWM",
+        "IWN",
+        "IYR",
+        "XLE",
+        "XLU"
+      ],
+      "selection_match": true
+    },
+    {
+      "date": "2024-04-30",
+      "max_abs_score_difference": 0,
+      "selected_symbols": [
+        "XLK",
+        "XLE",
+        "IWN",
+        "QQQ",
+        "IWM"
+      ],
+      "reference_selected_symbols": [
+        "IWM",
+        "IWN",
+        "QQQ",
+        "XLE",
+        "XLK"
+      ],
+      "selection_match": true
+    },
+    {
+      "date": "2024-05-31",
+      "max_abs_score_difference": 0,
+      "selected_symbols": [
+        "XLE",
+        "IWM",
+        "IWN",
+        "IYR",
+        "XLK"
+      ],
+      "reference_selected_symbols": [
+        "IWM",
+        "IWN",
+        "IYR",
+        "XLE",
+        "XLK"
+      ],
+      "selection_match": true
+    },
+    {
+      "date": "2024-06-28",
+      "max_abs_score_difference": 0,
+      "selected_symbols": [
+        "XLU",
+        "XLK",
+        "IWN",
+        "XLE",
+        "IYR"
+      ],
+      "reference_selected_symbols": [
+        "IWN",
+        "IYR",
+        "XLE",
+        "XLK",
+        "XLU"
+      ],
+      "selection_match": true
+    },
+    {
+      "date": "2024-07-31",
+      "max_abs_score_difference": 0,
+      "selected_symbols": [
+        "IWN",
+        "XLK",
+        "IWF",
+        "QQQ",
+        "VUG"
+      ],
+      "reference_selected_symbols": [
+        "IWF",
+        "IWN",
+        "QQQ",
+        "VUG",
+        "XLK"
+      ],
+      "selection_match": true
+    },
+    {
+      "date": "2024-08-30",
+      "max_abs_score_difference": 0,
+      "selected_symbols": [
+        "IYR",
+        "IWN",
+        "IJH",
+        "IWB",
+        "IWD"
+      ],
+      "reference_selected_symbols": [
+        "IJH",
+        "IWB",
+        "IWD",
+        "IWN",
+        "IYR"
+      ],
+      "selection_match": true
+    },
+    {
+      "date": "2024-09-30",
+      "max_abs_score_difference": 0,
+      "selected_symbols": [
+        "XLE",
+        "XLP",
+        "IJH",
+        "IWM",
+        "IWN"
+      ],
+      "reference_selected_symbols": [
+        "IJH",
+        "IWM",
+        "IWN",
+        "XLE",
+        "XLP"
+      ],
+      "selection_match": true
+    },
+    {
+      "date": "2024-10-31",
+      "max_abs_score_difference": 0,
+      "selected_symbols": [
+        "XLK",
+        "IYR",
+        "XLP",
+        "VUG",
+        "XLE"
+      ],
+      "reference_selected_symbols": [
+        "IYR",
+        "VUG",
+        "XLE",
+        "XLK",
+        "XLP"
+      ],
+      "selection_match": true
+    },
+    {
+      "date": "2024-11-29",
+      "max_abs_score_difference": 0,
+      "selected_symbols": [
+        "XLI",
+        "IWF",
+        "VUG",
+        "XLU",
+        "IWN"
+      ],
+      "reference_selected_symbols": [
+        "IWF",
+        "IWN",
+        "VUG",
+        "XLI",
+        "XLU"
+      ],
+      "selection_match": true
+    },
+    {
+      "date": "2024-12-31",
+      "max_abs_score_difference": 0,
+      "selected_symbols": [
+        "XLB",
+        "XLV",
+        "IWD",
+        "XLI",
+        "XLU"
+      ],
+      "reference_selected_symbols": [
+        "IWD",
+        "XLB",
+        "XLI",
+        "XLU",
+        "XLV"
+      ],
+      "selection_match": true
+    },
+    {
+      "date": "2025-01-31",
+      "max_abs_score_difference": 0,
+      "selected_symbols": [
+        "XLY",
+        "XLK",
+        "XLU",
+        "XLI",
+        "IYR"
+      ],
+      "reference_selected_symbols": [
+        "IYR",
+        "XLI",
+        "XLK",
+        "XLU",
+        "XLY"
+      ],
+      "selection_match": true
+    },
+    {
+      "date": "2025-02-28",
+      "max_abs_score_difference": 0,
+      "selected_symbols": [
+        "XLY",
+        "IWF",
+        "VUG",
+        "IWM",
+        "IWN"
+      ],
+      "reference_selected_symbols": [
+        "IWF",
+        "IWM",
+        "IWN",
+        "VUG",
+        "XLY"
+      ],
+      "selection_match": true
+    },
+    {
+      "date": "2025-03-31",
+      "max_abs_score_difference": 0,
+      "selected_symbols": [
+        "QQQ",
+        "IWB",
+        "SPY",
+        "IWM",
+        "IWN"
+      ],
+      "reference_selected_symbols": [
+        "IWB",
+        "IWM",
+        "IWN",
+        "QQQ",
+        "SPY"
+      ],
+      "selection_match": true
+    },
+    {
+      "date": "2025-04-30",
+      "max_abs_score_difference": 0,
+      "selected_symbols": [
+        "XLP",
+        "IWM",
+        "XLY",
+        "IWN",
+        "IJH"
+      ],
+      "reference_selected_symbols": [
+        "IJH",
+        "IWM",
+        "IWN",
+        "XLP",
+        "XLY"
+      ],
+      "selection_match": true
+    },
+    {
+      "date": "2025-05-30",
+      "max_abs_score_difference": 0,
+      "selected_symbols": [
+        "XLV",
+        "XLE",
+        "XLK",
+        "XLY",
+        "IWF"
+      ],
+      "reference_selected_symbols": [
+        "IWF",
+        "XLE",
+        "XLK",
+        "XLV",
+        "XLY"
+      ],
+      "selection_match": true
+    },
+    {
+      "date": "2025-06-30",
+      "max_abs_score_difference": 0,
+      "selected_symbols": [
+        "XLK",
+        "IWF",
+        "QQQ",
+        "VUG",
+        "XLI"
+      ],
+      "reference_selected_symbols": [
+        "IWF",
+        "QQQ",
+        "VUG",
+        "XLI",
+        "XLK"
+      ],
+      "selection_match": true
+    },
+    {
+      "date": "2025-07-31",
+      "max_abs_score_difference": 0,
+      "selected_symbols": [
+        "XLV",
+        "IWM",
+        "IWB",
+        "SPY",
+        "XLI"
+      ],
+      "reference_selected_symbols": [
+        "IWB",
+        "IWM",
+        "SPY",
+        "XLI",
+        "XLV"
+      ],
+      "selection_match": true
+    },
+    {
+      "date": "2025-08-29",
+      "max_abs_score_difference": 0,
+      "selected_symbols": [
+        "IWM",
+        "IWN",
+        "XLU",
+        "XLP",
+        "IJH"
+      ],
+      "reference_selected_symbols": [
+        "IJH",
+        "IWM",
+        "IWN",
+        "XLP",
+        "XLU"
+      ],
+      "selection_match": true
+    },
+    {
+      "date": "2025-09-30",
+      "max_abs_score_difference": 0,
+      "selected_symbols": [
+        "XLE",
+        "XLB",
+        "XLP",
+        "MDY",
+        "IYR"
+      ],
+      "reference_selected_symbols": [
+        "IYR",
+        "MDY",
+        "XLB",
+        "XLE",
+        "XLP"
+      ],
+      "selection_match": true
+    },
+    {
+      "date": "2025-10-31",
+      "max_abs_score_difference": 0,
+      "selected_symbols": [
+        "XLB",
+        "XLU",
+        "IYR",
+        "IWM",
+        "XLY"
+      ],
+      "reference_selected_symbols": [
+        "IWM",
+        "IYR",
+        "XLB",
+        "XLU",
+        "XLY"
+      ],
+      "selection_match": true
+    },
+    {
+      "date": "2025-11-28",
+      "max_abs_score_difference": 0,
+      "selected_symbols": [
+        "XLK",
+        "IWF",
+        "QQQ",
+        "VUG",
+        "IWN"
+      ],
+      "reference_selected_symbols": [
+        "IWF",
+        "IWN",
+        "QQQ",
+        "VUG",
+        "XLK"
+      ],
+      "selection_match": true
+    }
+  ],
+  "limits": [
+    "Compares fixed reconstructed model inference and eligibility selections only; does not rerun feature engineering, training, data acquisition, fills, NAV, or cross-platform sensitivity of model search.",
+    "The snapshot, model, thresholds and evaluation period are retrospective and not point-in-time certified."
+  ],
+  "workflow_url": "https://github.com/adtl1210/ml4t-etf-momentum/actions/runs/48700509230",
+  "workflow_commit": "943f9d9031e7f979036f32f690a4bae45de29b4f"
+}
