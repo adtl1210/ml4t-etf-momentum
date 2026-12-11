@@ -1,2 +1,5 @@
 # Preserve the exact receipt-bound LightGBM model bytes on Windows checkouts.
 results/final_posthoc_20261211/reconstructed_*_lightgbm.txt -text
+
+# Preserve inventory receipt hashes across platforms.
+results/trial_inventory_20261211/*.csv -text

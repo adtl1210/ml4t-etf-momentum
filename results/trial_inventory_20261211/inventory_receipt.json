@@ -1,0 +1,42 @@
+{
+  "classification": "RETAINED_EVIDENCE_INVENTORY_NOT_FULL_SEARCH_OR_INDEPENDENT_TRIALS",
+  "scope": [
+    "Workspace outputs plus repository results and final-project documents",
+    "Indexed matching file names and contents; hidden decisions and missing/unlogged/deleted artifacts cannot be discovered"
+  ],
+  "indexed_files": 116,
+  "expanded_distinct_hash_json_search_rows": 374,
+  "unique_file_hashes": 83,
+  "duplicate_file_occurrences": 33,
+  "five_etf_inner_model_evaluations": {
+    "Ridge": 187,
+    "LightGBM": 44
+  },
+  "final20_v2_model_candidate_evaluations": {
+    "Ridge": 33,
+    "LightGBM": 22
+  },
+  "final20_v2_risk_candidate_evaluations": {
+    "Rule_skip21": 33,
+    "TSMOM_full252": 33,
+    "Ridge": 33,
+    "LightGBM": 33
+  },
+  "counts_are_independent_trials": false,
+  "limitations": [
+    "Folds, configurations, snapshots, cost variants and replays are dependent and overlap.",
+    "File hashes do not identify every semantically identical run; updated logs, manual observations and removed experiments may be missing.",
+    "Results are not a defensible estimate of the full or effective number of trials and cannot by themselves establish an official DSR."
+  ],
+  "source_hashes": {
+    "five_etf_inner_search": "3bf2f3f0c4fe27b0683c509729e299657c4b749935e529f903d94d8d6fc29a78",
+    "final20_v2_model_receipt": "4e088b14fed14cdcd8291db3edbf597c27a536a4ef11d9fb5b6046ef0e01b1cd"
+  },
+  "outputs": {
+    "final20_v2_model_candidates.csv": "c9d0f9700a856ccb4f9fdc5b7c308ef338bb662ddff4a8e8d7fa73f24b2fdeeb",
+    "final20_v2_risk_candidates.csv": "49cd5d74499aa5db4070b47ee9c4015b1f5542dad7f7a23ba20657b2c2d7245c",
+    "five_etf_2013_2023_inner_search.csv": "173a99191334479df623ce508eb53122d225921c18421c502c02f085b65a8319",
+    "retained_evidence_index.csv": "34fb8baeb48fe4b6c0d2e8780d79d394aa9084142fe7e25d03561a32f435cbe3",
+    "retained_json_search_records.csv": "62b6a0f0c8709cf97690efcf6256ab8aba89f5520360740fbf1dcf51367eaa7a"
+  }
+}
