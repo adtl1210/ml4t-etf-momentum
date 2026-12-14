@@ -1,0 +1,53 @@
+# DATA-ACCESS LOCK: selected rules recorded before download; instructor acceptance and full PIT remain unverified
+classification: retrospective_new_period_candidate_after_observed_2024_2025
+candidate_evaluation:
+  period: ['2026-01-02', '2026-11-30']
+  initial_decision: '2025-12-31 close'
+  final_valuation: '2026-11-30 close, without forced sale'
+  period_chosen_on: '2026-12-14'
+  period_selected_by_user: true
+  period_selected_before_data_access_by_this_candidate: true
+  length_note: 'approximately eleven months; confirm with instructor before interpreting'
+  material_previously_seen: 'ledger reports three 2026 SPY dividend amounts printed in October; full exposure remains uncertain'
+  user_self_report_no_price_return_or_strategy_performance_2026_jan_nov: true
+  price_or_performance_2026_independently_verified_unseen: false
+  untouched_status: 'NOT ESTABLISHED'
+training:
+  through: '2025-12-31'
+  label_ends_strictly_before: '2025-12-31'
+  rows: 4760
+  source: 'previous development plus observed 2024–2025 evaluation, reused as development'
+  data_basis: 'Yahoo retrospective split-equivalent convention; provenance and units not fully PIT certified'
+model:
+  kind: LightGBM
+  prior_selected_configuration: true
+  model_sha256: 5732f4a19317766cf2a4b2c98e5c90d8c2883386ec7be0a1f81fa4c04d724185
+  fixed_during_candidate_evaluation: true
+  candidate_refit_prepared_after_2024_2025_performance_observed: true
+  q80_volatility_training_only: 0.20160156202721172
+baseline:
+  name: Rule_skip21
+  risk_overlay: candidate_C
+  selection: 'positive 252-to-21 session momentum; top 5; max 20% each; liquidity at least USD 5m'
+portfolio:
+  decision: monthly_close
+  fill: next_session_open_subject_to_capacity_and_cash
+  initial_cash_usd: 100000
+  cash_interest: 0
+  model_and_rule_risk: candidate_C
+  fee_bps_each_side: 5
+  dividends: claims_in_NAV_not_buying_power
+benchmarks:
+  SPY: buy_and_hold_no_risk_overlay
+  equal_weight_20: monthly_rebalance_no_risk_overlay
+  shared_cost_and_dividend_conventions: true
+status:
+  source_access_to_2026: not_accessed_by_new_candidate_when_this_version_was_written
+  exposure_audit_and_instructor_approval: pending
+  real_data_runner: prototype_synthetic_tests_passed_no_independent_signoff
+  synthetic_account_rehearsal: passed
+  one_shot_enforcement: local_exclusive_reservation_prototype_not_tamperproof
+  diagnostics: monthly_IC_Newey_West_lag3_and_daily_Sharpe_block_bootstrap_predeclared
+  PIT_certification: not_established
+  actual_trial_count_DSR: not_established
+  code_and_source_freeze: data_access_lock_only_not_independent_approval

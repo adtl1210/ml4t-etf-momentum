@@ -381,3 +381,8 @@ Preparation reused already observed data through 2025, fitted the previously cho
 ## Candidate period selected — recorded 2026-12-14
 
 The user selected 2026-01-02 through 2026-11-30 as the proposed next evaluation period. The user had reported not viewing 2026 prices, returns or strategy performance during January–November; prior exposure of three SPY dividend values remains recorded. The user asked not to disclose the exposure; the record preserves it and does not assert the sample is pristine. The candidate still lacks an approved freeze, verified PIT source or 2026 performance. The draft prototype now prespecifies Newey–West IC and 21-session block-bootstrap Sharpe intervals on its one set of account outputs; these diagnostics were tested only on synthetic data.
+
+
+## User-requested 2026 download preparation — 2026-12-14
+
+The user requested that 2026 ETF prices be downloaded. Before any candidate 2026 price access, a separate data-only downloader, its local reservation, the selected model hash and a source/protocol lock were prepared. The fixed period remains 2026-01-02 to 2026-11-30. The execution runner is separately reserved and must reuse the downloaded files, not fetch again. This is a prospective lock of an historical test process, not instructor approval, proof of unexposed 2026 data or PIT certification. Earlier 2026 dividend exposure and the user's self-report remain in the ledger.

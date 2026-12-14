@@ -91,7 +91,7 @@ def evaluate(history, new_frames, *, symbols, model, q80):
 
 def main():
     p=argparse.ArgumentParser()
-    for name in ('freeze','protocol','model','dev-panel','manifest','old-receipt','old-vendor-dir','split-amendment','preparation-receipt','access-record','output'):
+    for name in ('freeze','protocol','model','dev-panel','manifest','old-receipt','old-vendor-dir','split-amendment','preparation-receipt','download-receipt','vendor-dir','access-record','output'):
         p.add_argument('--'+name,required=True,type=Path)
     p.add_argument('--confirm',required=True);a=p.parse_args()
     if a.confirm!=CONFIRM:raise ValueError('missing explicit one-shot invocation')
@@ -111,15 +111,21 @@ def main():
         if set(manifest['universe'])!=set(record['universe']):raise ValueError('universe mismatch')
         history=load_verified_panel(dev_panel=a.dev_panel,selection_manifest=a.manifest,access_receipt=a.old_receipt,holdout_dir=a.old_vendor_dir,split_amendment=amend)
         history=history[['date','symbol','open','high','low','close','volume','dividend','capital_gain','split','cash_rate']]
-        # Network access starts only after local reservation. Never print price rows.
-        import yfinance as yf
-        frames=[];raw_dir=a.output/'vendor_raw';raw_dir.mkdir()
-        hashes={};receipt['partial_raw_sha256']=hashes
-        for symbol in record['universe']:
-            raw=yf.Ticker(symbol).history(start='2026-01-01',end='2026-12-01',auto_adjust=False,actions=True,repair=False,timeout=25)
-            raw.to_csv(raw_dir/(symbol+'.csv'),index=True,float_format='%.17g')
-            hashes[symbol]=sha(raw_dir/(symbol+'.csv'))
-            frame=standardize(raw,symbol);frames.append(frame)
+        # Read exactly the once-downloaded, hash-bound files; no second fetch.
+        download=json.loads(a.download_receipt.read_text())
+        if download.get('status')!='COMPLETE' or download.get('freeze_commit')!=record['freeze_commit'] or download.get('total_split_events')!=0:
+            raise ValueError('download receipt incomplete, mismatched, or unsupported splits')
+        items=download.get('records',[])
+        if len(items)!=20 or {x.get('symbol') for x in items}!=set(record['universe']):raise ValueError('incomplete download universe')
+        frames=[];hashes={}
+        for item in items:
+            symbol=item['symbol'];path=a.vendor_dir/(symbol+'.csv')
+            if item.get('status')!='SUCCESS' or not path.is_file() or sha(path)!=item.get('sha256'):
+                raise ValueError('downloaded file hash or status mismatch: '+symbol)
+            raw=pd.read_csv(path,index_col=0)
+            raw.index=pd.to_datetime(raw.index,utc=True,errors='raise').tz_convert('America/New_York')
+            hashes[symbol]=sha(path);frames.append(standardize(raw,symbol))
+        receipt['download_receipt_sha256']=sha(a.download_receipt)
         model=lgb.Booster(model_file=str(a.model))
         accounts,metrics,scores,labels,ic=evaluate(history,frames,symbols=record['universe'],model=model,q80=float(record['q80']))
         out=a.output/'results';out.mkdir()
