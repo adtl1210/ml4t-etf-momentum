@@ -58,7 +58,7 @@ class SyntheticFullTest(unittest.TestCase):
     def test_all_four_accounts_share_dates_and_fees(self):
         history=self.frame[self.frame.date<='2025-12-31'].copy()
         future=[g.copy() for _,g in self.frame[self.frame.date>='2026-01-02'].groupby('symbol')]
-        accounts,metrics=evaluate(history,future,symbols=self.names,model=DummyModel(),q80=.2)
+        accounts,metrics,scores,labels,ic=evaluate(history,future,symbols=self.names,model=DummyModel(),q80=.2)
         self.assertEqual(set(accounts),{'LightGBM_C','Rule_C','SPY','EqualWeight20'})
         self.assertEqual(len({tuple(x['nav'].date) for x in accounts.values()}),1)
         for account in accounts.values():
@@ -66,4 +66,8 @@ class SyntheticFullTest(unittest.TestCase):
             self.assertTrue(np.allclose(trades.cost,trades.notional*.0005))
             self.assertTrue((account['nav'].cash>=-1e-7).all())
         self.assertEqual(len(metrics),4)
+        self.assertEqual(labels.date.nunique(),10)
+        self.assertTrue((labels.label_end<=pd.Timestamp('2026-11-30')).all())
+        self.assertEqual(set(ic),{'model_score','rule_score'})
+        self.assertTrue(all(x['sharpe_95_bootstrap'] is not None for x in metrics.values()))
 if __name__=='__main__':unittest.main()

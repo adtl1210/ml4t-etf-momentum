@@ -5,6 +5,8 @@ candidate_evaluation:
   initial_decision: '2025-12-31 close'
   final_valuation: '2026-11-30 close, without forced sale'
   period_chosen_on: '2026-12-14'
+  period_selected_by_user: true
+  period_selected_before_data_access_by_this_candidate: true
   length_note: 'approximately eleven months; confirm with instructor before interpreting'
   material_previously_seen: 'ledger reports three 2026 SPY dividend amounts printed in October; full exposure remains uncertain'
   user_self_report_no_price_return_or_strategy_performance_2026_jan_nov: true
@@ -45,6 +47,7 @@ status:
   real_data_runner: prototype_synthetic_tests_passed_not_approved
   synthetic_account_rehearsal: passed
   one_shot_enforcement: local_exclusive_reservation_prototype_not_tamperproof
+  diagnostics: monthly_IC_Newey_West_lag3_and_daily_Sharpe_block_bootstrap_predeclared
   PIT_certification: not_established
   actual_trial_count_DSR: not_established
   code_and_source_freeze: pending

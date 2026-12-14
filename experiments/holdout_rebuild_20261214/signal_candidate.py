@@ -45,15 +45,20 @@ def prepare(panel,*,symbols,model,q80):
     vol=spy.ret_cc.rolling(21,min_periods=21).std(ddof=1)*np.sqrt(252)
     tri=(1+spy.ret_cc.fillna(0)).cumprod();ma=tri.rolling(200,min_periods=200).mean();mom=tri/tri.shift(63)-1
     if not np.isfinite(q80) or q80<0:raise ValueError('invalid frozen volatility threshold')
-    model_decisions={};rule_decisions={}
+    model_decisions={};rule_decisions={};score_rows=[]
     for day in ends[(ends>=START)&(ends<END)]:
         cross=feat[feat.date.eq(day)].merge(data.loc[data.date.eq(day),['date','symbol','liq63']],on=['date','symbol'],validate='one_to_one')
         cross=cross.rename(columns={'liq63':'liquidity63'}).copy()
         close=cal.session_close(day);cross['available_at']=close
         model_decisions[day]=targets_at_decision(cross,symbols=symbols,feature_columns=FEATURES,decision_time=close,predictor=model)
+        cross=cross.sort_values('symbol',kind='stable').copy()
+        scores=np.asarray(model.predict(cross[FEATURES]),dtype=float)
+        if scores.shape!=(20,) or not np.isfinite(scores).all():raise ValueError('invalid scores')
+        for symbol,model_score,rule_score in zip(cross.symbol,scores,cross.mom_252_skip21):
+            score_rows.append({'date':day,'symbol':symbol,'model_score':float(model_score),'rule_score':float(rule_score)})
         ranked=cross[(cross.mom_252_skip21>0)&(cross.liquidity63>=5_000_000)].sort_values(['mom_252_skip21','symbol'],ascending=[False,True],kind='stable').head(5)
         rule_decisions[day]={symbol:.2 for symbol in ranked.symbol}
     eval_days=days[(days>=START)&(days<=END)]
     market={d:{'vol':float(vol.loc[d]),'q80':float(q80),'above_ma200':bool(tri.loc[d]>ma.loc[d]),'mom63_positive':bool(mom.loc[d]>0)} for d in eval_days}
     bars=data[data.date.between(START,END)].rename(columns={'symbol':'ticker'}).copy();bars['distribution']=bars.dividend+bars.capital_gain
-    return {'daily':bars,'model_decisions':model_decisions,'rule_decisions':rule_decisions,'market':market}
+    return {'daily':bars,'model_decisions':model_decisions,'rule_decisions':rule_decisions,'market':market,'scores':pd.DataFrame(score_rows)}

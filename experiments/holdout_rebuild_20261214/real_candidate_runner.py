@@ -18,6 +18,7 @@ from evaluation_data_review import load_verified_panel
 from evaluation_account_review import simulate
 from evaluation_metrics_review import summarize
 from signal_candidate import prepare, END
+from diagnostics_candidate import labels_and_ic, sharpe_ci
 
 START=pd.Timestamp('2026-01-02')
 CONFIRM='I authorize one recorded evaluation of the documented 2026 candidate'
@@ -84,7 +85,9 @@ def evaluate(history, new_frames, *, symbols, model, q80):
         if dates is None:dates=current
         elif dates!=current:raise ValueError('account calendars differ')
         metrics[name]=summarize(result['nav'],result['trades'])
-    return accounts,metrics
+        metrics[name]['sharpe_95_bootstrap']=sharpe_ci(result['nav'])
+    labels,ic=labels_and_ic(bars,ins['scores'])
+    return accounts,metrics,ins['scores'],labels,ic
 
 def main():
     p=argparse.ArgumentParser()
@@ -118,12 +121,15 @@ def main():
             hashes[symbol]=sha(raw_dir/(symbol+'.csv'))
             frame=standardize(raw,symbol);frames.append(frame)
         model=lgb.Booster(model_file=str(a.model))
-        accounts,metrics=evaluate(history,frames,symbols=record['universe'],model=model,q80=float(record['q80']))
+        accounts,metrics,scores,labels,ic=evaluate(history,frames,symbols=record['universe'],model=model,q80=float(record['q80']))
         out=a.output/'results';out.mkdir()
         for name,result in accounts.items():
             result['nav'].to_csv(out/(name+'_nav.csv'),index=False,float_format='%.17g')
             result['trades'].to_csv(out/(name+'_trades.csv'),index=False,float_format='%.17g')
             (out/(name+'_events.json')).write_text(json.dumps(result['events'],default=str,indent=2)+'\n')
+        scores.to_csv(out/'monthly_scores.csv',index=False,float_format='%.17g')
+        labels.to_csv(out/'completed_monthly_labels.csv',index=False,float_format='%.17g')
+        receipt.update(signal_ic=ic,sharpe_ci_method='circular block bootstrap, 21 sessions, 4000 iterations, seed 17; conditional on selected sample')
         receipt.update(status='COMPLETE',completed_utc=datetime.now(timezone.utc).isoformat(),raw_sha256=hashes,metrics=metrics,
                        output_sha256={x.name:sha(x) for x in out.iterdir()},classification='RETROSPECTIVE_NEW_PERIOD_WITH_DISCLOSED_PRIOR_EXPOSURE')
     except Exception as exc:
