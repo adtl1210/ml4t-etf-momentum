@@ -1,0 +1,55 @@
+{
+  "classification": "DRAFT_PREPARATION_ONLY_NOT_FROZEN_NOT_PIT_CERTIFIED",
+  "created_utc": "2026-12-14T06:54:31.750690+00:00",
+  "training_cutoff": "2025-12-31",
+  "candidate_holdout_data_accessed": false,
+  "no_2026_input_accepted": true,
+  "row_count": 4760,
+  "decision_months": 238,
+  "last_training_decision": "2025-10-31",
+  "last_label_end": "2025-12-01",
+  "train_q80": 0.20160156202721172,
+  "model_sha256": "5732f4a19317766cf2a4b2c98e5c90d8c2883386ec7be0a1f81fa4c04d724185",
+  "code_sha256": "e91c86b8fb59d8fad5671dcfb5bb49958693fa966ab471cc2a97f8d85d97fce6",
+  "feature_order": [
+    "mom_21",
+    "mom_63",
+    "mom_126",
+    "mom_252_skip21",
+    "mom_126_vol",
+    "rev_5",
+    "dist_ma200",
+    "rvol_21",
+    "rvol_63",
+    "rvol_ratio_21_63",
+    "mdd_63",
+    "beta_spy_126",
+    "corr_spy_iwm_63",
+    "spy_rvol_pct",
+    "cs_rank_mom_126",
+    "mom_252_full",
+    "downside_63",
+    "rvol_126",
+    "rel_mom_spy_63",
+    "market_breadth_ma200_all20"
+  ],
+  "prior_input_hashes": {
+    "panel": "18a7f9fa4d786edacadd269d5acb4688feb5282a6fd2e7d6bb246de2b71d4cba",
+    "manifest": "7cce01e36be28c5bc8d2b1ee9f3c7a62766c528a9f7142a4d27e4f1bf9fc650c",
+    "vendor_receipt": "8152e5e8570fb106bf44c27e8e9c17365ef7f727d0f2da60c56df5a355a17990",
+    "split_amendment": "11d3456a45589039a360fa7ca30bff7abf79960a7522903f8a407eed5745edaf"
+  },
+  "model_selection": "previously chosen LightGBM fixed parameters; preparation after observed 2024-2025 results; no 2026 performance used by this script",
+  "limits": [
+    "Yahoo snapshot retrospectively adjusted, share/volume/action basis not fully verified",
+    "20 ETF universe retrospectively selected",
+    "2026 SPY dividend values previously displayed per research ledger",
+    "This output is a candidate, not a signed freeze or authorized holdout",
+    "Actual trial-count DSR and independent reviewer remain unresolved"
+  ],
+  "environment": {
+    "python": "3.13.13",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "pandas": "2.2.3"
+  }
+}

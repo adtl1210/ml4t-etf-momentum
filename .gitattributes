@@ -3,3 +3,6 @@ results/final_posthoc_20261211/reconstructed_*_lightgbm.txt -text
 
 # Preserve inventory receipt hashes across platforms.
 results/trial_inventory_20261211/*.csv -text
+
+# Preserve model bytes so the preparation receipt remains verifiable.
+results/holdout_rebuild_20261214/candidate_2026_lightgbm.txt -text
