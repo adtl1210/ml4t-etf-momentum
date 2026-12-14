@@ -386,3 +386,7 @@ The user selected 2026-01-02 through 2026-11-30 as the proposed next evaluation 
 ## User-requested 2026 download preparation — 2026-12-14
 
 The user requested that 2026 ETF prices be downloaded. Before any candidate 2026 price access, a separate data-only downloader, its local reservation, the selected model hash and a source/protocol lock were prepared. The fixed period remains 2026-01-02 to 2026-11-30. The execution runner is separately reserved and must reuse the downloaded files, not fetch again. This is a prospective lock of an historical test process, not instructor approval, proof of unexposed 2026 data or PIT certification. Earlier 2026 dividend exposure and the user's self-report remain in the ledger.
+
+## Candidate 2026 data download — recorded 2026-12-14
+
+Following the user's request, the data-only process locked code/model/protocol at commit `9bde2f79e84a9b418c2e5e06dce74b661e7234a7` before vendor access and downloaded 20 Yahoo ETF files for 2026-01-02 to 2026-11-30. Twenty files each have 229 XNYS sessions, and their recorded hashes match. The receipt flags one IWF split and one VUG split; the status is `DOWNLOADED_SPLITS_REQUIRE_REVIEW_DO_NOT_RUN`. No model, strategy, benchmark, NAV or performance was computed on this download. This record does not erase the earlier reported 2026 dividend exposure or establish a PIT-certified or pristine holdout. The receipt and lock record are under `results/holdout_2026_data_access_20261214/`; raw vendor data stay local.

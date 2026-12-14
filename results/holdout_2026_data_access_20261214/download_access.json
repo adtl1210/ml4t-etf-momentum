@@ -1,0 +1,190 @@
+{
+  "status": "DOWNLOADED_SPLITS_REQUIRE_REVIEW_DO_NOT_RUN",
+  "started_utc": "2026-12-14T07:15:11.846784+00:00",
+  "freeze_commit": "9bde2f79e84a9b418c2e5e06dce74b661e7234a7",
+  "freeze_tag": "candidate-2026-data-lock-20261214",
+  "period": [
+    "2026-01-02",
+    "2026-11-30"
+  ],
+  "classification": "DATA_ACCESS_LOCK_WITH_DISCLOSED_EXPOSURE_NOT_PIT_CERTIFIED",
+  "limits": [
+    "Three 2026 SPY dividend values previously displayed per ledger",
+    "User reports no 2026 price/return/strategy performance seen",
+    "Other exposure unknown",
+    "Yahoo vintage not PIT-certified",
+    "No independent reviewer"
+  ],
+  "records": [
+    {
+      "symbol": "IJH",
+      "status": "SUCCESS",
+      "sha256": "8232247865b2e654cb36334c0abb85c15360b2e2c60bbae66ae72bae51fb04af",
+      "rows": 229,
+      "split_events": 0,
+      "dividend_events": 3
+    },
+    {
+      "symbol": "IWB",
+      "status": "SUCCESS",
+      "sha256": "f15e114862683aa23b54bbfb55df6ae364098fc3f91baf9b9d5eb12559ba126f",
+      "rows": 229,
+      "split_events": 0,
+      "dividend_events": 3
+    },
+    {
+      "symbol": "IWD",
+      "status": "SUCCESS",
+      "sha256": "cb25f14770ffea1838721c49a856f2ca1fb9746650c87adfa95a272d9395b8db",
+      "rows": 229,
+      "split_events": 0,
+      "dividend_events": 3
+    },
+    {
+      "symbol": "IWF",
+      "status": "SUCCESS",
+      "sha256": "53d04a87ee85b9488e5625078dec5f637c5c21afabd4d0ba7f6ae15f81203093",
+      "rows": 229,
+      "split_events": 1,
+      "dividend_events": 3
+    },
+    {
+      "symbol": "IWM",
+      "status": "SUCCESS",
+      "sha256": "3ce5c9798160f873d6a6ec3450abd38d7faa53042d2382eb7efcc6c7f22c1654",
+      "rows": 229,
+      "split_events": 0,
+      "dividend_events": 3
+    },
+    {
+      "symbol": "IWN",
+      "status": "SUCCESS",
+      "sha256": "4642eecb73d6ac744d914a223de2855d042972acbbbc6d7c9482ea98fee4ef34",
+      "rows": 229,
+      "split_events": 0,
+      "dividend_events": 3
+    },
+    {
+      "symbol": "IYR",
+      "status": "SUCCESS",
+      "sha256": "f2c79aea988ebab72f0ef534bc355689b90c947f6b3a0073acd26281942f89b4",
+      "rows": 229,
+      "split_events": 0,
+      "dividend_events": 3
+    },
+    {
+      "symbol": "MDY",
+      "status": "SUCCESS",
+      "sha256": "58d7511f3acd579c887b052513a57af10e914194824695818e8f0c9bd5c147ee",
+      "rows": 229,
+      "split_events": 0,
+      "dividend_events": 3
+    },
+    {
+      "symbol": "QQQ",
+      "status": "SUCCESS",
+      "sha256": "cce82c1ed85ee0f67ec0ad50d9145397c76bb8a52f60bc14ccb7e5294983b90a",
+      "rows": 229,
+      "split_events": 0,
+      "dividend_events": 3
+    },
+    {
+      "symbol": "SPY",
+      "status": "SUCCESS",
+      "sha256": "02b1406114df270ea3c45a17ab880f6138328ebab778331fdbcb55a3bafd51df",
+      "rows": 229,
+      "split_events": 0,
+      "dividend_events": 3
+    },
+    {
+      "symbol": "VTV",
+      "status": "SUCCESS",
+      "sha256": "b77090fcc003efd345822ce4a8cf0b472a5580d0f6fc669b09a92c706ed748e0",
+      "rows": 229,
+      "split_events": 0,
+      "dividend_events": 3
+    },
+    {
+      "symbol": "VUG",
+      "status": "SUCCESS",
+      "sha256": "ff6aa6ed49c7bd51fccf4c11c5b7b1b509d04147379df9dfecdde9a64bb07b82",
+      "rows": 229,
+      "split_events": 1,
+      "dividend_events": 3
+    },
+    {
+      "symbol": "XLB",
+      "status": "SUCCESS",
+      "sha256": "a8238e5be3bac7e580a80762e016f37d7cde0366983e2a807f1662a1ee45b2de",
+      "rows": 229,
+      "split_events": 0,
+      "dividend_events": 3
+    },
+    {
+      "symbol": "XLE",
+      "status": "SUCCESS",
+      "sha256": "f9e07802d7c9496309bf1dbb1e0cb18df4e2d086d9eaa9b4a88f1431e15f97a4",
+      "rows": 229,
+      "split_events": 0,
+      "dividend_events": 3
+    },
+    {
+      "symbol": "XLI",
+      "status": "SUCCESS",
+      "sha256": "d134a5771f7b0c7cbdddd3ccebb44d8a92a8721a2884660decc4a89633536755",
+      "rows": 229,
+      "split_events": 0,
+      "dividend_events": 3
+    },
+    {
+      "symbol": "XLK",
+      "status": "SUCCESS",
+      "sha256": "88ddbc69accd8d8e2164bece52bd5878a569551d1d63df837be09fffce37f8b3",
+      "rows": 229,
+      "split_events": 0,
+      "dividend_events": 3
+    },
+    {
+      "symbol": "XLP",
+      "status": "SUCCESS",
+      "sha256": "a95335f097147b45ea61b6c83473128622a20f4a8fba21d867705229cca47a28",
+      "rows": 229,
+      "split_events": 0,
+      "dividend_events": 3
+    },
+    {
+      "symbol": "XLU",
+      "status": "SUCCESS",
+      "sha256": "1e432ed07ce552e306ff269dfe2ddd95c03c972cff354bab6edfe63f030f9e35",
+      "rows": 229,
+      "split_events": 0,
+      "dividend_events": 3
+    },
+    {
+      "symbol": "XLV",
+      "status": "SUCCESS",
+      "sha256": "54c8efd6155c10139762b9337b78983dd1db37aba2a47796eeed930ae2d80277",
+      "rows": 229,
+      "split_events": 0,
+      "dividend_events": 3
+    },
+    {
+      "symbol": "XLY",
+      "status": "SUCCESS",
+      "sha256": "25a3be381faa73c1a97e1b540eec5e15dcbf59a69c68e330c14a9e79a28e98de",
+      "rows": 229,
+      "split_events": 0,
+      "dividend_events": 3
+    }
+  ],
+  "freeze_record_sha256": "d0b77961d9c99a6806f95c8dca274cdc4fffe6fa8fd89ff23c5dd6a3bb57e741",
+  "environment": {
+    "python": "3.14.8",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "pandas": "3.0.6",
+    "yfinance": "1.4.0"
+  },
+  "success_count": 20,
+  "total_split_events": 2,
+  "finished_utc": "2026-12-14T07:15:20.714649+00:00"
+}
