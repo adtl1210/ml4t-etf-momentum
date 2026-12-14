@@ -1,0 +1,129 @@
+{
+  "classification": "SAME_MAC_POST_OBSERVATION_SAVED_PREDICTIONS_REPLAY",
+  "date": "2026-12-14",
+  "source_commit": "db11cd53700d000fe755f5b52ebf9375671f5547",
+  "holdout_used": false,
+  "independent": false,
+  "full_model_training_replayed": false,
+  "matches": [
+    {
+      "strategy": "Rule_skip21",
+      "file": "calibration.json",
+      "replay_sha256": "d0464d1a05bcf54a62876deec01aa4505a54d6e029765fd1da6c24ff5b790741",
+      "reference_sha256": "d0464d1a05bcf54a62876deec01aa4505a54d6e029765fd1da6c24ff5b790741",
+      "byte_match": true
+    },
+    {
+      "strategy": "Rule_skip21",
+      "file": "nav.csv",
+      "replay_sha256": "a158ecb5f525e67464314b7bd62be26505f7a9e54753afa315ff9aa07ef435ca",
+      "reference_sha256": "a158ecb5f525e67464314b7bd62be26505f7a9e54753afa315ff9aa07ef435ca",
+      "byte_match": true
+    },
+    {
+      "strategy": "Rule_skip21",
+      "file": "trades.csv",
+      "replay_sha256": "fadf831ab4e6cc2b1154ec75711c50d1242bc324cf154b22f12df055e34b8208",
+      "reference_sha256": "fadf831ab4e6cc2b1154ec75711c50d1242bc324cf154b22f12df055e34b8208",
+      "byte_match": true
+    },
+    {
+      "strategy": "Rule_skip21",
+      "file": "events.json",
+      "replay_sha256": "7707ab957cfff99dfad8071bbc761d203c31f82a0d782ed703f8cf44f4ddca4a",
+      "reference_sha256": "7707ab957cfff99dfad8071bbc761d203c31f82a0d782ed703f8cf44f4ddca4a",
+      "byte_match": true
+    },
+    {
+      "strategy": "TSMOM_full252",
+      "file": "calibration.json",
+      "replay_sha256": "22b1b3422213344d2e5f8457b27bac088574b3fce48a073104643b2264ef7acb",
+      "reference_sha256": "22b1b3422213344d2e5f8457b27bac088574b3fce48a073104643b2264ef7acb",
+      "byte_match": true
+    },
+    {
+      "strategy": "TSMOM_full252",
+      "file": "nav.csv",
+      "replay_sha256": "4f2da3b8a0bbdaa3aa7dd062b2cc2e9efe60e42ac0e96259f7c0902b7dae0f51",
+      "reference_sha256": "4f2da3b8a0bbdaa3aa7dd062b2cc2e9efe60e42ac0e96259f7c0902b7dae0f51",
+      "byte_match": true
+    },
+    {
+      "strategy": "TSMOM_full252",
+      "file": "trades.csv",
+      "replay_sha256": "08155dc3972f0492da75dfcb836f2f46826b6fa858df91601330e2fd1d464c09",
+      "reference_sha256": "08155dc3972f0492da75dfcb836f2f46826b6fa858df91601330e2fd1d464c09",
+      "byte_match": true
+    },
+    {
+      "strategy": "TSMOM_full252",
+      "file": "events.json",
+      "replay_sha256": "0b21c7d0f5520fd77ce13922e2a97407087406f37a3850ffb18b5e599730a0ba",
+      "reference_sha256": "0b21c7d0f5520fd77ce13922e2a97407087406f37a3850ffb18b5e599730a0ba",
+      "byte_match": true
+    },
+    {
+      "strategy": "Ridge",
+      "file": "calibration.json",
+      "replay_sha256": "a24fda1f677437db39dee565b452fa20e64e6241f17efa79dc8ad4341b82f109",
+      "reference_sha256": "a24fda1f677437db39dee565b452fa20e64e6241f17efa79dc8ad4341b82f109",
+      "byte_match": true
+    },
+    {
+      "strategy": "Ridge",
+      "file": "nav.csv",
+      "replay_sha256": "e61dd29ff17b95a1c4baad2ce1e3946f61901a98d5ea5eab1c0eec31f1c01f64",
+      "reference_sha256": "e61dd29ff17b95a1c4baad2ce1e3946f61901a98d5ea5eab1c0eec31f1c01f64",
+      "byte_match": true
+    },
+    {
+      "strategy": "Ridge",
+      "file": "trades.csv",
+      "replay_sha256": "bcf0975b67a1d46282db4f4cd0dffe5e7a630d8708d2fb271e900fdd057eb6b0",
+      "reference_sha256": "bcf0975b67a1d46282db4f4cd0dffe5e7a630d8708d2fb271e900fdd057eb6b0",
+      "byte_match": true
+    },
+    {
+      "strategy": "Ridge",
+      "file": "events.json",
+      "replay_sha256": "429d4a323708397ff82f5b08c11e03f84658b9fd62799c9bd4a081d30d180974",
+      "reference_sha256": "429d4a323708397ff82f5b08c11e03f84658b9fd62799c9bd4a081d30d180974",
+      "byte_match": true
+    },
+    {
+      "strategy": "LightGBM",
+      "file": "calibration.json",
+      "replay_sha256": "d6bdf0283594a9ed09a998825a5ee3ee98a7684177071a7291b4c8ab1d594c7b",
+      "reference_sha256": "d6bdf0283594a9ed09a998825a5ee3ee98a7684177071a7291b4c8ab1d594c7b",
+      "byte_match": true
+    },
+    {
+      "strategy": "LightGBM",
+      "file": "nav.csv",
+      "replay_sha256": "93e10b7dc9fb905c0c18cdf399efaaed939aef2b9523dc372129e29dab311bd9",
+      "reference_sha256": "93e10b7dc9fb905c0c18cdf399efaaed939aef2b9523dc372129e29dab311bd9",
+      "byte_match": true
+    },
+    {
+      "strategy": "LightGBM",
+      "file": "trades.csv",
+      "replay_sha256": "2f25c4902ed9671553b3b77665cb90384993ea85f12160d91cd10814d608e605",
+      "reference_sha256": "2f25c4902ed9671553b3b77665cb90384993ea85f12160d91cd10814d608e605",
+      "byte_match": true
+    },
+    {
+      "strategy": "LightGBM",
+      "file": "events.json",
+      "replay_sha256": "7cb698482b0fab11b53ac3fcf86e0bc1e46852bcebb6467713b97d5040232f23",
+      "reference_sha256": "7cb698482b0fab11b53ac3fcf86e0bc1e46852bcebb6467713b97d5040232f23",
+      "byte_match": true
+    }
+  ],
+  "limitations": [
+    "Saved outer predictions reused",
+    "Same operator and Mac",
+    "Yahoo vintage and universe not PIT certified",
+    "Previously observed development",
+    "Not sealed holdout"
+  ]
+}
