@@ -7,7 +7,8 @@ candidate_evaluation:
   period_chosen_on: '2026-12-14'
   length_note: 'approximately eleven months; confirm with instructor before interpreting'
   material_previously_seen: 'ledger reports three 2026 SPY dividend amounts printed in October; full exposure remains uncertain'
-  price_or_performance_2026_verified_unseen: false
+  user_self_report_no_price_return_or_strategy_performance_2026_jan_nov: true
+  price_or_performance_2026_independently_verified_unseen: false
   untouched_status: 'NOT ESTABLISHED'
 training:
   through: '2025-12-31'
@@ -41,9 +42,9 @@ benchmarks:
 status:
   source_access_to_2026: false_in_this_preparation
   exposure_audit_and_instructor_approval: pending
-  real_data_runner: not_implemented
+  real_data_runner: prototype_synthetic_tests_passed_not_approved
   synthetic_account_rehearsal: passed
-  one_shot_enforcement: not_implemented
+  one_shot_enforcement: local_exclusive_reservation_prototype_not_tamperproof
   PIT_certification: not_established
   actual_trial_count_DSR: not_established
   code_and_source_freeze: pending

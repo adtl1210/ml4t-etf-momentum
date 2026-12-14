@@ -1,0 +1,11 @@
+{
+  "recorded_date": "2026-12-14",
+  "classification": "SYNTHETIC_ONLY_SAME_OPERATOR_NOT_INDEPENDENT",
+  "command": "python -m unittest discover -s experiments/holdout_rebuild_20261214 -p test_*.py",
+  "executed_test_count": 23,
+  "note": "includes repeated inherited cases; does not mean 23 distinct tests",
+  "exit_code": 0,
+  "real_2026_market_data_accessed": false,
+  "independent_review_completed": false,
+  "coverage": ["2026 input rejected by training", "future price perturbation for sampled decision", "frozen model synthetic features", "local exclusive reservation", "hash and dirty-tree guard", "split and missing-session stop", "four-account dates and fee identity"]
+}
